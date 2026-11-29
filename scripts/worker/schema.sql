@@ -32,3 +32,15 @@ CREATE TABLE IF NOT EXISTS passes (
 );
 
 CREATE INDEX IF NOT EXISTS idx_passes_exp ON passes (exp);
+
+-- 每日计数（D1）：kind = 'dl'（下载配额）| 'redeem'（兑换尝试）。
+-- 原来存 KV（c:<day>:<ip> / r:<day>:<ip>），每次下载都要 put 一次，容易把 KV
+-- 免费版 1000 写/天打爆（爆了之后 put 抛 429，发链接直接失败）。
+-- 迁到 D1 后 KV 只剩低频的链接数据写入。
+CREATE TABLE IF NOT EXISTS quotas (
+  day  TEXT NOT NULL,                -- 上海时间日期 YYYYMMDD
+  ip   TEXT NOT NULL,
+  kind TEXT NOT NULL,                -- 'dl' | 'redeem'
+  n    INTEGER NOT NULL DEFAULT 0,   -- 当天已用次数
+  PRIMARY KEY (day, ip, kind)
+);

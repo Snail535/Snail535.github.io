@@ -109,6 +109,62 @@ export async function recordHit(env, key, now = Date.now()) {
   }
 }
 
+/* ---------------- 每日计数（D1 优先，KV 兜底） ---------------- */
+
+// 读当前计数。D1 可用读 D1（无记录 = 0）；D1 不可用或出错回退 KV 键 <kkey>。
+// 返回 null 表示两个后端都读不了，调用方自行决定降级行为。
+async function quotaRead(env, kkey, day, ip, kind) {
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare(
+        "SELECT n FROM quotas WHERE day = ? AND ip = ? AND kind = ?"
+      )
+        .bind(day, ip, kind)
+        .first();
+      return row ? Number(row.n) || 0 : 0;
+    } catch (e) {
+      /* D1 出错，继续试 KV */
+    }
+  }
+  try {
+    const raw = await env.LINKS.get(kkey);
+    return raw == null ? 0 : Number(raw) || 0;
+  } catch (e) {
+    return null;
+  }
+}
+
+// 计数 +1。优先 D1 upsert；D1 不可用时回退 KV put（旧行为，本地测试也走这条路）。
+// 返回新值；两个后端都失败才返回 null（例如 KV 配额被打爆的那天）。
+async function quotaBump(env, kkey, day, ip, kind) {
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO quotas (day, ip, kind, n) VALUES (?, ?, ?, 1) " +
+          "ON CONFLICT(day, ip, kind) DO UPDATE SET n = n + 1"
+      )
+        .bind(day, ip, kind)
+        .run();
+      const row = await env.DB.prepare(
+        "SELECT n FROM quotas WHERE day = ? AND ip = ? AND kind = ?"
+      )
+        .bind(day, ip, kind)
+        .first();
+      return Number(row && row.n) || 1;
+    } catch (e) {
+      /* D1 出错，掉到 KV */
+    }
+  }
+  try {
+    const raw = await env.LINKS.get(kkey);
+    const n = (Number(raw) || 0) + 1;
+    await env.LINKS.put(kkey, String(n), { expirationTtl: DAY_TTL });
+    return n;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function queryHot(env, days, limit, now = Date.now()) {
   const empty = { items: [], total: 0 };
   if (!env.DB) return empty;
@@ -236,13 +292,13 @@ async function redeemResponse(request, env, url, now, ip) {
   if (!env.DB) return json({ ok: false, reason: "db_missing" }, 503, corsHeaders(request.headers.get("Origin"), env));
 
   // 尝试次数限制：和下载配额分开计数
-  const tryKey = `r:${shanghaiDay(now)}:${ip}`;
-  const triedRaw = await env.LINKS.get(tryKey);
-  const tried = Number(triedRaw) || 0;
-  if (tried >= REDEEM_TRIES) {
+  const rday = shanghaiDay(now);
+  const tryKey = `r:${rday}:${ip}`;
+  const tried = await quotaRead(env, tryKey, rday, ip, "redeem");
+  if (tried != null && tried >= REDEEM_TRIES) {
     return json({ ok: false, reason: "try_limit", message: "今天尝试次数太多，明天再来" }, 429, corsHeaders(request.headers.get("Origin"), env));
   }
-  await env.LINKS.put(tryKey, String(tried + 1), { expirationTtl: DAY_TTL });
+  await quotaBump(env, tryKey, rday, ip, "redeem");
 
   const cors = corsHeaders(request.headers.get("Origin"), env);
   try {
@@ -391,7 +447,8 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
 
   const limit = Number(env.DAILY_LIMIT) || 3;
   const ip = clientIp(request);
-  const counterKey = `c:${shanghaiDay(now)}:${ip}`;
+  const day = shanghaiDay(now);
+  const counterKey = `c:${day}:${ip}`;
   const reset = resetAt(now);
 
   // 站长自己：不计数、直接发链接，方便随时验证网盘是否有效
@@ -432,10 +489,8 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     );
   }
 
-  const usedRaw = await env.LINKS.get(counterKey);
-  const used = Number(usedRaw) || 0;
-
-  if (used >= limit) {
+  const used = await quotaRead(env, counterKey, day, ip, "dl");
+  if (used != null && used >= limit) {
     return json({ ok: false, reason: "limit", used, limit, resetAt: reset }, 429, cors);
   }
 
@@ -444,8 +499,8 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     return json({ ok: false, reason: "not_found" }, 404, cors);
   }
 
-  const next = used + 1;
-  await env.LINKS.put(counterKey, String(next), { expirationTtl: DAY_TTL });
+  const bumped = await quotaBump(env, counterKey, day, ip, "dl");
+  const next = bumped != null ? bumped : (used != null ? used + 1 : 1);
 
   // 热度 +1：写 D1，不占 KV 配额；失败也不影响本次发链接
   await recordHit(env, key, now);

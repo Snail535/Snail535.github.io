@@ -124,6 +124,7 @@ check("未配置密钥时不影响普通计数", noSecret.status === 200);
 class StubDB {
   constructor() {
     this.rows = new Map(); // "day|k" -> n
+    this.quota = new Map(); // "day|ip|kind" -> n
     this.boom = false;
     this.writes = 0;
   }
@@ -132,6 +133,7 @@ class StubDB {
     const stmt = (args) => ({
       all: async () => self._all(sql, args),
       run: async () => self._run(sql, args),
+      first: async () => (await self._all(sql, args))[0] || null,
     });
     return {
       bind: (...args) => stmt(args),
@@ -151,10 +153,19 @@ class StubDB {
       this.writes += 1;
       return { success: true };
     }
+    if (sql.includes("INSERT INTO quotas")) {
+      const id = `${args[0]}|${args[1]}|${args[2]}`;
+      this.quota.set(id, (this.quota.get(id) || 0) + 1);
+      return { success: true };
+    }
     throw new Error("unsupported sql " + sql);
   }
   async _all(sql, args) {
     if (this.boom) throw new Error("d1 down");
+    if (sql.includes("SELECT n FROM quotas")) {
+      const n = this.quota.get(`${args[0]}|${args[1]}|${args[2]}`) || 0;
+      return [{ n }];
+    }
     const all = [...this.rows.entries()].map(([id, n]) => {
       const [day, k] = id.split("|");
       return { day, k, n };
@@ -191,7 +202,7 @@ const before2 = env.LINKS.writes;
 const h1 = await handle(req("/link?k=magazines/economist/2025-01-04-usa", { ip: "10.0.0.1" }), envDb, T0);
 check("带 D1 时仍正常发链", h1.status === 200 && (await h1.json()).ok === true);
 check("一次发链记 1 行统计", db.writes === 1, `writes=${db.writes}`);
-check("统计不动 KV 计数之外的东西", env.LINKS.writes === before2 + 1, `writes=${env.LINKS.writes}`);
+check("计数走 D1，KV 写不变", env.LINKS.writes === before2, `writes=${env.LINKS.writes}`);
 
 await handle(req("/link?k=magazines/economist/2025-01-04-usa", { ip: "10.0.0.2" }), envDb, T0);
 await handle(req("/link?k=magazines/fhm/2025-02-canada", { ip: "10.0.0.3" }), envDb, T0);
@@ -204,6 +215,24 @@ check("热榜带总数", hotBody.total === 3, `total=${hotBody.total}`);
 
 const hotEmpty = await (await handle(req("/hot"), env, T0)).json();
 check("没有 D1 时热榜降级为空", hotEmpty.ok === true && hotEmpty.items.length === 0);
+
+console.log("\n配额计数走 D1（KV 零写入）");
+const db2 = new StubDB();
+const kv2 = new MemoryKV();
+const envQ = { ...env, DB: db2, LINKS: kv2 };
+await kv2.put("i:magazines/economist/2025-01-04-usa", JSON.stringify({ url: "https://pan.quark.cn/s/aaa", pwd: "" }));
+const wq0 = kv2.writes; // 1（链接数据本身）
+for (let i = 1; i <= 5; i += 1) {
+  const r = await handle(req(K, { ip: "20.0.0.1" }), envQ, T0);
+  check(`D1 配额第 ${i} 次放行`, r.status === 200, `status=${r.status}`);
+}
+const q6 = await handle(req(K, { ip: "20.0.0.1" }), envQ, T0);
+check("D1 配额第 6 次被拒", q6.status === 429, `status=${q6.status}`);
+check("全程 KV 只有链接数据 1 次写入", kv2.writes === wq0, `writes=${kv2.writes}`);
+const boomDb2 = new StubDB();
+boomDb2.boom = true;
+const boomQ = await handle(req(K, { ip: "20.0.0.2" }), { ...env, DB: boomDb2, LINKS: kv2 }, T0);
+check("D1 挂掉时计数回退 KV 仍能发链", boomQ.status === 200 && kv2.writes === wq0 + 1, `status=${boomQ.status} writes=${kv2.writes}`);
 
 const dbBoom = new StubDB();
 dbBoom.boom = true;
