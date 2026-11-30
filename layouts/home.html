@@ -9,6 +9,8 @@
   <p>{{ site.Params.description }} · 收录 {{ len $sections }} 种刊物 / {{ len $issues }} 期</p>
 </section>
 
+{{- partial "wechat_follow.html" (dict "mode" "hero") }}
+
 {{- partial "hot_panel.html" (dict "view" "grid" "days" 7 "n" 8 "hide" true "title" "本周热榜" "more" "/hot/" "moreLabel" "完整榜单 →") }}
 
 <section class="cat-block">

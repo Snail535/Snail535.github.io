@@ -1245,3 +1245,63 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ===== 关注公众号引导（首页横幅 + 页脚细条） ===== */
+.mg-wx { font-family: inherit; }
+.mg-wx-hero {
+  display: flex; align-items: center; gap: 1rem;
+  max-width: 880px; margin: 1.4rem auto .5rem;
+  padding: 1rem 1.2rem;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+}
+.mg-wx-hero .mg-wx-qr {
+  flex: 0 0 auto; width: 88px; height: 88px;
+  border-radius: 8px; border: 1px solid var(--border);
+  background: #fff; object-fit: contain;
+}
+.mg-wx-body { flex: 1 1 auto; min-width: 0; }
+.mg-wx-title { font-size: 1.05rem; font-weight: 700; line-height: 1.5; margin-bottom: .35rem; }
+.mg-wx-desc { font-size: .82rem; color: var(--secondary); line-height: 1.75; }
+.mg-wx-cta { flex: 0 0 auto; font-size: .75rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+.mg-wx-footer {
+  margin: .5rem 0 0;
+  font-size: .78rem;
+  color: var(--secondary);
+  text-align: center;
+}
+.mg-wx-footer > summary {
+  display: flex; align-items: center; justify-content: center;
+  gap: .5rem; flex-wrap: wrap;
+  cursor: pointer; list-style: none; line-height: 1.8;
+}
+.mg-wx-footer > summary::-webkit-details-marker { display: none; }
+.mg-wx-footer .mg-wx-thumb {
+  width: 30px; height: 30px; border-radius: 5px;
+  border: 1px solid var(--border); background: #fff; object-fit: contain;
+  vertical-align: middle;
+}
+.mg-wx-footer b { color: var(--primary); }
+.mg-wx-more { opacity: .7; font-size: .72rem; }
+.mg-wx-footer[open] .mg-wx-more { display: none; }
+.mg-wx-pop {
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  margin-top: .7rem; padding: .9rem;
+  background: var(--entry); border: 1px solid var(--border); border-radius: 12px;
+}
+.mg-wx-pop img {
+  width: 168px; height: 168px; border-radius: 8px;
+  border: 1px solid var(--border); background: #fff; object-fit: contain;
+}
+.mg-wx-pop div { font-size: .76rem; color: var(--secondary); }
+
+@media (max-width: 680px) {
+  .mg-wx-hero { gap: .8rem; padding: .85rem 1rem; margin: 1.1rem 0 .4rem; }
+  .mg-wx-hero .mg-wx-qr { width: 72px; height: 72px; }
+  .mg-wx-title { font-size: .95rem; }
+  .mg-wx-desc { font-size: .78rem; }
+  .mg-wx-cta { display: none; }
+}

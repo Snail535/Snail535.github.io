@@ -1,0 +1,33 @@
+{{- /*
+  公众号关注引导模块。用法：
+    {{ partial "wechat_follow.html" (dict "mode" "hero") }}
+    {{ partial "wechat_follow.html" (dict "mode" "footer") }}
+  二维码图片放 static/wechat-qr.jpg，换码直接替换该文件即可。
+  手机端页脚用 <details> 点击展开，不依赖 hover。
+*/ -}}
+{{- $mode := .mode | default "hero" -}}
+{{- $qr := "/wechat-qr.jpg" | relURL -}}
+
+{{- if eq $mode "hero" -}}
+<section class="mg-wx mg-wx-hero" aria-label="关注公众号">
+  <img class="mg-wx-qr" src="{{ $qr }}" alt="新叶素材公众号二维码" loading="lazy">
+  <div class="mg-wx-body">
+    <div class="mg-wx-title">关注同名公众号「新叶素材」</div>
+    <div class="mg-wx-desc">上新提醒、缺期征集、读者专属邀请码活动，都会在公众号第一时间发布。微信扫码关注，不错过每一期。</div>
+  </div>
+  <div class="mg-wx-cta">微信扫一扫 →</div>
+</section>
+
+{{- else if eq $mode "footer" -}}
+<details class="mg-wx mg-wx-footer">
+  <summary>
+    <img class="mg-wx-thumb" src="{{ $qr }}" alt="" loading="lazy">
+    <span>喜欢这个站？关注同名公众号 <b>「新叶素材」</b>，上新和邀请码活动第一时间知道</span>
+    <span class="mg-wx-more">点开看二维码 ▾</span>
+  </summary>
+  <div class="mg-wx-pop">
+    <img src="{{ $qr }}" alt="新叶素材公众号二维码" loading="lazy">
+    <div>微信扫码关注 · 新叶素材</div>
+  </div>
+</details>
+{{- end -}}
