@@ -5,10 +5,10 @@
   二维码图片放 static/wechat-qr.jpg，换码直接替换该文件即可。
   手机端页脚用 <details> 点击展开，不依赖 hover。
 
-  手机浏览器无法直接识别页面里的二维码，因此：
-  - 微信内置浏览器：按钮自动变「一键关注公众号」，点开直接进公众号关注页。
-  - 外部手机浏览器：按钮变「点开二维码大图（长按可保存）」，
-    点开后长按保存图片到相册，再用微信「扫一扫 → 相册」识别关注。
+  二维码即可点击入口（无额外按钮）：
+  - 微信内置浏览器：点击二维码直接进公众号关注页，长按可识别。
+  - 外部手机浏览器：点击二维码打开原图大图，长按保存到相册，
+    再用微信「扫一扫 → 从相册选图」识别关注。
 */ -}}
 {{- $mode := .mode | default "hero" -}}
 {{- $qr := "/wechat-qr.jpg" | relURL -}}
@@ -16,26 +16,26 @@
 
 {{- if eq $mode "hero" -}}
 <section class="mg-wx mg-wx-hero" aria-label="关注公众号">
-  <a class="mg-wx-qr-link" href="{{ $qr }}" target="_blank" rel="noopener" aria-label="点开二维码大图">
+  <a class="mg-wx-qr-link" href="{{ $qr }}" target="_blank" rel="noopener" aria-label="点开公众号二维码">
     <img class="mg-wx-qr" src="{{ $qr }}" alt="新叶素材公众号二维码" loading="lazy">
   </a>
   <div class="mg-wx-body">
     <div class="mg-wx-title">关注同名公众号「新叶素材」</div>
-    <div class="mg-wx-desc">上新提醒、缺期征集、读者专属邀请码活动，都会在公众号第一时间发布。</div>
-    <div class="mg-wx-actions">
-      <a class="mg-wx-follow" href="{{ $qr }}" target="_blank" rel="noopener">点开二维码大图</a>
-      <span class="mg-wx-tip">手机浏览器用户：点上方二维码放大 → 长按保存到相册 → 微信「扫一扫」→ 从相册选图识别关注</span>
-    </div>
+    <div class="mg-wx-tip">上新提醒、缺期征集、邀请码活动第一时间发布</div>
+    <div class="mg-wx-tip mg-wx-howto">手机浏览器：点码放大 → 长按保存 → 微信扫一扫从相册识别</div>
   </div>
-  <div class="mg-wx-cta">微信扫一扫 →</div>
+  <a class="mg-wx-follow-btn" href="{{ $qr }}" target="_blank" rel="noopener">关注公众号 →</a>
 </section>
 <script>
 (function(){
   var isWx = /MicroMessenger/i.test(navigator.userAgent);
-  var els = document.querySelectorAll('.mg-wx-follow');
-  for (var i=0;i<els.length;i++){
-    if (isWx) { els[i].href='{{ $wx }}'; els[i].textContent='一键关注公众号'; }
-    else { els[i].href='{{ $qr }}'; els[i].textContent='点开二维码大图（长按可保存）'; }
+  var links = document.querySelectorAll('.mg-wx-qr-link');
+  for (var i=0;i<links.length;i++){
+    links[i].href = isWx ? '{{ $wx }}' : '{{ $qr }}';
+    var tip = links[i].parentNode.querySelector('.mg-wx-howto');
+    if (tip) tip.textContent = isWx ? '点击二维码直接关注 · 长按识别也可' : '手机浏览器：点码放大 → 长按保存 → 微信扫一扫从相册识别';
+    var btn = links[i].parentNode.querySelector('.mg-wx-follow-btn');
+    if (btn && isWx) { btn.href = '{{ $wx }}'; btn.textContent = '一键关注 →'; }
   }
 })();
 </script>
@@ -44,24 +44,24 @@
 <details class="mg-wx mg-wx-footer">
   <summary>
     <img class="mg-wx-thumb" src="{{ $qr }}" alt="" loading="lazy">
-    <span>喜欢这个站？关注同名公众号 <b>「新叶素材」</b>，上新和邀请码活动第一时间知道</span>
+    <span>关注同名公众号 <b>「新叶素材」</b>，上新和邀请码活动第一时间知道</span>
     <span class="mg-wx-more">点开看二维码 ▾</span>
   </summary>
   <div class="mg-wx-pop">
-    <a class="mg-wx-qr-link" href="{{ $qr }}" target="_blank" rel="noopener" aria-label="点开二维码大图">
+    <a class="mg-wx-qr-link" href="{{ $qr }}" target="_blank" rel="noopener" aria-label="点开公众号二维码">
       <img src="{{ $qr }}" alt="新叶素材公众号二维码" loading="lazy">
     </a>
-    <div>点二维码放大 → 长按保存到相册 → 微信扫一扫从相册识别</div>
-    <a class="mg-wx-follow" href="{{ $qr }}" target="_blank" rel="noopener">点开二维码大图</a>
+    <div class="mg-wx-tip mg-wx-howto">手机浏览器：点码放大 → 长按保存 → 微信扫一扫从相册识别</div>
   </div>
 </details>
 <script>
 (function(){
   var isWx = /MicroMessenger/i.test(navigator.userAgent);
-  var els = document.querySelectorAll('.mg-wx-follow');
-  for (var i=0;i<els.length;i++){
-    if (isWx) { els[i].href='{{ $wx }}'; els[i].textContent='一键关注公众号'; }
-    else { els[i].href='{{ $qr }}'; els[i].textContent='点开二维码大图（长按可保存）'; }
+  var links = document.querySelectorAll('.mg-wx-qr-link');
+  for (var i=0;i<links.length;i++){
+    links[i].href = isWx ? '{{ $wx }}' : '{{ $qr }}';
+    var tip = links[i].parentNode.querySelector('.mg-wx-howto');
+    if (tip && isWx) tip.textContent = '点击二维码直接关注 · 长按识别也可';
   }
 })();
 </script>
