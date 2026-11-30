@@ -1268,7 +1268,7 @@
 .mg-wx-body { flex: 1 1 auto; min-width: 0; }
 .mg-wx-title { font-size: 1.05rem; font-weight: 700; line-height: 1.5; margin-bottom: .35rem; }
 .mg-wx-tip { display: block; font-size: .78rem; color: var(--secondary); line-height: 1.7; }
-.mg-wx-howto { display: none; font-size: .74rem; color: var(--secondary); opacity: .8; margin-top: .25rem; }
+.mg-wx-howto { display: none; font-size: .74rem; color: #78c8a0; margin-top: .25rem; }
 .mg-wx-follow-btn {
   flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
   padding: .5rem 1.05rem; border-radius: 999px;
@@ -1311,13 +1311,13 @@
 
 @media (max-width: 680px) {
   .mg-wx-hero {
-    justify-content: center; gap: 1.15rem;
-    max-width: 880px; margin: .7rem auto .3rem; padding: .75rem 1rem;
+    justify-content: center; gap: .8rem;
+    max-width: 880px; margin: .7rem auto .3rem; padding: .65rem .8rem;
   }
-  .mg-wx-hero .mg-wx-qr { width: 128px; height: 128px; }
-  .mg-wx-body { flex: 0 1 auto; }
-  .mg-wx-title { font-size: .98rem; }
-  .mg-wx-tip { font-size: .74rem; }
-  .mg-wx-howto { display: block; }
+  .mg-wx-hero .mg-wx-qr { width: 100px; height: 100px; }
+  .mg-wx-body { flex: 1 1 auto; }
+  .mg-wx-title { font-size: .82rem; margin-bottom: .25rem; }
+  .mg-wx-tip { font-size: .66rem; line-height: 1.6; }
+  .mg-wx-howto { display: block; font-size: .6rem; }
   .mg-wx-follow-btn { display: none; }
 }

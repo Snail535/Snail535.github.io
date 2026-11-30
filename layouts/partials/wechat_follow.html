@@ -21,8 +21,8 @@
   </a>
   <div class="mg-wx-body">
     <div class="mg-wx-title">关注同名公众号「新叶素材」</div>
-    <div class="mg-wx-tip">上新提醒、缺期征集、邀请码活动第一时间发布</div>
-    <div class="mg-wx-tip mg-wx-howto">手机浏览器：点码放大 → 长按保存 → 微信扫一扫从相册识别</div>
+    <div class="mg-wx-tip">上新提醒 · 缺期征集 · 邀请码活动</div>
+    <div class="mg-wx-tip mg-wx-howto">点码放大 → 长按保存 → 微信扫一扫识别</div>
   </div>
   <a class="mg-wx-follow-btn" href="{{ $qr }}" target="_blank" rel="noopener">关注公众号 →</a>
 </section>
@@ -33,7 +33,7 @@
   for (var i=0;i<links.length;i++){
     links[i].href = isWx ? '{{ $wx }}' : '{{ $qr }}';
     var tip = links[i].parentNode.querySelector('.mg-wx-howto');
-    if (tip) tip.textContent = isWx ? '点击二维码直接关注 · 长按识别也可' : '手机浏览器：点码放大 → 长按保存 → 微信扫一扫从相册识别';
+    if (tip) tip.textContent = isWx ? '点击二维码直接关注 · 长按识别也可' : '点码放大 → 长按保存 → 微信扫一扫识别';
     var btn = links[i].parentNode.querySelector('.mg-wx-follow-btn');
     if (btn && isWx) { btn.href = '{{ $wx }}'; btn.textContent = '一键关注 →'; }
   }
@@ -51,7 +51,7 @@
     <a class="mg-wx-qr-link" href="{{ $qr }}" target="_blank" rel="noopener" aria-label="点开公众号二维码">
       <img src="{{ $qr }}" alt="新叶素材公众号二维码" loading="lazy">
     </a>
-    <div class="mg-wx-tip mg-wx-howto">手机浏览器：点码放大 → 长按保存 → 微信扫一扫从相册识别</div>
+    <div class="mg-wx-tip mg-wx-howto">点码放大 → 长按保存 → 微信扫一扫识别</div>
   </div>
 </details>
 <script>
