@@ -1305,3 +1305,18 @@
   .mg-wx-desc { font-size: .78rem; }
   .mg-wx-cta { display: none; }
 }
+
+/* 手机端：点开大图 / 一键关注按钮 */
+.mg-wx-qr-link { display: inline-block; line-height: 0; }
+.mg-wx-actions { margin-top: .55rem; }
+.mg-wx-follow {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .38rem .85rem; margin: .1rem 0 .35rem;
+  font-size: .78rem; font-weight: 700; line-height: 1.4;
+  color: #fff; background: #07c160;
+  border-radius: 999px; text-decoration: none; cursor: pointer;
+}
+.mg-wx-follow:hover, .mg-wx-follow:focus { opacity: .88; }
+.mg-wx-tip { display: block; font-size: .72rem; color: var(--secondary); line-height: 1.65; }
+.mg-wx-pop .mg-wx-follow { margin-top: .1rem; }
+.mg-wx-pop > div { font-size: .72rem; }
