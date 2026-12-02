@@ -1471,3 +1471,98 @@
   key: "2026-11-issue-222"
   label: "2026 年 11 月 · Issue 222"
   cloud: "外文期刊/月刊/HIW/2026/HIW222.jpg"
+
+# ---------- 2026-12-02 The Week Junior Science+Nature 5th Edition 特刊 ----------
+"WJS/2026/the_week_junior_science_nature_presents_fascinating_facts_amazing_answers_5th_edition_2026.pdf":
+  date: "2026-12"
+  key: "2026-12-fascinating-facts"
+  label: "2026 年 12 月 · Fascinating Facts 5th Edition"
+  cloud: "外文期刊/月刊/WJS/2026/WJSAN26.jpg"
+
+# ---------- 2026-12-02 MiniMag / WJ 特刊 key 覆盖 ----------
+"MMG/2025/MiniMag_-_EasyScience_Special_Edition_2_2025.pdf":
+  date: "2025-02"
+  key: "2025-02-easy-science-2"
+  label: "2025 年 2 月 · Easy Science Special Edition 2"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2502.jpg"
+"MMG/2025/MiniMag_-_EasyScience_Special_Edition_3_2025.pdf":
+  date: "2025-03"
+  key: "2025-03-easy-science-3"
+  label: "2025 年 3 月 · Easy Science Special Edition 3"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2503A.jpg"
+"MMG/2025/MiniMag_-_EasyScience_Special_Edition_5_2025.pdf":
+  date: "2025-05"
+  key: "2025-05-easy-science-5"
+  label: "2025 年 5 月 · Easy Science Special Edition 5"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2505A.jpg"
+"MMG/2025/MiniMag_-_Easy_Science_Special_Edition_-_Issue_3_2025.pdf":
+  date: "2025-03"
+  key: "2025-03-easy-science-issue-3"
+  label: "2025 年 3 月 · Easy Science Issue 3"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2503B.jpg"
+"MMG/2025/MiniMag_-_Easy_Science_Special_Edition_-_Issue_5_2025.pdf":
+  date: "2025-05"
+  key: "2025-05-easy-science-issue-5"
+  label: "2025 年 5 月 · Easy Science Issue 5"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2505B.jpg"
+"MMG/2025/MiniMag_-_Easy_Science_Special_Edition_-_May_2025.pdf":
+  date: "2025-05"
+  key: "2025-05-easy-science-may"
+  label: "2025 年 5 月 · Easy Science May"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2505C.jpg"
+"MMG/2026/MiniMag_-_Easy_Science_Special_Edition_-_Special_Edition_10_2026.pdf":
+  date: "2026-10"
+  key: "2026-10-easy-science-10"
+  label: "2026 年 10 月 · Easy Science Special Edition 10"
+  cloud: "外文期刊/月刊/MMG/2026/MMGES2610A.jpg"
+"MMG/2025/MiniMag_-_Easy_Science_Special_Edition_-_Special_Edition_6_2025.pdf":
+  date: "2025-06"
+  key: "2025-06-easy-science-6"
+  label: "2025 年 6 月 · Easy Science Special Edition 6"
+  cloud: "外文期刊/月刊/MMG/2025/MMGES2506A.jpg"
+"MMG/2024/MiniMag_-_EasyScience_Special_Edition_1_2024.pdf":
+  date: "2024-01"
+  key: "2024-01-easy-science-1"
+  label: "2024 年 1 月 · Easy Science Special Edition 1"
+  cloud: "外文期刊/月刊/MMG/2024/MMGES2401.jpg"
+"MMG/2024/MiniMag_-_Easy_Science_Special_Edition_2024.pdf":
+  date: "2024-12"
+  key: "2024-12-easy-science"
+  label: "2024 年 12 月 · Easy Science Special Edition"
+  cloud: "外文期刊/月刊/MMG/2024/MMGES2400.jpg"
+"MMG/2026/MiniMag_-_Easy_Science_Special_Edition_7_2026.pdf":
+  date: "2026-07"
+  key: "2026-07-easy-science-7"
+  label: "2026 年 7 月 · Easy Science Special Edition 7"
+  cloud: "外文期刊/月刊/MMG/2026/MMGES2607A.jpg"
+"MMG/2026/MiniMag_-_Easy_Science_Special_Edition_9_2026.pdf":
+  date: "2026-09"
+  key: "2026-09-easy-science-9"
+  label: "2026 年 9 月 · Easy Science Special Edition 9"
+  cloud: "外文期刊/月刊/MMG/2026/MMGES2609A.jpg"
+"MMG/2024/MiniMag_-_Ultimate_Activity_Collection_-_Fun_for_Kids_Volume_1_2024.pdf":
+  date: "2024-12"
+  key: "2024-12-ultimate-activity"
+  label: "2024 年 12 月 · Ultimate Activity Collection"
+  cloud: "外文期刊/月刊/MMG/2024/MMGUA2400.jpg"
+"WJS/2025/The_Week_Junior_Science_Nature_UK_-_Christmas_2025.pdf":
+  date: "2025-12"
+  key: "2025-12-christmas"
+  label: "2025 年 12 月 · Christmas Special"
+  cloud: "外文期刊/月刊/WJS/2025/WJS2512X.jpg"
+"WJU/2026/01/The_Week_Junior_All_About_America_2026.pdf":
+  date: "2026-01"
+  key: "2026-all-about-america"
+  label: "2026 · All About America"
+  cloud: "外文期刊/周刊/WJU/2026/WJUAA26.jpg"
+"WJU/2025/The_Week_Junior_The_Big_Debate_-_4th_Edition_-_June_2025.pdf":
+  date: "2025-06"
+  key: "2025-06-big-debate"
+  label: "2025 年 6 月 · The Big Debate 4th Edition"
+  cloud: "外文期刊/周刊/WJU/2025/WJUBD2506.jpg"
+
+"WJU/2025/12/The_Week_Junior_USA_-_Decemnber_12_2025.pdf":
+  date: "2025-12-12"
+  key: "2025-12-12-alt"
+  label: "2025 年 12 月 12 日 · 另版"
+  cloud: "外文期刊/周刊/WJU/2025/12/WJU251212B.jpg"
