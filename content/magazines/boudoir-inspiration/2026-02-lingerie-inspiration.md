@@ -13,7 +13,7 @@ file_size: "61.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_February_2026_Lingerie_Inspiration_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2026]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2026-02-lingerie-inspiration/cover.webp"

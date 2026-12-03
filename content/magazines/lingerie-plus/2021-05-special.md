@@ -13,7 +13,7 @@ file_size: "37.1 MB"
 adult: false
 cadence: "monthly"
 file_name: "Lingerie_Plus_Special_-_May_2021.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2021]
 cover:
   image: "/thumbs/magazines/lingerie-plus/2021-05-special/cover.webp"

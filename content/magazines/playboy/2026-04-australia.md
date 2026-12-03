@@ -13,7 +13,7 @@ file_size: "96.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Australia_-_April_2026.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2026]
 editions: ["Australia"]
 cover:

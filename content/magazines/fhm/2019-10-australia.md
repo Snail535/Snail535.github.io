@@ -13,7 +13,7 @@ file_size: "44.1 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_Australia__October_2019.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2019]
 editions: ["Australia"]
 cover:

@@ -13,7 +13,7 @@ file_size: "47.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Australia_-_November_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["Australia"]
 cover:

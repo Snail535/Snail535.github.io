@@ -13,7 +13,7 @@ file_size: "39.3 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_Australia__March_2023.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2023]
 editions: ["Australia"]
 cover:

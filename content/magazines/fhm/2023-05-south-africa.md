@@ -13,7 +13,7 @@ file_size: "39.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_South_Africa__May_2023.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2023]
 editions: ["South Africa"]
 cover:

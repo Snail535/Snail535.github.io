@@ -13,7 +13,7 @@ file_size: "41.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_South_Africa_-_June_2019.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2019]
 editions: ["South Africa"]
 cover:

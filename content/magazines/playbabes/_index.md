@@ -1,7 +1,7 @@
 ---
 title: "Playbabes Special Edition"
 weight: 260
-category: "男士杂志"
+category: "内衣泳装"
 cadence: "quarterly"
 color: "#9c27b0"
 adult: false

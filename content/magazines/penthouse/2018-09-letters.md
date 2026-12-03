@@ -13,7 +13,7 @@ file_size: "12.2 MB"
 adult: false
 cadence: "monthly"
 file_name: "Penthouse_Letters_-_September_2018.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2018]
 cover:
   image: "/thumbs/magazines/penthouse/2018-09-letters/cover.webp"

@@ -13,7 +13,7 @@ file_size: "55.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Lingerie_Plus_-_Special_December_2023.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2023]
 cover:
   image: "/thumbs/magazines/lingerie-plus/2023-12-special/cover.webp"

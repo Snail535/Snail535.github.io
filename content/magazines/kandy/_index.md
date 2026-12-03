@@ -1,7 +1,7 @@
 ---
 title: "Kandy"
 weight: 170
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#d81b60"
 adult: false

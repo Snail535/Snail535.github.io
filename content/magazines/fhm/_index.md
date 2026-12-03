@@ -1,7 +1,7 @@
 ---
 title: "FHM"
 weight: 160
-category: "男士杂志"
+category: "男士生活"
 cadence: "monthly"
 color: "#0057b8"
 adult: false

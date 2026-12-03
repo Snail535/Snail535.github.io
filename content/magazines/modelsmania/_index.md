@@ -1,7 +1,7 @@
 ---
 title: "ModelsMania"
 weight: 432
-category: "男士杂志"
+category: "时尚写真"
 cadence: "bimonthly"
 color: "#8e24aa"
 adult: false

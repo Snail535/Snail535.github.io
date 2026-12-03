@@ -13,7 +13,7 @@ file_size: "22.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "IOB_Inside_Out_Babes_-_October_2026_Special_Edition.pdf"
-categories: ["男士杂志"]
+categories: ["时尚写真"]
 years: [2026]
 cover:
   image: "/thumbs/magazines/inside-out-babes/2026-10-iob-special/cover.webp"

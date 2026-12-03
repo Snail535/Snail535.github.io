@@ -13,7 +13,7 @@ file_size: "29.8 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Croatia__Kolovoz_2017.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2017]
 editions: ["Croatia"]
 cover:

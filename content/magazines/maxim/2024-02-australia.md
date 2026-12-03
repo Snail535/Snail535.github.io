@@ -13,7 +13,7 @@ file_size: "109.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_Australia_-_February_2024.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2024]
 editions: ["Australia"]
 cover:

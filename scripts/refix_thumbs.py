@@ -193,7 +193,8 @@ def main():
 def adult_slugs():
     out = set()
     for md in CONTENT.glob("*/_index.md"):
-        if "男士杂志" in md.read_text(encoding="utf-8"):
+        txt = md.read_text(encoding="utf-8")
+        if any(c in txt for c in ("男士生活", "时尚写真", "内衣泳装")):
             out.add(md.parent.name)
     return out
 

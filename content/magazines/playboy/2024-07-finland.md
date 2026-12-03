@@ -13,7 +13,7 @@ file_size: "49.0 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Finland_-_July_2024.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2024]
 editions: ["Finland"]
 cover:

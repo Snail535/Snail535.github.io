@@ -1,7 +1,7 @@
 ---
 title: "Exotic"
 weight: 210
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#6b2fa0"
 adult: false

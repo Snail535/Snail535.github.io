@@ -13,7 +13,7 @@ file_size: "23.4 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_Australia__February_2021.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2021]
 editions: ["Australia"]
 cover:

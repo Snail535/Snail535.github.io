@@ -13,7 +13,7 @@ file_size: "57.0 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_January_2026_Boudoir_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2026]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2026-01-boudoir/cover.webp"

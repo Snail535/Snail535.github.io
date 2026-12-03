@@ -13,7 +13,7 @@ file_size: "56.1 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_SouthAfrica_-_September_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["South Africa"]
 cover:

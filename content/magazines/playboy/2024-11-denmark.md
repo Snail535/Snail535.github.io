@@ -13,7 +13,7 @@ file_size: "50.4 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Denmark_-_November_2024.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2024]
 editions: ["Denmark"]
 cover:

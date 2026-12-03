@@ -13,7 +13,7 @@ file_size: "98.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_Australia_-_October_2022.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2022]
 editions: ["Australia"]
 cover:

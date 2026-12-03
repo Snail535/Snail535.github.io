@@ -13,7 +13,7 @@ file_size: "28.0 MB"
 adult: false
 cadence: "monthly"
 file_name: "Kandy_Magazine_-_September_2024.pdf"
-categories: ["男士杂志"]
+categories: ["时尚写真"]
 years: [2024]
 cover:
   image: "/thumbs/magazines/kandy/2024-09-september/cover.webp"

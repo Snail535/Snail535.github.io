@@ -13,7 +13,7 @@ file_size: "47.3 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_South_Africa_-_February_2024.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2024]
 editions: ["South Africa"]
 cover:

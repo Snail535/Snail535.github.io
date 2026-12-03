@@ -193,7 +193,7 @@ magazines:
 
   - slug: playboy
     name: "Playboy"
-    category: "男士杂志"
+    category: "男士生活"
     folders: ["PLB", "Playboy"]
     cadence: "monthly"
     color: "#111111"
@@ -202,7 +202,7 @@ magazines:
 
   - slug: penthouse
     name: "Penthouse"
-    category: "男士杂志"
+    category: "男士生活"
     folders: ["PNT", "Penthouse"]
     cadence: "monthly"
     color: "#7b1e3b"
@@ -211,7 +211,7 @@ magazines:
 
   - slug: maxim
     name: "Maxim"
-    category: "男士杂志"
+    category: "男士生活"
     folders: ["MAX", "Maxim"]
     cadence: "monthly"
     color: "#b0202a"
@@ -220,7 +220,7 @@ magazines:
 
   - slug: fhm
     name: "FHM"
-    category: "男士杂志"
+    category: "男士生活"
     folders: ["FHM"]
     cadence: "monthly"
     color: "#0057b8"
@@ -229,7 +229,7 @@ magazines:
 
   - slug: kandy
     name: "Kandy"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["KDY", "Kandy"]
     cadence: "monthly"
     color: "#d81b60"
@@ -238,7 +238,7 @@ magazines:
 
   - slug: boudoir-inspiration
     name: "Boudoir Inspiration"
-    category: "男士杂志"
+    category: "内衣泳装"
     folders: ["BOU", "Boudoir"]
     cadence: "monthly"
     color: "#8e5a6b"
@@ -247,7 +247,7 @@ magazines:
 
   - slug: tempting-photo
     name: "Tempting Photo Magazine"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["TMP", "Tempting"]
     cadence: "monthly"
     color: "#e06c00"
@@ -256,7 +256,7 @@ magazines:
 
   - slug: bossing
     name: "Bossing"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["BOS"]
     cadence: "monthly"
     color: "#8b1e3f"
@@ -265,7 +265,7 @@ magazines:
 
   - slug: exotic
     name: "Exotic"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["EXO"]
     cadence: "monthly"
     color: "#6b2fa0"
@@ -274,7 +274,7 @@ magazines:
 
   - slug: inciter
     name: "Inciter"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["INC"]
     cadence: "monthly"
     color: "#c2185b"
@@ -283,7 +283,7 @@ magazines:
 
   - slug: inside-out-babes
     name: "Inside Out Babes"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["IOB"]
     cadence: "monthly"
     color: "#a31545"
@@ -292,7 +292,7 @@ magazines:
 
   - slug: lingerie-plus
     name: "Lingerie Plus"
-    category: "男士杂志"
+    category: "内衣泳装"
     folders: ["LGP"]
     cadence: "monthly"
     color: "#7d2b4b"
@@ -301,7 +301,7 @@ magazines:
 
   - slug: mancave-playbabes
     name: "Mancave Playbabes"
-    category: "男士杂志"
+    category: "内衣泳装"
     folders: ["MPB"]
     cadence: "bimonthly"
     color: "#4a1c2b"
@@ -310,7 +310,7 @@ magazines:
 
   - slug: playbabes
     name: "Playbabes Special Edition"
-    category: "男士杂志"
+    category: "内衣泳装"
     folders: ["PBS"]
     cadence: "quarterly"
     color: "#9c27b0"
@@ -319,7 +319,7 @@ magazines:
 
   - slug: rhk
     name: "RHK Magazine"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["RHK"]
     cadence: "monthly"
     color: "#5a3d7a"
@@ -328,7 +328,7 @@ magazines:
 
   - slug: ric
     name: "Riche Magazine"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["RIC"]
     cadence: "monthly"
     color: "#b8860b"
@@ -447,7 +447,7 @@ magazines:
   # ---------- 11-24 新增四刊（成人写真月刊，封面默认遮罩）----------
   - slug: bikini-plus
     name: "Bikini Plus"
-    category: "男士杂志"
+    category: "内衣泳装"
     folders: ["BP"]
     cadence: "monthly"
     color: "#e91e63"
@@ -457,7 +457,7 @@ magazines:
 
   - slug: mece-magazine
     name: "Mece Magazine"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["MCE"]
     cadence: "monthly"
     color: "#c2185b"
@@ -467,7 +467,7 @@ magazines:
 
   - slug: modelsmania
     name: "ModelsMania"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["MM"]
     cadence: "bimonthly"
     color: "#8e24aa"
@@ -477,7 +477,7 @@ magazines:
 
   - slug: purple-candy
     name: "Purple Candy"
-    category: "男士杂志"
+    category: "时尚写真"
     folders: ["PC"]
     cadence: "monthly"
     color: "#7e57c2"

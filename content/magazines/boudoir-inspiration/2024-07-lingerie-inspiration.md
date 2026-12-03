@@ -13,7 +13,7 @@ file_size: "61.1 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_July_2024_Lingerie_Inspiration_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2024]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2024-07-lingerie-inspiration/cover.webp"

@@ -13,7 +13,7 @@ file_size: "56.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_January_2025_Black_White_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2025]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2025-01-black-and-white/cover.webp"

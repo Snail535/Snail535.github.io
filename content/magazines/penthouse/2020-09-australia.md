@@ -13,7 +13,7 @@ file_size: "59.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "Penthouse_Australia_-_September_2020.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2020]
 editions: ["Australia"]
 cover:

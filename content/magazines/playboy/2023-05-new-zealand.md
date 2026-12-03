@@ -13,7 +13,7 @@ file_size: "40.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_New_Zealand__May_2023.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2023]
 editions: ["New Zealand"]
 cover:

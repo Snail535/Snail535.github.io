@@ -1,7 +1,7 @@
 ---
 title: "Bikini Plus"
 weight: 430
-category: "男士杂志"
+category: "内衣泳装"
 cadence: "monthly"
 color: "#e91e63"
 adult: false

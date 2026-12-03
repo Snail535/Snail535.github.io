@@ -13,7 +13,7 @@ file_size: "76.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Suid_Afrika_-_February_2022.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2022]
 editions: ["South Africa"]
 cover:

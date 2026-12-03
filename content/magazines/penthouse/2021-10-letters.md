@@ -13,7 +13,7 @@ file_size: "59.2 MB"
 adult: false
 cadence: "monthly"
 file_name: "Penthouse_Letters_-_October_2021.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2021]
 cover:
   image: "/thumbs/magazines/penthouse/2021-10-letters/cover.webp"

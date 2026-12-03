@@ -13,7 +13,7 @@ file_size: "44.2 MB"
 adult: false
 cadence: "quarterly"
 file_name: "Playbabes_Special_Edition_-_Swimsuit_Issue_2025.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2025]
 cover:
   image: "/thumbs/magazines/playbabes/2025-05-swimsuit/cover.webp"

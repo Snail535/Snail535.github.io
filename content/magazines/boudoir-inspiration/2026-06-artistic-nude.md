@@ -13,7 +13,7 @@ file_size: "58.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_June_2026_Artistic_Nude_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2026]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2026-06-artistic-nude/cover.webp"

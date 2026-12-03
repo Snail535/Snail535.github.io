@@ -13,7 +13,7 @@ file_size: "104.0 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_Australia_-_July_2023.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2023]
 editions: ["Australia"]
 cover:

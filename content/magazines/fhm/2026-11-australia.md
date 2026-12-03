@@ -13,7 +13,7 @@ file_size: "34.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_Australia_-_November_2026.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2026]
 editions: ["Australia"]
 cover:

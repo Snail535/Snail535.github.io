@@ -13,7 +13,7 @@ file_size: "77.3 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Finland_-_January_2026.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2026]
 editions: ["Finland"]
 cover:

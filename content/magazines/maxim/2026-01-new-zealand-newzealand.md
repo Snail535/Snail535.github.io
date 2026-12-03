@@ -13,7 +13,7 @@ file_size: "41.3 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_NewZealand_-_January_2026.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2026]
 editions: ["New Zealand"]
 cover:

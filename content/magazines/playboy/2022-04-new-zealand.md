@@ -13,7 +13,7 @@ file_size: "52.1 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_New_Zealand__April_2022.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2022]
 editions: ["New Zealand"]
 cover:

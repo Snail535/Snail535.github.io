@@ -13,7 +13,7 @@ file_size: "50.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_South_Africa_-_June_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["South Africa"]
 cover:

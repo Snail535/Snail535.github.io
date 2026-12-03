@@ -13,7 +13,7 @@ file_size: "34.2 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_South_Africa_-_January_2021.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2021]
 editions: ["South Africa"]
 cover:

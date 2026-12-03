@@ -1,7 +1,7 @@
 ---
 title: "RHK Magazine"
 weight: 270
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#5a3d7a"
 adult: false

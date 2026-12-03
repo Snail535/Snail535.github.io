@@ -13,7 +13,7 @@ file_size: "43.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Denmark__august_2021.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2021]
 editions: ["Denmark"]
 cover:

@@ -13,7 +13,7 @@ file_size: "102.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_SouthAfrica_-_August_2026.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2026]
 editions: ["South Africa"]
 cover:

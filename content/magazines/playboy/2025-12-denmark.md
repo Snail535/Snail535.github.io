@@ -13,7 +13,7 @@ file_size: "39.8 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Denmark_-_December_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["Denmark"]
 cover:

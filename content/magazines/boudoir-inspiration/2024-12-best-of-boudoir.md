@@ -13,7 +13,7 @@ file_size: "65.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_Best_of_Boudoir_2024_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2024]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2024-12-best-of-boudoir/cover.webp"

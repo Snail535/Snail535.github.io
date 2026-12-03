@@ -13,7 +13,7 @@ file_size: "41.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_Australia_-_July_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["Australia"]
 cover:

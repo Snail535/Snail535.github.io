@@ -1,7 +1,7 @@
 ---
 title: "Bossing"
 weight: 200
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#8b1e3f"
 adult: false

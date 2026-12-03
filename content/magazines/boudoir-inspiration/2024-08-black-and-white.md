@@ -13,7 +13,7 @@ file_size: "47.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_August_2024_Black_amp_amp_White_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2024]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2024-08-black-and-white/cover.webp"

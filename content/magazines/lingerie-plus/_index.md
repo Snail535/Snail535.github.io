@@ -1,7 +1,7 @@
 ---
 title: "Lingerie Plus"
 weight: 240
-category: "男士杂志"
+category: "内衣泳装"
 cadence: "monthly"
 color: "#7d2b4b"
 adult: false

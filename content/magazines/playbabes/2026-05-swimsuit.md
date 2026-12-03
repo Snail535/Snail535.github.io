@@ -13,7 +13,7 @@ file_size: "90.5 MB"
 adult: false
 cadence: "quarterly"
 file_name: "Playbabes_Special_Edition_-_Swimsuit_2026.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2026]
 cover:
   image: "/thumbs/magazines/playbabes/2026-05-swimsuit/cover.webp"

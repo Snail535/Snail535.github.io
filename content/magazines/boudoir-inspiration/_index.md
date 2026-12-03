@@ -1,7 +1,7 @@
 ---
 title: "Boudoir Inspiration"
 weight: 180
-category: "男士杂志"
+category: "内衣泳装"
 cadence: "monthly"
 color: "#8e5a6b"
 adult: false

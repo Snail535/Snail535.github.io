@@ -13,7 +13,7 @@ file_size: "14.4 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Philippines_-_November-December_2018.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2018]
 editions: ["Philippines"]
 cover:

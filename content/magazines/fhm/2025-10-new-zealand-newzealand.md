@@ -13,7 +13,7 @@ file_size: "136.8 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_NewZealand_-_October_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["New Zealand"]
 cover:

@@ -1,7 +1,7 @@
 ---
 title: "Penthouse"
 weight: 140
-category: "男士杂志"
+category: "男士生活"
 cadence: "monthly"
 color: "#7b1e3b"
 adult: false

@@ -1,7 +1,7 @@
 ---
 title: "Playboy"
 weight: 130
-category: "男士杂志"
+category: "男士生活"
 cadence: "monthly"
 color: "#111111"
 adult: false

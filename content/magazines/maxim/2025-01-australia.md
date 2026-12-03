@@ -13,7 +13,7 @@ file_size: "87.3 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_Australia_-_January_2025.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2025]
 editions: ["Australia"]
 cover:

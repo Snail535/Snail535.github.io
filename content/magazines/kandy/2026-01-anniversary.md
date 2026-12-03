@@ -13,7 +13,7 @@ file_size: "50.4 MB"
 adult: false
 cadence: "monthly"
 file_name: "Kandy_Magazine_-_15_Year_Anniversary_Issue_2026.pdf"
-categories: ["男士杂志"]
+categories: ["时尚写真"]
 years: [2026]
 cover:
   image: "/thumbs/magazines/kandy/2026-01-anniversary/cover.webp"

@@ -13,7 +13,7 @@ file_size: "25.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "IOB_Inside_Out_Babes_-_Spring_Edition_March_2022.pdf"
-categories: ["男士杂志"]
+categories: ["时尚写真"]
 years: [2022]
 cover:
   image: "/thumbs/magazines/inside-out-babes/2022-03-iob-spring/cover.webp"

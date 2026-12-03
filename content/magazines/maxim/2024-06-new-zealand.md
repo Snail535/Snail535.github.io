@@ -13,7 +13,7 @@ file_size: "91.0 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_New_Zealand_-_June_2024.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2024]
 editions: ["New Zealand"]
 cover:

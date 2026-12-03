@@ -13,7 +13,7 @@ file_size: "43.2 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_South_Africa__September_2021.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2021]
 editions: ["South Africa"]
 cover:

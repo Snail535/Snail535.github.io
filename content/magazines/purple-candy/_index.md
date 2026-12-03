@@ -1,7 +1,7 @@
 ---
 title: "Purple Candy"
 weight: 433
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#7e57c2"
 adult: false

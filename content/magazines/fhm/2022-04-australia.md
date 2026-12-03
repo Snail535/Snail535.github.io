@@ -13,7 +13,7 @@ file_size: "51.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_Australia__April_2022.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2022]
 editions: ["Australia"]
 cover:

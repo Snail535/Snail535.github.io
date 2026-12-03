@@ -13,7 +13,7 @@ file_size: "95.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Australia__October_2022.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2022]
 editions: ["Australia"]
 cover:

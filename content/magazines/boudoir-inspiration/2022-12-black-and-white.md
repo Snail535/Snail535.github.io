@@ -13,7 +13,7 @@ file_size: "46.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_Best_of_Black_and_White_2022_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2022]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2022-12-black-and-white/cover.webp"

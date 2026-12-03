@@ -13,7 +13,7 @@ file_size: "143.1 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Germany_Special_Digital_Edition__Jubil_228_ums-Edition_2017.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2017]
 editions: ["Germany"]
 cover:

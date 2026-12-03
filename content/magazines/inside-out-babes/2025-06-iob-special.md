@@ -13,7 +13,7 @@ file_size: "21.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "IOB_Inside_Out_Babes_-_Special_Edition_June_2025.pdf"
-categories: ["男士杂志"]
+categories: ["时尚写真"]
 years: [2025]
 cover:
   image: "/thumbs/magazines/inside-out-babes/2025-06-iob-special/cover.webp"

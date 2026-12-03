@@ -13,7 +13,7 @@ file_size: "49.5 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Finland_-_November_2023.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2023]
 editions: ["Finland"]
 cover:

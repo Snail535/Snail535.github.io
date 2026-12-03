@@ -53,7 +53,8 @@ def adult_issues():
     for md in sorted(CONTENT.glob("*/*.md")):
         if md.name == "_index.md":
             continue
-        if "男士杂志" not in md.read_text(encoding="utf-8"):
+        txt = md.read_text(encoding="utf-8")
+        if not any(c in txt for c in ("男士生活", "时尚写真", "内衣泳装")):
             continue
         out.append((md.parent.name, md.stem))
     return out

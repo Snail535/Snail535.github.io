@@ -13,7 +13,7 @@ file_size: "15.2 MB"
 adult: false
 cadence: "monthly"
 file_name: "Lingerie_Plus_Special_Edition_-_October_2024.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2024]
 cover:
   image: "/thumbs/magazines/lingerie-plus/2024-10-special/cover.webp"

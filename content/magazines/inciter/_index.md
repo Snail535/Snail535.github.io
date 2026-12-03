@@ -1,7 +1,7 @@
 ---
 title: "Inciter"
 weight: 220
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#c2185b"
 adult: false

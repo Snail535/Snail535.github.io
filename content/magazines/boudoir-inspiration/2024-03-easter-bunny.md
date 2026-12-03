@@ -13,7 +13,7 @@ file_size: "52.7 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_Easter_Bunny_2024_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2024]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2024-03-easter-bunny/cover.webp"

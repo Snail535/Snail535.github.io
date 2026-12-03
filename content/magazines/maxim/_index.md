@@ -1,7 +1,7 @@
 ---
 title: "Maxim"
 weight: 150
-category: "男士杂志"
+category: "男士生活"
 cadence: "monthly"
 color: "#b0202a"
 adult: false

@@ -13,7 +13,7 @@ file_size: "34.0 MB"
 adult: false
 cadence: "monthly"
 file_name: "FHM_NewZealand_-_July_2026.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2026]
 editions: ["New Zealand"]
 cover:

@@ -13,7 +13,7 @@ file_size: "120.9 MB"
 adult: false
 cadence: "monthly"
 file_name: "Playboy_Philippines_-_September-October_2019.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2019]
 editions: ["Philippines"]
 cover:

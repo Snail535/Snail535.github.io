@@ -1,7 +1,7 @@
 ---
 title: "Mancave Playbabes"
 weight: 250
-category: "男士杂志"
+category: "内衣泳装"
 cadence: "bimonthly"
 color: "#4a1c2b"
 adult: false

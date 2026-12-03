@@ -1,7 +1,7 @@
 ---
 title: "Riche Magazine"
 weight: 280
-category: "男士杂志"
+category: "时尚写真"
 cadence: "monthly"
 color: "#b8860b"
 adult: false

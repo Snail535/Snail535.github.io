@@ -13,7 +13,7 @@ file_size: "64.6 MB"
 adult: false
 cadence: "monthly"
 file_name: "Boudoir_Inspiration_-_October_2023_Lingerie_Inspiration_Issue.pdf"
-categories: ["男士杂志"]
+categories: ["内衣泳装"]
 years: [2023]
 cover:
   image: "/thumbs/magazines/boudoir-inspiration/2023-10-lingerie-inspiration/cover.webp"

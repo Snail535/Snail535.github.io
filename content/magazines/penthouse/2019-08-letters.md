@@ -13,7 +13,7 @@ file_size: "47.3 MB"
 adult: false
 cadence: "monthly"
 file_name: "Penthouse_Letters_-_August_2019.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2019]
 cover:
   image: "/thumbs/magazines/penthouse/2019-08-letters/cover.webp"

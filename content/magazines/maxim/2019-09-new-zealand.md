@@ -13,7 +13,7 @@ file_size: "39.4 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_New_Zealand_-_September_2019.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2019]
 editions: ["New Zealand"]
 cover:

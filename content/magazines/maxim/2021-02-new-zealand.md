@@ -13,7 +13,7 @@ file_size: "44.8 MB"
 adult: false
 cadence: "monthly"
 file_name: "Maxim_New_Zealand_-_February_2021.pdf"
-categories: ["男士杂志"]
+categories: ["男士生活"]
 years: [2021]
 editions: ["New Zealand"]
 cover:
