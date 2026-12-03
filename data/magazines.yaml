@@ -598,24 +598,15 @@ magazines:
     adult: false
     desc: "Spider，Cricket Media 出品的儿童文学杂志，为 6-9 岁孩子提供趣味故事与活动。"
   # ---------- 2026-12-02 新增：The Week Junior 系列 + MiniMag ----------
-  - slug: the-week-junior-uk
-    name: "The Week Junior UK"
+  - slug: the-week-junior
+    name: "The Week Junior"
     category: "儿童教育"
-    folders: ["WJK"]
+    folders: ["WJK", "WJU"]
     cadence: "weekly"
     color: "#1565c0"
     weight: 449
     adult: false
-    desc: "The Week Junior 英国版，面向 8-14 岁孩子的时事周刊，用孩子看得懂的语言讲世界。"
-  - slug: the-week-junior-usa
-    name: "The Week Junior USA"
-    category: "儿童教育"
-    folders: ["WJU"]
-    cadence: "weekly"
-    color: "#2e7d32"
-    weight: 450
-    adult: false
-    desc: "The Week Junior 美国版，面向 8-14 岁孩子的时事周刊，新闻、科学与文化一网打尽。"
+    desc: "The Week Junior，面向 8-14 岁孩子的时事周刊，UK / USA 双版本，用孩子看得懂的语言讲世界。"
   - slug: the-week-junior-science-nature
     name: "The Week Junior Science+Nature"
     category: "儿童教育"
