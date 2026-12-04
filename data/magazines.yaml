@@ -625,6 +625,51 @@ magazines:
     weight: 452
     adult: false
     desc: "MiniMag，面向小学生的趣味活动月刊，附动手游戏、贴纸与 Easy Science 科普特辑。"
+  - slug: artists-magazine
+    name: "Artists Magazine"
+    category: "艺术设计"
+    folders: ["AM"]
+    cadence: "bimonthly"
+    color: "#c62828"
+    weight: 501
+    adult: false
+    desc: "Artists Magazine，美国双月刊，面向绘画与创作爱好者的技法、材料与艺术家专题。"
+  - slug: leisure-painter
+    name: "Leisure Painter"
+    category: "艺术设计"
+    folders: ["LP"]
+    cadence: "monthly"
+    color: "#1565c0"
+    weight: 502
+    adult: false
+    desc: "Leisure Painter，英国水彩与绘画入门月刊，一步步教你画风景、静物与人物。"
+  - slug: leisure-painter-the-artist
+    name: "Leisure Painter & The Artist"
+    category: "艺术设计"
+    folders: ["LPA"]
+    cadence: "monthly"
+    color: "#6a1b9a"
+    weight: 503
+    adult: false
+    desc: "Leisure Painter & The Artist，2025 年起两本英国绘画名刊合并出版，技法与艺术家访谈合一。"
+  - slug: the-artist
+    name: "The Artist"
+    category: "艺术设计"
+    folders: ["TA"]
+    cadence: "monthly"
+    color: "#00838f"
+    weight: 504
+    adult: false
+    desc: "The Artist，英国老牌绘画月刊（创刊于 1931 年），面向画家的技法、材料与创作灵感。"
+  - slug: pleinair
+    name: "PleinAir"
+    category: "艺术设计"
+    folders: ["PA"]
+    cadence: "bimonthly"
+    color: "#2e7d32"
+    weight: 505
+    adult: false
+    desc: "PleinAir，美国户外写生双月刊，涵盖风景写生旅行、技法与画家故事。"
 
   # ---------- 预留位 ----------
   # 若要新增刊种，照抄一段改字段即可；PDF 目录不存在时脚本会跳过，不会报错。
