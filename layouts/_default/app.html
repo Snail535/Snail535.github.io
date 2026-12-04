@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $u := .Params.apk_url }}
+{{- $ver := .Params.apk_version | default "" }}
+{{- $size := .Params.apk_size | default "" }}
+{{- $date := .Params.apk_date | default "" }}
+<article class="about">
+  <header class="about-hero">
+    <div class="about-hero-main">
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.tagline }}<p class="about-tagline">{{ . }}</p>{{ end }}
+      <div class="about-stats">
+        {{- with $ver }}<div><b>{{ . }}</b><span>当前版本</span></div>{{ end }}
+        {{- with $size }}<div><b>{{ . }}</b><span>安装包大小</span></div>{{ end }}
+        {{- with $date }}<div><b>{{ . }}</b><span>发布日期</span></div>{{ end }}
+        <div><b>Android 7.0+</b><span>系统要求</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="about-guide">
+    <h2>下载安装</h2>
+    {{- with $u }}
+    <p><a class="about-btn" href="{{ . }}" target="_blank" rel="noopener">去夸克网盘下载 APK ↗</a></p>
+    {{- end }}
+    <ol class="about-guide-list">
+      <li>
+        <h3>下载 APK 安装包</h3>
+        <p>点上面的按钮打开夸克网盘分享，下载 <code>{{ .Params.apk_file | default "app.apk" }}</code>。先转存到自己网盘，然后下载到本地设备。</p>
+      </li>
+      <li>
+        <h3>允许安装未知来源应用</h3>
+        <p>首次安装时系统会提示「不允许安装未知应用」，按提示允许对应权限即可（各品牌手机路径略有不同，一般在安装弹窗里直接点允许）。装完可以再关掉。</p>
+      </li>
+      <li>
+        <h3>安装后打开即是完整站点</h3>
+        <p>客户端就是站点的全屏版：浏览、搜索、预览、下载入口、通行证全部一致。每天 3 次免费额度照常计算，邀请码兑换后不限次。</p>
+      </li>
+    </ol>
+    <p class="about-guide-tip">App 打开时会自动检查更新：有新版本时会弹窗提示，点「去更新」即可下载新安装包。新版本会直接放进同一个分享文件夹，下载链接长期不变。</p>
+  </section>
+
+  <div class="about-prose post-content">{{ .Content }}</div>
+</article>
+{{ end }}

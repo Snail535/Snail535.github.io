@@ -26,6 +26,9 @@
   </header>
 
   {{- $arcPwd := site.Params.archivePwd | default "" }}
+  {{- with .Params.intro }}
+  <section class="about-prose post-content about-intro">{{ . | markdownify }}</section>
+  {{- end }}
   <section class="about-guide">
     <h2>怎么下载、怎么解压</h2>
     <ol class="about-guide-list">
@@ -35,7 +38,7 @@
       </li>
       <li>
         <h3>下载那张 <code>.jpg</code></h3>
-        <p>网盘里存的是一张图片，它其实是「图种」——压缩包被接在图片后面。可以直接下载，也可以先转存到自己网盘再下。</p>
+        <p>网盘里存的是一张图片，它其实是「图种」——压缩包被接在图片后面。先转存到自己网盘，然后下载到本地设备。</p>
       </li>
       <li>
         <h3>把后缀改成 <code>.7z</code> 再解压</h3>

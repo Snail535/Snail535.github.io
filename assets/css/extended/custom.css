@@ -736,6 +736,15 @@
   max-width: none;
   font-size: .98rem;
 }
+.about-intro {
+  margin: 0 0 2.4rem;
+}
+.about-intro h2:first-child {
+  margin-top: .2rem;
+}
+.about-intro img {
+  margin: 1.1rem auto .2rem;
+}
 .about-prose h2 {
   margin: 2.2rem 0 .7rem;
   padding-left: .7rem;

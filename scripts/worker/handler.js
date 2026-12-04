@@ -422,6 +422,19 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
     return passStatusResponse(request, env, url, now);
   }
+  // 安卓客户端版本自检：KV 键 app:apk = { version, url, notes }；无记录时 ok:false
+  if (url.pathname === "/version") {
+    if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405, PUBLIC_CORS);
+    const rec = await env.LINKS.get("app:apk", { type: "json" });
+    if (!rec || !rec.version || !rec.url) {
+      return json({ ok: false, reason: "no_release" }, 200, PUBLIC_CORS);
+    }
+    return json(
+      { ok: true, version: rec.version, url: rec.url, notes: rec.notes || "" },
+      200,
+      PUBLIC_CORS
+    );
+  }
   if (url.pathname === "/gen" || url.pathname === "/codes") {
     if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405, PUBLIC_CORS);
     return url.pathname === "/gen" ? genResponse(env, url, now) : codesResponse(env, url);
