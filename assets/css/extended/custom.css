@@ -837,6 +837,93 @@
   line-height: 1.6;
   color: var(--secondary);
 }
+
+/* ---------- 安卓客户端卡片 ---------- */
+.about-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.4rem;
+  margin: 0 0 2.4rem;
+  padding: 1.5rem 1.7rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--entry), var(--code-bg));
+}
+.about-app h2 {
+  margin: 0 0 .7rem;
+  padding-left: .65rem;
+  border-left: 3px solid var(--primary);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.about-app-main { flex: 1 1 330px; }
+.about-app-main > p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.75;
+  color: var(--secondary);
+}
+.about-app-feats {
+  display: grid;
+  gap: .45rem;
+  margin: .85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-app-feats li {
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+.about-app-feats li::before {
+  content: "✓";
+  margin-right: .5rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+.about-app-side {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: .7rem;
+  padding-left: 1.4rem;
+  border-left: 1px dashed var(--border);
+}
+.about-app-ver b {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--primary);
+}
+.about-app-ver span {
+  display: block;
+  margin-top: .15rem;
+  font-size: .78rem;
+  color: var(--secondary);
+}
+.about-app-tip {
+  margin: 0;
+  font-size: .74rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+@media (max-width: 760px) {
+  .about-app-side {
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-left: 0;
+    padding-top: 1.05rem;
+    border-left: none;
+    border-top: 1px dashed var(--border);
+  }
+  .about-app-tip { flex: 1 1 100%; }
+}
 .about-contact {
   display: flex;
   flex-wrap: wrap;

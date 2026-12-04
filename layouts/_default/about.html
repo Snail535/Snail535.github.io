@@ -25,18 +25,6 @@
     </div>
   </header>
 
-  {{- with .Params.steps }}
-  <div class="about-steps">
-    {{- range . }}
-    <a class="about-step" href="{{ .url | relURL }}">
-      <h3>{{ .title }}</h3>
-      <p>{{ .desc }}</p>
-      <span class="about-step-link">{{ .label | default "进入" }} →</span>
-    </a>
-    {{- end }}
-  </div>
-  {{- end }}
-
   {{- $arcPwd := site.Params.archivePwd | default "" }}
   <section class="about-guide">
     <h2>怎么下载、怎么解压</h2>
@@ -63,6 +51,26 @@
     {{- end }}
     <p class="about-guide-tip">图种图片本身也印了这段说明，忘了可以打开那张图看一眼。</p>
   </section>
+
+  {{- with .Params.app }}
+  <section class="about-app">
+    <div class="about-app-main">
+      <h2>安卓客户端</h2>
+      <p>把杂志库装进手机桌面：打开就是站点的全屏版，不内置任何内容——站点更新了什么，App 里就是什么。</p>
+      <ul class="about-app-feats">
+        <li>全屏无广告，返回键等同网页后退</li>
+        <li>夸克网盘链接自动唤起夸克 App</li>
+        <li>启动时自动检查新版本，有更新会弹窗提醒</li>
+        <li>每日额度、邀请码与网页版完全通用</li>
+      </ul>
+    </div>
+    <div class="about-app-side">
+      <div class="about-app-ver"><b>v{{ .version }}</b><span>{{ .size }} · {{ .date }}</span></div>
+      <a class="about-btn" href="{{ .url }}" target="_blank" rel="noopener">下载安装包 ↗</a>
+      <p class="about-app-tip">仅支持 Android<br>首次安装需允许「未知来源应用」</p>
+    </div>
+  </section>
+  {{- end }}
 
   <div class="about-prose post-content">{{ .Content }}</div>
 
