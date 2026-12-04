@@ -51,11 +51,6 @@ url = "/about/"
 weight = 5
 
 [[menu.main]]
-name = "客户端"
-url = "/app/"
-weight = 6
-
-[[menu.main]]
 name = "搜索"
 url = "/search/"
 weight = 9
