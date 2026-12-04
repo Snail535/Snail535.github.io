@@ -416,15 +416,6 @@ magazines:
     no_edition: true
     desc: "Daphne's Diary，手账拼贴与手作灵感主题的手账刊，附贴纸与海报。"
 
-  - slug: spielbox
-    name: "Spielbox"
-    category: "游戏娱乐"
-    folders: ["SPB"]
-    cadence: "monthly"
-    color: "#7c3aed"
-    no_edition: true
-    desc: "Spielbox，德国老牌桌游杂志，附赠桌游扩展与玩法评测。"
-
   # ---------- 11-22 新增两刊（放末尾并显式指定 weight，避免其他刊物 weight 被重排）----------
   - slug: science-news
     name: "Science News"

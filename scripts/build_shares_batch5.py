@@ -49,7 +49,6 @@ RULES = {
     "china-report-asean":  ("外文期刊/月刊/CRA/{y}",   "CRA{y2}{mo:02d}.jpg"),
     "china-today":         ("外文期刊/月刊/CTD/{y}",   "CTD{y2}{mo:02d}.jpg"),
     "i-love-english-junior": ("外文期刊/月刊/ILE/{y}", "ILE{y2}{mo:02d}.jpg"),
-    "spielbox":            ("外文期刊/月刊/SPB/{y}",   "SPB{y2}{mo:02d}.jpg"),
     "learn-hot-english":   ("外文期刊/月刊/LHE/{y}",   None),  # 期号制，见下
 }
 

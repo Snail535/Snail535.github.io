@@ -6,7 +6,7 @@
 
 云盘命名规律（来自 scripts/.cloud_tree.json）：
     LHE{期号}.jpg          期号制（月刊，期号连续）
-    SPD/DPD/CTD/ILE/CRA/CRP/SPB {YY}{MM}.jpg   月份制
+    SPD/DPD/CTD/ILE/CRA/CRP {YY}{MM}.jpg   月份制
     DPD{YY}N{NN}.jpg       期号制（备选命名）
     IOB/LGP 的 Special 版本用 S 前缀；BOU/KDY/PBS 各有主题前缀
 """
@@ -68,31 +68,6 @@ for year in (2024, 2025, 2026):
         add(rel, date=f"{y:04d}-{mo:02d}", key=f"{y:04d}-{mo:02d}-issue-{issue}",
             label=f"{y} 年 {mo} 月 · Issue {issue}",
             cloud=f"外文期刊/月刊/LHE/{y}/LHE{issue}.jpg")
-
-# ---------------------------------------------------------------- SPB 月份制
-# Issue 号即月份号：SPB2401 = 2024 年 1 月。
-for year in (2024, 2025, 2026):
-    d = os.path.join(SRC, "SPB", str(year))
-    for f in sorted(os.listdir(d)):
-        if not f.lower().endswith(".pdf"):
-            continue
-        m = re.search(r"Issue_(\d+)_(\d{4})", f) or re.search(r"Spielbox_I(\d+)_(\d{4})", f)
-        if m:
-            mo = int(m.group(1))
-            rel = f"SPB/{year}/{f}"
-            add(rel, date=f"{year:04d}-{mo:02d}", key=f"{year:04d}-{mo:02d}",
-                label=f"{year} 年 {mo} 月",
-                cloud=f"外文期刊/月刊/SPB/{year}/SPB{year % 100:02d}{mo:02d}.jpg")
-            continue
-        m = re.search(r"-(January|February|March|April|May|June|July|August|September|October|November|December)_(\d{4})", f)
-        if m:
-            mo = ["January", "February", "March", "April", "May", "June", "July",
-                  "August", "September", "October", "November", "December"].index(m.group(1)) + 1
-            rel = f"SPB/{year}/{f}"
-            add(rel, date=f"{year:04d}-{mo:02d}", key=f"{year:04d}-{mo:02d}",
-                label=f"{year} 年 {mo} 月",
-                cloud=f"外文期刊/月刊/SPB/{year}/SPB{year % 100:02d}{mo:02d}.jpg")
-
 # ---------------------------------------------------------------- DPD
 # 月份制：文件名自带月份与日期；N 系列为同年第 N 期（1=1月 2=2月 3=4月 4=5月
 # 5=7月 6=8月 7=9月 8=11月），与封面 “number N” 一致。
