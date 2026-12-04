@@ -1321,3 +1321,36 @@
   .mg-wx-howto { display: block; font-size: .6rem; }
   .mg-wx-follow-btn { display: none; }
 }
+
+/* ==========================================================
+   吸顶头部：下滑时顶部导航（首页/杂志库/热榜/分类…）不随页面滚走
+   ========================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: var(--theme);
+  box-shadow: 0 1px 0 var(--border);
+}
+@media (max-width: 680px) {
+  /* 移动端：头部压成单行，菜单横向滑动，避免吸顶占满屏 */
+  .header-nav {
+    flex-wrap: nowrap;
+    align-items: center;
+    line-height: 48px;
+  }
+  .logo-inner-wrap .logo-sub-desc { display: none; }
+  .logo a { font-size: 18px; }
+  .logo a img,
+  .logo a svg { height: 26px; width: 26px; }
+  .menu {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-left: auto;
+  }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu li a { padding: 0 .55rem; font-size: .85rem; }
+}
