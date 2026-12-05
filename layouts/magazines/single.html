@@ -293,15 +293,26 @@
     }
 
     function copyText(t) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(t).then(function () { flash('链接已复制'); }, function () { flash('复制失败，请手动打开'); });
-      } else {
+      function legacy() {
+        // App WebView 会拒绝 async clipboard write，降级到 execCommand（需用户手势内）
         var ta = document.createElement('textarea');
         ta.value = t;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
-        try { document.execCommand('copy'); flash('链接已复制'); } catch (e) { flash('复制失败'); }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
         document.body.removeChild(ta);
+        flash(ok ? '链接已复制' : '复制失败，请手动打开');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () { flash('链接已复制'); }, legacy);
+      } else {
+        legacy();
       }
     }
 
