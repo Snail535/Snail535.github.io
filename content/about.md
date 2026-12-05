@@ -12,9 +12,9 @@ intro: |-
 
   ![全站刊物分类分布](/img/site-categories.png)
 app:
-  version: "1.0.1"
+  version: "1.0.2"
   size: "58 KB"
-  date: "2026-12-04"
+  date: "2026-12-05"
   url: "https://pan.quark.cn/s/a72cf150a7dd"
 contact:
   title: "缺期、链接失效，或者想推荐一本"

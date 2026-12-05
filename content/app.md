@@ -4,10 +4,10 @@ layout: "app"
 date: 2026-12-04T00:00:00+08:00
 draft: false
 tagline: "把杂志库装进手机桌面：全屏浏览，数据与站点实时同步。"
-apk_version: "1.0.1"
+apk_version: "1.0.2"
 apk_size: "58 KB"
-apk_date: "2026-12-04"
-apk_file: "新叶素材-v1.0.1.apk"
+apk_date: "2026-12-05"
+apk_file: "新叶素材-v1.0.2.apk"
 apk_url: "https://pan.quark.cn/s/a72cf150a7dd"
 ---
 
@@ -25,6 +25,7 @@ apk_url: "https://pan.quark.cn/s/a72cf150a7dd"
 
 ## 更新日志
 
+- **1.0.2（2026-12-05）**：修复在 App 内点击网盘按钮无反应的问题。
 - **1.0.1（2026-12-04）**：更换双叶图标。
 - **1.0.0（2026-12-04）**：首个公开版本。
 
