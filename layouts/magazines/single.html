@@ -162,6 +162,9 @@
     if (!box) return;
     var key = box.dataset.key || '';
     var api = (box.dataset.api || '').replace(/\/+$/, '');
+    // App 内 WebView 不支持 window.open 多窗口：改用 location.href，
+    // 由 App 的 WebViewClient 拦截外链并转交系统浏览器，本页不会跳走
+    var IN_APP = /XinyeApp\//.test(navigator.userAgent);
     var total = parseInt(box.dataset.limit, 10) || 3;
     var statusEl = box.querySelector('[data-role="status"]');
     var btns = Array.prototype.slice.call(box.querySelectorAll('[data-act]'));
@@ -304,11 +307,12 @@
 
     function deliver(act, url) {
       if (act === 'copy') copyText(url);
+      else if (IN_APP) location.href = url;
       else window.open(url, '_blank', 'noopener');
     }
 
     function viaApi(act) {
-      var win = act === 'open' ? window.open('', '_blank') : null;
+      var win = (act === 'open' && !IN_APP) ? window.open('', '_blank') : null;
       var qs = '?k=' + encodeURIComponent(key) +
         (adminKey ? '&t=' + encodeURIComponent(adminKey) : '') +
         (passMode && passPid ? '&p=' + encodeURIComponent(passPid) : '');
@@ -352,6 +356,7 @@
           }
           if (act === 'open') {
             if (win) win.location.href = b.url;
+            else if (IN_APP) location.href = b.url;
             else window.open(b.url, '_blank', 'noopener');
           } else {
             copyText(b.url);
