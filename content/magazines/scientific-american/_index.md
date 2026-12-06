@@ -7,7 +7,7 @@ color: "#c8102e"
 adult: false
 description: "科学美国人，历史最悠久的深度科普月刊。"
 cover:
-  thumb: "/thumbs/magazines/scientific-american/2026-11/thumb.webp"
+  thumb: "/thumbs/magazines/scientific-american/2027-01/thumb.webp"
   alt: "Scientific American"
 ---
 

@@ -7,7 +7,7 @@ color: "#8e24aa"
 adult: false
 description: "ModelsMania，双月刊模特写真集。"
 cover:
-  thumb: "/thumbs/magazines/modelsmania/2026-10/thumb.webp"
+  thumb: "/thumbs/magazines/modelsmania/2026-12/thumb.webp"
   alt: "ModelsMania"
 ---
 
