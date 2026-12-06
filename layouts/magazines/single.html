@@ -73,7 +73,7 @@
   <div class="mg-download" data-mgdl
        data-key="{{ $dlKey }}"
        data-api="{{ $api }}"
-       data-limit="{{ site.Params.linkDailyLimit | default 3 }}"
+       data-limit="{{ site.Params.linkDailyLimit | default 1 }}"
        {{- with $dlUrl }} data-dl="{{ . | base64Encode }}"{{ end }}>
     <h3>下载</h3>
     {{- if $dlHas }}
@@ -88,7 +88,7 @@
         <input type="text" placeholder="输入邀请码" maxlength="16" autocomplete="off" spellcheck="false" data-role="passinput">
         <button type="button" data-role="passredeem">解锁</button>
       </p>
-      <p class="mg-pass-box-hint">持通行证期间获取下载链接不限次，有效期以邀请码为准；通行证绑定兑换时的设备，不能跨设备使用。没有通行证也不影响每日 3 次额度。</p>
+      <p class="mg-pass-box-hint">持通行证期间获取下载链接不限次，有效期以邀请码为准；通行证绑定兑换时的设备，不能跨设备使用。没有通行证也不影响每日 1 次额度。</p>
       <p class="mg-pass-apply">还没有邀请码？<a href="/pass/">去通行证页看怎么申请 →</a></p>
     </div>
     {{- if hasSuffix (.Params.netdisk_file | default "") ".sssEFs" }}
@@ -165,7 +165,7 @@
     // App 内 WebView 不支持 window.open 多窗口：改用 location.href，
     // 由 App 的 WebViewClient 拦截外链并转交系统浏览器，本页不会跳走
     var IN_APP = /XinyeApp\//.test(navigator.userAgent);
-    var total = parseInt(box.dataset.limit, 10) || 3;
+    var total = parseInt(box.dataset.limit, 10) || 1;
     var statusEl = box.querySelector('[data-role="status"]');
     var btns = Array.prototype.slice.call(box.querySelectorAll('[data-act]'));
     var remaining = total;

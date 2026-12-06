@@ -452,13 +452,13 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     return json({ ok: false, reason: "method" }, 405, cors);
   }
   if (url.pathname !== "/link") {
-    return json({ ok: true, service: "magazine-links", limit: Number(env.DAILY_LIMIT) || 3 }, 200, cors);
+    return json({ ok: true, service: "magazine-links", limit: Number(env.DAILY_LIMIT) || 1 }, 200, cors);
   }
 
   const key = url.searchParams.get("k");
   if (!key) return json({ ok: false, reason: "missing_key" }, 400, cors);
 
-  const limit = Number(env.DAILY_LIMIT) || 3;
+  const limit = Number(env.DAILY_LIMIT) || 1;
   const ip = clientIp(request);
   const day = shanghaiDay(now);
   const counterKey = `c:${day}:${ip}`;

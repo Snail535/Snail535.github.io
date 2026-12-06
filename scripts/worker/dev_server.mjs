@@ -27,7 +27,7 @@ class MemoryKV {
 
 const env = {
   LINKS: new MemoryKV(),
-  DAILY_LIMIT: "5",
+  DAILY_LIMIT: "1",
   ALLOWED_ORIGINS: "http://127.0.0.1:8099,http://localhost:8099,http://127.0.0.1:8787",
 };
 
