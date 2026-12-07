@@ -1458,3 +1458,13 @@
   key: "2025-06-big-debate-4-th-usa"
   label: "2025 年 6 月 · Big Debate 4 th（USA 版）"
   cloud: "外文期刊/周刊/WJU/2025/WJUBD2506.jpg"
+"FAC/2026/Faces_English_Edition_-_Issue_1_2026.pdf":
+  date: "2026-01"
+  key: "2026-01"
+  label: "2026 年 1 月 – 2026 年 2 月"
+  cloud: "外文期刊/月刊/FAC/2026/FAC2601.jpg"
+"FAC/2026/Faces_English_Edition_-_Issue_2_2026.pdf":
+  date: "2026-03"
+  key: "2026-03"
+  label: "2026 年 3 月 – 2026 年 4 月"
+  cloud: "外文期刊/月刊/FAC/2026/FAC2603.jpg"

@@ -7,7 +7,7 @@ color: "#6b2fa0"
 adult: false
 description: "Exotic，异域风情的人像与写真专题。"
 cover:
-  thumb: "/thumbs/magazines/exotic/2026-11/thumb.webp"
+  thumb: "/thumbs/magazines/exotic/2026-12/thumb.webp"
   alt: "Exotic"
 ---
 

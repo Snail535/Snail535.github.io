@@ -7,7 +7,7 @@ color: "#1f4e79"
 adult: false
 description: "China Report，关注中国与南亚的学术季刊，SAGE 出版。"
 cover:
-  thumb: "/thumbs/magazines/china-report/2026-11/thumb.webp"
+  thumb: "/thumbs/magazines/china-report/2026-12/thumb.webp"
   alt: "China Report"
 ---
 

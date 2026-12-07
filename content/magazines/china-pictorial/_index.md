@@ -7,7 +7,7 @@ color: "#c8102e"
 adult: false
 description: "人民画报英文版，以图片记录中国社会发展与风土人文。"
 cover:
-  thumb: "/thumbs/magazines/china-pictorial/2026-08/thumb.webp"
+  thumb: "/thumbs/magazines/china-pictorial/2026-09/thumb.webp"
   alt: "China Pictorial"
 ---
 

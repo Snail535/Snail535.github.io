@@ -7,7 +7,7 @@ color: "#e11d48"
 adult: false
 description: "I Love English Junior（我爱英语少儿版），青少年英语学习月刊。"
 cover:
-  thumb: "/thumbs/magazines/i-love-english-junior/2026-11/thumb.webp"
+  thumb: "/thumbs/magazines/i-love-english-junior/2026-12/thumb.webp"
   alt: "I Love English Junior"
 ---
 

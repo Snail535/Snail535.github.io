@@ -7,7 +7,7 @@ color: "#0b6e4f"
 adult: false
 description: "中非话题英文刊，聚焦中国与非洲的经贸、投资与人文交流。"
 cover:
-  thumb: "/thumbs/magazines/china-africa/2026-10/thumb.webp"
+  thumb: "/thumbs/magazines/china-africa/2026-11-23/thumb.webp"
   alt: "China Africa"
 ---
 

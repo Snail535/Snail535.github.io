@@ -7,7 +7,7 @@ color: "#e91e63"
 adult: false
 description: "Bikini Plus，泳装与夏日风格写真月刊。"
 cover:
-  thumb: "/thumbs/magazines/bikini-plus/2026-11/thumb.webp"
+  thumb: "/thumbs/magazines/bikini-plus/2026-12/thumb.webp"
   alt: "Bikini Plus"
 ---
 
