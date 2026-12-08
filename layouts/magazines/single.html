@@ -156,6 +156,23 @@
   </script>
 
   {{- /* 下载入口配额：接口配置了走服务端计数，没配置就退化为浏览器本地计数 */ -}}
+  {{- /* 电脑端扫码转存弹窗（试点：仅 qr_popup: true 的期次启用） */ -}}
+  <script src="{{ "js/qrcode.min.js" | relURL }}"></script>
+  <style>
+  #mgQrOverlay { position: fixed; inset: 0; background: rgba(15,26,40,.62); display: none; z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+  #mgQrOverlay.is-on { display: flex; }
+  .mg-qr-stage { background: #d7e8f8; border-radius: 16px; padding: 28px 36px; display: flex; gap: 30px; align-items: center; max-width: 860px; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+  .mg-qr-card { background: #fff; border-radius: 12px; padding: 20px 26px 16px; text-align: center; max-width: 400px; }
+  .mg-qr-title { font-weight: 700; font-size: 17px; color: #1f2d3d; margin: 0 0 8px; }
+  .mg-qr-sub { color: #8a97a3; font-size: 13px; margin: 0 0 16px; }
+  .mg-qr-img { width: 180px; height: 180px; margin: 0 auto; border: 1px solid #e3e8ee; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .mg-qr-img svg { width: 168px; height: 168px; display: block; }
+  .mg-qr-line { height: 1px; background: #eef1f4; margin: 16px 0 12px; }
+  .mg-qr-bold { font-weight: 600; color: #1f2d3d; font-size: 14px; margin: 4px 0; line-height: 1.5; }
+  .mg-qr-blue { color: #2f7bd8; font-weight: 700; }
+  .mg-qr-shot { width: 210px; border-radius: 14px; display: block; }
+  @media (max-width: 760px), (max-height: 760px) { .mg-qr-stage { flex-direction: column; max-height: 92vh; overflow: auto; } .mg-qr-shot { width: 170px; } }
+  </style>
   <script>
   (function () {
     var box = document.querySelector('[data-mgdl]');
@@ -165,6 +182,10 @@
     // App 内 WebView 不支持 window.open 多窗口：改用 location.href，
     // 由 App 的 WebViewClient 拦截外链并转交系统浏览器，本页不会跳走
     var IN_APP = /XinyeApp\//.test(navigator.userAgent);
+    var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    var QR_POPUP = {{ if .Params.qr_popup }}true{{ else }}false{{ end }};
+    {{- $qrTitle := printf "%s %s" .Params.magazine (.Params.issue_label | default .Params.issue | default "") -}}
+    var QR_TITLE = {{ $qrTitle }};
     var total = parseInt(box.dataset.limit, 10) || 1;
     var statusEl = box.querySelector('[data-role="status"]');
     var btns = Array.prototype.slice.call(box.querySelectorAll('[data-act]'));
@@ -316,14 +337,50 @@
       }
     }
 
+    // 电脑端扫码转存弹窗：把当次 /link 返回的真实地址编成二维码，引导手机扫码转存
+    function showQrModal(url) {
+      var ov = document.getElementById('mgQrOverlay');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'mgQrOverlay';
+        ov.innerHTML =
+          '<div class="mg-qr-stage">' +
+            '<div class="mg-qr-card">' +
+              '<p class="mg-qr-title">资源名称：' + QR_TITLE + '</p>' +
+              '<p class="mg-qr-sub">打开夸克网盘APP-点击“我的”右上角扫码</p>' +
+              '<div class="mg-qr-img" data-role="qr"></div>' +
+              '<div class="mg-qr-line"></div>' +
+              '<p class="mg-qr-bold">由于资源仅允许手机端访问</p>' +
+              '<p class="mg-qr-bold">请使用 <span class="mg-qr-blue">夸克网盘</span> 或浏览器扫码打开</p>' +
+            '</div>' +
+            '<img class="mg-qr-shot" src="{{ "img/quark-scan-guide.jpg" | relURL }}" alt="夸克App扫码入口示意" loading="lazy">' +
+          '</div>';
+        ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('is-on'); });
+        document.body.appendChild(ov);
+      }
+      var qrBox = ov.querySelector('[data-role="qr"]');
+      if (qrBox.dataset.url !== url) {
+        qrBox.dataset.url = url;
+        try {
+          var q = qrcode(0, 'M');
+          q.addData(url);
+          q.make();
+          qrBox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0 });
+        } catch (e) { qrBox.textContent = '二维码生成失败'; }
+      }
+      ov.classList.add('is-on');
+    }
+
     function deliver(act, url) {
       if (act === 'copy') copyText(url);
+      else if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url);
       else if (IN_APP) location.href = url;
       else window.open(url, '_blank', 'noopener');
     }
 
     function viaApi(act) {
-      var win = (act === 'open' && !IN_APP) ? window.open('', '_blank') : null;
+      var popMode = (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE);
+      var win = (act === 'open' && !IN_APP && !popMode) ? window.open('', '_blank') : null;
       var qs = '?k=' + encodeURIComponent(key) +
         (adminKey ? '&t=' + encodeURIComponent(adminKey) : '') +
         (passMode && passPid ? '&p=' + encodeURIComponent(passPid) : '');
@@ -366,7 +423,8 @@
             paint();
           }
           if (act === 'open') {
-            if (win) win.location.href = b.url;
+            if (popMode) showQrModal(b.url);
+            else if (win) win.location.href = b.url;
             else if (IN_APP) location.href = b.url;
             else window.open(b.url, '_blank', 'noopener');
           } else {
