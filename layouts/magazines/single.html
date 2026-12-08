@@ -161,17 +161,15 @@
   <style>
   #mgQrOverlay { position: fixed; inset: 0; background: rgba(15,26,40,.62); display: none; z-index: 999; align-items: center; justify-content: center; padding: 20px; }
   #mgQrOverlay.is-on { display: flex; }
-  .mg-qr-stage { background: #d7e8f8; border-radius: 16px; padding: 28px 36px; display: flex; gap: 30px; align-items: center; max-width: 860px; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
-  .mg-qr-card { background: #fff; border-radius: 12px; padding: 20px 26px 16px; text-align: center; max-width: 400px; }
-  .mg-qr-title { font-weight: 700; font-size: 17px; color: #1f2d3d; margin: 0 0 8px; }
-  .mg-qr-sub { color: #8a97a3; font-size: 13px; margin: 0 0 16px; }
+  .mg-qr-stage { background: #fff; border-radius: 14px; padding: 26px 36px 22px; text-align: center; width: 430px; max-width: 92vw; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+  .mg-qr-title { font-weight: 700; font-size: 17px; color: #1f2d3d; margin: 0 0 9px; }
+  .mg-qr-sub { color: #8a97a3; font-size: 13px; margin: 0 0 14px; }
   .mg-qr-img { width: 180px; height: 180px; margin: 0 auto; border: 1px solid #e3e8ee; background: #fff; display: flex; align-items: center; justify-content: center; }
   .mg-qr-img svg { width: 168px; height: 168px; display: block; }
-  .mg-qr-line { height: 1px; background: #eef1f4; margin: 16px 0 12px; }
-  .mg-qr-bold { font-weight: 600; color: #1f2d3d; font-size: 14px; margin: 4px 0; line-height: 1.5; }
+  .mg-qr-line { height: 1px; background: #eef1f4; margin: 20px 0 14px; }
+  .mg-qr-bold { font-weight: 600; color: #1f2d3d; font-size: 14px; margin: 5px 0; line-height: 1.5; }
   .mg-qr-blue { color: #2f7bd8; font-weight: 700; }
-  .mg-qr-shot { width: 210px; border-radius: 14px; display: block; }
-  @media (max-width: 760px), (max-height: 760px) { .mg-qr-stage { flex-direction: column; max-height: 92vh; overflow: auto; } .mg-qr-shot { width: 170px; } }
+  @media (max-height: 640px) { .mg-qr-stage { max-height: 92vh; overflow: auto; } }
   </style>
   <script>
   (function () {
@@ -346,15 +344,12 @@
         ov.id = 'mgQrOverlay';
         ov.innerHTML =
           '<div class="mg-qr-stage">' +
-            '<div class="mg-qr-card">' +
               '<p class="mg-qr-title">资源名称：' + QR_TITLE + '</p>' +
               '<p class="mg-qr-sub">打开夸克网盘APP-点击“我的”右上角扫码</p>' +
               '<div class="mg-qr-img" data-role="qr"></div>' +
               '<div class="mg-qr-line"></div>' +
               '<p class="mg-qr-bold">由于资源仅允许手机端访问</p>' +
-              '<p class="mg-qr-bold">请使用 <span class="mg-qr-blue">夸克网盘</span> 或浏览器扫码打开</p>' +
-            '</div>' +
-            '<img class="mg-qr-shot" src="{{ "img/quark-scan-guide.jpg" | relURL }}" alt="夸克App扫码入口示意" loading="lazy">' +
+              '<p class="mg-qr-bold">请使用 <span class="mg-qr-blue">夸克网盘</span> 或 <span class="mg-qr-blue">夸克浏览器</span> 扫码打开</p>' +
           '</div>';
         ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('is-on'); });
         document.body.appendChild(ov);
