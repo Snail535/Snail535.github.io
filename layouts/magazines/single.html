@@ -290,15 +290,29 @@
       return (t.getUTCMonth() + 1) + '月' + t.getUTCDate() + '日 0 点';
     }
 
+    // 本期链接缓存：访客成功取过一次后存在自己设备 localStorage，可随时免接口重弹二维码
+    function cachedLink() {
+      try { return localStorage.getItem('mgLink:' + key) || ''; } catch (e) { return ''; }
+    }
+    function saveLink(u) {
+      if (!u) return;
+      try { localStorage.setItem('mgLink:' + key, u); } catch (e) {}
+    }
+
     function paint() {
-      btns.forEach(function (b) { b.disabled = remaining <= 0; });
+      // 本期已取过链接时，“打开夸克网盘”不因额度用尽而禁用（点击走本地缓存重弹）
+      btns.forEach(function (b) { b.disabled = remaining <= 0 && !(b.dataset.act === 'open' && cachedLink()); });
       box.classList.toggle('is-locked', remaining <= 0);
       if (adminMode) {
         statusEl.textContent = '管理密钥已启用，不限次数';
       } else if (passMode) {
         statusEl.textContent = '通行证有效，下载不限次';
       } else if (remaining <= 0) {
-        statusEl.textContent = '今日 ' + total + ' 次下载入口已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
+        if (cachedLink()) {
+          statusEl.textContent = '今日额度已用完，点上方“打开夸克网盘”可随时重新查看本期二维码（' + resetLabel() + '后恢复次数）';
+        } else {
+          statusEl.textContent = '今日 ' + total + ' 次下载入口已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
+        }
       } else if (api && !known) {
         statusEl.textContent = '每天最多 ' + total + ' 次，' + resetLabel() + '（北京时间）重置';
       } else {
@@ -419,6 +433,7 @@
             paint();
           }
           if (act === 'open') {
+            saveLink(b.url);
             if (popMode) showQrModal(b.url);
             else if (win) win.location.href = b.url;
             else if (IN_APP) location.href = b.url;
@@ -429,6 +444,8 @@
         })
         .catch(function () {
           if (win) win.close();
+          // 网络异常时若有本地缓存，直接重弹二维码兜底
+          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink()) { showQrModal(cachedLink()); return; }
           statusEl.textContent = '网络异常，未能获取下载入口，请稍后重试';
         });
     }
@@ -440,6 +457,7 @@
       try { url = atob(box.dataset.dl || ''); } catch (e) { url = ''; }
       if (!url) { statusEl.textContent = '下载入口缺失'; return; }
       bumpLocal(1);
+      saveLink(url);
       remaining = Math.max(0, total - used - 1);
       paint();
       deliver(act, url);
@@ -448,6 +466,11 @@
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.dataset.act;
+        // 电脑端弹窗模式：本期取过链接就直接用缓存重弹，不再调接口、不占次数
+        if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) {
+          var cached = cachedLink();
+          if (cached) { showQrModal(cached); return; }
+        }
         if (api) viaApi(act);
         else viaLocal(act);
       });
