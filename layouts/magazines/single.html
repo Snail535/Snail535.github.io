@@ -183,7 +183,8 @@
     // 由 App 的 WebViewClient 拦截外链并转交系统浏览器，本页不会跳走
     var IN_APP = /XinyeApp\//.test(navigator.userAgent);
     var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-    var QR_POPUP = {{ if .Params.qr_popup }}true{{ else }}false{{ end }};
+    {{- /* 默认开启扫码弹窗；个别期次想退回直跳，在 frontmatter 写 qr_popup: false */ -}}
+    var QR_POPUP = {{ if (isset .Params "qr_popup") }}{{ if .Params.qr_popup }}true{{ else }}false{{ end }}{{ else }}true{{ end }};
     {{- $qrTitle := printf "%s %s" .Params.magazine (.Params.issue_label | default .Params.issue | default "") -}}
     var QR_TITLE = {{ $qrTitle }};
     var total = parseInt(box.dataset.limit, 10) || 1;
