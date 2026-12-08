@@ -430,10 +430,10 @@
               try { localStorage.removeItem('mgPass'); } catch (e) {}
               if (passChip) { passChip.remove(); passChip = null; }
             }
+            if (act === 'open') saveLink(b.url); // 缓存必须先写入，paint 才能据此保持按钮可点
             paint();
           }
           if (act === 'open') {
-            saveLink(b.url);
             if (popMode) showQrModal(b.url);
             else if (win) win.location.href = b.url;
             else if (IN_APP) location.href = b.url;
