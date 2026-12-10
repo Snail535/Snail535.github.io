@@ -661,6 +661,33 @@ magazines:
     weight: 505
     adult: false
     desc: "PleinAir，美国户外写生双月刊，涵盖风景写生旅行、技法与画家故事。"
+  - slug: writing-magazine
+    name: "Writing Magazine"
+    category: "英语学习"
+    folders: ["WR"]
+    cadence: "monthly"
+    color: "#6a1b9a"
+    weight: 506
+    adult: false
+    desc: "Writing Magazine，英国写作月刊，涵盖小说、诗歌、非虚构的创作技法与投稿指南。"
+  - slug: booklist-reader
+    name: "Booklist Reader"
+    category: "文化生活"
+    folders: ["BLR"]
+    cadence: "monthly"
+    color: "#1565c0"
+    weight: 507
+    adult: false
+    desc: "Booklist Reader，美国图书馆协会推出的图书推荐刊，聚焦新书评测与阅读指南。"
+  - slug: i-love-unicorns
+    name: "I Love Unicorns"
+    category: "儿童教育"
+    folders: ["ILU"]
+    cadence: "bimonthly"
+    color: "#ec407a"
+    weight: 508
+    adult: false
+    desc: "I Love Unicorns，英国儿童手工活动册，包含迷宫、涂色、贴纸与趣味游戏。"
 
   # ---------- 预留位 ----------
   # 若要新增刊种，照抄一段改字段即可；PDF 目录不存在时脚本会跳过，不会报错。
