@@ -300,8 +300,8 @@
     }
 
     function paint() {
-      // 本期已取过链接时，“打开夸克网盘”不因额度用尽而禁用（点击走本地缓存重弹）
-      btns.forEach(function (b) { b.disabled = remaining <= 0 && !(b.dataset.act === 'open' && cachedLink()); });
+      // 本期已取过链接时，“打开夸克网盘”/“复制链接”不因额度用尽而禁用（点击走本地缓存重开/重弹）
+      btns.forEach(function (b) { b.disabled = remaining <= 0 && !((b.dataset.act === 'open' || b.dataset.act === 'copy') && cachedLink()); });
       box.classList.toggle('is-locked', remaining <= 0);
       if (adminMode) {
         statusEl.textContent = '管理密钥已启用，不限次数';
@@ -466,10 +466,13 @@
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.dataset.act;
-        // 电脑端弹窗模式：本期取过链接就直接用缓存重弹，不再调接口、不占次数
-        if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) {
-          var cached = cachedLink();
-          if (cached) { showQrModal(cached); return; }
+        // 本期取过链接后，重复点击直接用本地缓存，不再调接口、不占次数：
+        // 电脑端重弹二维码；手机浏览器/App 直接重开链接；复制按钮直接复制缓存地址
+        var cached = cachedLink();
+        if (cached) {
+          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) { showQrModal(cached); return; }
+          if (act === 'open' && (IS_MOBILE || IN_APP)) { deliver('open', cached); return; }
+          if (act === 'copy') { copyText(cached); return; }
         }
         if (api) viaApi(act);
         else viaLocal(act);
