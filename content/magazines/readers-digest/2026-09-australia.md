@@ -26,5 +26,6 @@ preview2: "/thumbs/magazines/readers-digest/2026-09-australia/p2.webp"
 preview3: "/thumbs/magazines/readers-digest/2026-09-australia/p3.webp"
 preview4: "/thumbs/magazines/readers-digest/2026-09-australia/p4.webp"
 download_pwd: ""
+netdisk_file: "RDGAU2608.jpg"
 has_download: true
 ---
