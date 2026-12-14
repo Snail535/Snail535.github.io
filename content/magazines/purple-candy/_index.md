@@ -7,7 +7,7 @@ color: "#7e57c2"
 adult: false
 description: "Purple Candy，时尚写真与人物专题月刊。"
 cover:
-  thumb: "/thumbs/magazines/purple-candy/2026-11/thumb.webp"
+  thumb: "/thumbs/magazines/purple-candy/2026-12/thumb.webp"
   alt: "Purple Candy"
 ---
 

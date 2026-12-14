@@ -7,7 +7,7 @@ color: "#c2185b"
 adult: false
 description: "Mece Magazine，时尚人物与写真专题月刊。"
 cover:
-  thumb: "/thumbs/magazines/mece-magazine/2026-09/thumb.webp"
+  thumb: "/thumbs/magazines/mece-magazine/2026-12/thumb.webp"
   alt: "Mece Magazine"
 ---
 

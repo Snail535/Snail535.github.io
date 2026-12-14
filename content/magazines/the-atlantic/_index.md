@@ -7,7 +7,7 @@ color: "#b31b1b"
 adult: false
 description: "大西洋月刊，长文与思想评论的重镇。"
 cover:
-  thumb: "/thumbs/magazines/the-atlantic/2026-12/thumb.webp"
+  thumb: "/thumbs/magazines/the-atlantic/2027-01-usa/thumb.webp"
   alt: "The Atlantic"
 ---
 
