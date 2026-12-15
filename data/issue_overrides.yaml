@@ -2024,3 +2024,352 @@
   key: "2026-05-issue-68"
   label: "2026 年 5 月 · Issue 68"
   cloud: "外文期刊/月刊/ILU/2026/ILU068.jpg"
+
+# 2026-12-15 BLY/EKP 两刊（thunder_inbox，期号命名）
+"BLY/2024/Bluey_Magazine_-_Issue_44_-_January_2024.pdf":
+  date: "2024-01"
+  key: "2024-01-issue-044"
+  label: "2024 年 1 月 · Issue 44"
+  cloud: "外文期刊/月刊/BLY/2024/BLY044.jpg"
+
+"BLY/2024/Bluey_Magazine_-_Issue_45_-_February_2024.pdf":
+  date: "2024-02"
+  key: "2024-02-issue-045"
+  label: "2024 年 2 月 · Issue 45"
+  cloud: "外文期刊/月刊/BLY/2024/BLY045.jpg"
+
+"BLY/2024/Bluey_Magazine_-_Issue_46_-_26_February_2024.pdf":
+  date: "2024-02"
+  key: "2024-02-issue-046"
+  label: "2024 年 2 月 · Issue 46"
+  cloud: "外文期刊/月刊/BLY/2024/BLY046.jpg"
+
+"BLY/2025/Bluey_Magazine_-_January_2025.pdf":
+  date: "2025-01"
+  key: "2025-01-issue-056"
+  label: "2025 年 1 月 · Issue 56"
+  cloud: "外文期刊/月刊/BLY/2025/BLY056.jpg"
+
+"BLY/2025/Bluey_Magazine_-_February_2025.pdf":
+  date: "2025-02"
+  key: "2025-02-issue-057"
+  label: "2025 年 2 月 · Issue 57"
+  cloud: "外文期刊/月刊/BLY/2025/BLY057.jpg"
+
+"BLY/2025/Bluey_Magazine_-_March_2025.pdf":
+  date: "2025-03"
+  key: "2025-03-issue-058"
+  label: "2025 年 3 月 · Issue 58"
+  cloud: "外文期刊/月刊/BLY/2025/BLY058.jpg"
+
+"BLY/2025/Bluey_Magazine_-_April_2025.pdf":
+  date: "2025-04"
+  key: "2025-04-issue-059"
+  label: "2025 年 4 月 · Issue 59"
+  cloud: "外文期刊/月刊/BLY/2025/BLY059.jpg"
+
+"BLY/2025/Bluey_Magazine_-_May_2025.pdf":
+  date: "2025-05"
+  key: "2025-05-issue-060"
+  label: "2025 年 5 月 · Issue 60"
+  cloud: "外文期刊/月刊/BLY/2025/BLY060.jpg"
+
+"BLY/2025/Bluey_Magazine_-_June_2025.pdf":
+  date: "2025-06"
+  key: "2025-06-issue-061"
+  label: "2025 年 6 月 · Issue 61"
+  cloud: "外文期刊/月刊/BLY/2025/BLY061.jpg"
+
+"BLY/2025/Bluey_Magazine_-_July_2025.pdf":
+  date: "2025-07"
+  key: "2025-07-issue-062"
+  label: "2025 年 7 月 · Issue 62"
+  cloud: "外文期刊/月刊/BLY/2025/BLY062.jpg"
+
+"BLY/2025/Bluey_Magazine_-_August_2025.pdf":
+  date: "2025-08"
+  key: "2025-08-issue-063"
+  label: "2025 年 8 月 · Issue 63"
+  cloud: "外文期刊/月刊/BLY/2025/BLY063.jpg"
+
+"BLY/2025/Bluey_Magazine_-_September_2025.pdf":
+  date: "2025-09"
+  key: "2025-09-issue-064"
+  label: "2025 年 9 月 · Issue 64"
+  cloud: "外文期刊/月刊/BLY/2025/BLY064.jpg"
+
+"BLY/2025/Bluey_Magazine_-_October_2025.pdf":
+  date: "2025-10"
+  key: "2025-10-issue-065"
+  label: "2025 年 10 月 · Issue 65"
+  cloud: "外文期刊/月刊/BLY/2025/BLY065.jpg"
+
+"BLY/2025/Bluey_Magazine_-_Issue_66_2025.pdf":
+  date: "2025-05"
+  key: "2025-05-issue-066"
+  label: "2025 年 5 月 · Issue 66"
+  cloud: "外文期刊/月刊/BLY/2025/BLY066.jpg"
+
+"BLY/2025/Bluey_Magazine_-_Issue_12_2025.pdf":
+  date: "2025-12"
+  key: "2025-12-issue-067"
+  label: "2025 年 12 月 · Issue 67"
+  cloud: "外文期刊/月刊/BLY/2025/BLY067.jpg"
+
+"BLY/2026/Bluey_Magazine_-_January_2026.pdf":
+  date: "2026-01"
+  key: "2026-01-issue-068"
+  label: "2026 年 1 月 · Issue 68"
+  cloud: "外文期刊/月刊/BLY/2026/BLY068.jpg"
+
+"BLY/2026/Bluey_Magazine_-_Issue_69_2026.pdf":
+  date: "2026-05"
+  key: "2026-05-issue-069"
+  label: "2026 年 5 月 · Issue 69"
+  cloud: "外文期刊/月刊/BLY/2026/BLY069.jpg"
+
+"BLY/2026/Bluey_Magazine_-_Issue_3_2026.pdf":
+  date: "2026-03"
+  key: "2026-03-issue-070"
+  label: "2026 年 3 月 · Issue 70"
+  cloud: "外文期刊/月刊/BLY/2026/BLY070.jpg"
+
+"BLY/2026/Bluey_Magazine_-_Issue_4_2026.pdf":
+  date: "2026-04"
+  key: "2026-04-issue-071"
+  label: "2026 年 4 月 · Issue 71"
+  cloud: "外文期刊/月刊/BLY/2026/BLY071.jpg"
+
+"BLY/2026/Bluey_Magazine_-_Issue_5_2026.pdf":
+  date: "2026-05"
+  key: "2026-05-issue-072"
+  label: "2026 年 5 月 · Issue 72"
+  cloud: "外文期刊/月刊/BLY/2026/BLY072.jpg"
+
+"BLY/2026/Bluey_Magazine_-_June_2026.pdf":
+  date: "2026-06"
+  key: "2026-06-issue-073"
+  label: "2026 年 6 月 · Issue 73"
+  cloud: "外文期刊/月刊/BLY/2026/BLY073.jpg"
+
+"BLY/2026/Bluey_Magazine_-_July_2026.pdf":
+  date: "2026-07"
+  key: "2026-07-issue-074"
+  label: "2026 年 7 月 · Issue 74"
+  cloud: "外文期刊/月刊/BLY/2026/BLY074.jpg"
+
+"BLY/2026/Bluey_Magazine_-_August_2026.pdf":
+  date: "2026-08"
+  key: "2026-08-issue-075"
+  label: "2026 年 8 月 · Issue 75"
+  cloud: "外文期刊/月刊/BLY/2026/BLY075.jpg"
+
+"BLY/2026/Bluey_Magazine_-_September_2026.pdf":
+  date: "2026-09"
+  key: "2026-09-issue-076"
+  label: "2026 年 9 月 · Issue 76"
+  cloud: "外文期刊/月刊/BLY/2026/BLY076.jpg"
+
+"BLY/2026/Bluey_Magazine_-_October_2026.pdf":
+  date: "2026-10"
+  key: "2026-10-issue-077"
+  label: "2026 年 10 月 · Issue 77"
+  cloud: "外文期刊/月刊/BLY/2026/BLY077.jpg"
+
+"BLY/2026/Bluey_Magazine_-_November_2026.pdf":
+  date: "2026-11"
+  key: "2026-11-issue-078"
+  label: "2026 年 11 月 · Issue 78"
+  cloud: "外文期刊/月刊/BLY/2026/BLY078.jpg"
+
+"BLY/2026/Bluey_Magazine_-_December_2026.pdf":
+  date: "2026-12"
+  key: "2026-12-issue-079"
+  label: "2026 年 12 月 · Issue 79"
+  cloud: "外文期刊/月刊/BLY/2026/BLY079.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_Issue_111_-_January_2024.pdf":
+  date: "2024-01"
+  key: "2024-01-issue-111"
+  label: "2024 年 1 月 · Issue 111"
+  cloud: "外文期刊/月刊/EKP/2024/EKP111.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_Issue_112_-_February_2024.pdf":
+  date: "2024-02"
+  key: "2024-02-issue-112"
+  label: "2024 年 2 月 · Issue 112"
+  cloud: "外文期刊/月刊/EKP/2024/EKP112.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_Issue_113_-_March_2024.pdf":
+  date: "2024-03"
+  key: "2024-03-issue-113"
+  label: "2024 年 3 月 · Issue 113"
+  cloud: "外文期刊/月刊/EKP/2024/EKP113.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_April_2024.pdf":
+  date: "2024-04"
+  key: "2024-04-issue-114"
+  label: "2024 年 4 月 · Issue 114"
+  cloud: "外文期刊/月刊/EKP/2024/EKP114.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_May_2024.pdf":
+  date: "2024-05"
+  key: "2024-05-issue-115"
+  label: "2024 年 5 月 · Issue 115"
+  cloud: "外文期刊/月刊/EKP/2024/EKP115.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_June_2024.pdf":
+  date: "2024-06"
+  key: "2024-06-issue-116"
+  label: "2024 年 6 月 · Issue 116"
+  cloud: "外文期刊/月刊/EKP/2024/EKP116.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_September_2024.pdf":
+  date: "2024-09"
+  key: "2024-09-issue-119"
+  label: "2024 年 9 月 · Issue 119"
+  cloud: "外文期刊/月刊/EKP/2024/EKP119.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_October_2024.pdf":
+  date: "2024-10"
+  key: "2024-10-issue-120"
+  label: "2024 年 10 月 · Issue 120"
+  cloud: "外文期刊/月刊/EKP/2024/EKP120.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_November_2024.pdf":
+  date: "2024-11"
+  key: "2024-11-issue-121"
+  label: "2024 年 11 月 · Issue 121"
+  cloud: "外文期刊/月刊/EKP/2024/EKP121.jpg"
+
+"EKP/2024/Eco_Kids_Planet_Magazine_-_December_2024.pdf":
+  date: "2024-12"
+  key: "2024-12-issue-122"
+  label: "2024 年 12 月 · Issue 122"
+  cloud: "外文期刊/月刊/EKP/2024/EKP122.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_January_2025.pdf":
+  date: "2025-01"
+  key: "2025-01-issue-123"
+  label: "2025 年 1 月 · Issue 123"
+  cloud: "外文期刊/月刊/EKP/2025/EKP123.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_February_2025.pdf":
+  date: "2025-02"
+  key: "2025-02-issue-124"
+  label: "2025 年 2 月 · Issue 124"
+  cloud: "外文期刊/月刊/EKP/2025/EKP124.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_March_2025.pdf":
+  date: "2025-03"
+  key: "2025-03-issue-125"
+  label: "2025 年 3 月 · Issue 125"
+  cloud: "外文期刊/月刊/EKP/2025/EKP125.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_April_2025.pdf":
+  date: "2025-04"
+  key: "2025-04-issue-126"
+  label: "2025 年 4 月 · Issue 126"
+  cloud: "外文期刊/月刊/EKP/2025/EKP126.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_May_2025.pdf":
+  date: "2025-05"
+  key: "2025-05-issue-127"
+  label: "2025 年 5 月 · Issue 127"
+  cloud: "外文期刊/月刊/EKP/2025/EKP127.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_June_2025.pdf":
+  date: "2025-06"
+  key: "2025-06-issue-128"
+  label: "2025 年 6 月 · Issue 128"
+  cloud: "外文期刊/月刊/EKP/2025/EKP128.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_July-August_2025.pdf":
+  date: "2025-07"
+  key: "2025-07-issue-129"
+  label: "2025 年 7 月 · Issue 129"
+  cloud: "外文期刊/月刊/EKP/2025/EKP129.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_October_2025.pdf":
+  date: "2025-10"
+  key: "2025-10-issue-132"
+  label: "2025 年 10 月 · Issue 132"
+  cloud: "外文期刊/月刊/EKP/2025/EKP132.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_November_2025.pdf":
+  date: "2025-11"
+  key: "2025-11-issue-133"
+  label: "2025 年 11 月 · Issue 133"
+  cloud: "外文期刊/月刊/EKP/2025/EKP133.jpg"
+
+"EKP/2025/Eco_Kids_Planet_Magazine_-_December_2025.pdf":
+  date: "2025-12"
+  key: "2025-12-issue-134"
+  label: "2025 年 12 月 · Issue 134"
+  cloud: "外文期刊/月刊/EKP/2025/EKP134.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_January_2026.pdf":
+  date: "2026-01"
+  key: "2026-01-issue-135"
+  label: "2026 年 1 月 · Issue 135"
+  cloud: "外文期刊/月刊/EKP/2026/EKP135.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_February_2026.pdf":
+  date: "2026-02"
+  key: "2026-02-issue-136"
+  label: "2026 年 2 月 · Issue 136"
+  cloud: "外文期刊/月刊/EKP/2026/EKP136.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_March_2026.pdf":
+  date: "2026-03"
+  key: "2026-03-issue-137"
+  label: "2026 年 3 月 · Issue 137"
+  cloud: "外文期刊/月刊/EKP/2026/EKP137.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_April_2026.pdf":
+  date: "2026-04"
+  key: "2026-04-issue-138"
+  label: "2026 年 4 月 · Issue 138"
+  cloud: "外文期刊/月刊/EKP/2026/EKP138.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_May_2026.pdf":
+  date: "2026-05"
+  key: "2026-05-issue-139"
+  label: "2026 年 5 月 · Issue 139"
+  cloud: "外文期刊/月刊/EKP/2026/EKP139.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_June_2026.pdf":
+  date: "2026-06"
+  key: "2026-06-issue-140"
+  label: "2026 年 6 月 · Issue 140"
+  cloud: "外文期刊/月刊/EKP/2026/EKP140.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_July-August_2026.pdf":
+  date: "2026-07"
+  key: "2026-07-issue-141"
+  label: "2026 年 7 月 · Issue 141"
+  cloud: "外文期刊/月刊/EKP/2026/EKP141.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_September_2026.pdf":
+  date: "2026-09"
+  key: "2026-09-issue-143"
+  label: "2026 年 9 月 · Issue 143"
+  cloud: "外文期刊/月刊/EKP/2026/EKP143.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_October_2026.pdf":
+  date: "2026-10"
+  key: "2026-10-issue-144"
+  label: "2026 年 10 月 · Issue 144"
+  cloud: "外文期刊/月刊/EKP/2026/EKP144.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_November_2026.pdf":
+  date: "2026-11"
+  key: "2026-11-issue-145"
+  label: "2026 年 11 月 · Issue 145"
+  cloud: "外文期刊/月刊/EKP/2026/EKP145.jpg"
+
+"EKP/2026/Eco_Kids_Planet_Magazine_-_December_2026.pdf":
+  date: "2026-12"
+  key: "2026-12-issue-146"
+  label: "2026 年 12 月 · Issue 146"
+  cloud: "外文期刊/月刊/EKP/2026/EKP146.jpg"

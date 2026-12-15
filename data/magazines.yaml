@@ -616,6 +616,25 @@ magazines:
     weight: 452
     adult: false
     desc: "MiniMag，面向小学生的趣味活动月刊，附动手游戏、贴纸与 Easy Science 科普特辑。"
+  # ---------- 2026-12-15 新增：Bluey / Eco Kids Planet ----------
+  - slug: bluey
+    name: "Bluey"
+    category: "儿童教育"
+    folders: ["BLY"]
+    cadence: "monthly"
+    color: "#f57c00"
+    weight: 453
+    adult: false
+    desc: "Bluey，澳洲超人气动画同名儿童月刊，贴纸、涂色、手工与故事游戏，陪孩子玩中学。"
+  - slug: eco-kids-planet
+    name: "Eco Kids Planet"
+    category: "儿童教育"
+    folders: ["EKP"]
+    cadence: "monthly"
+    color: "#43a047"
+    weight: 454
+    adult: false
+    desc: "Eco Kids Planet，英国获奖儿童自然科普月刊，用项目、拼图和海报带孩子认识地球与野生动物。"
   - slug: artists-magazine
     name: "Artists Magazine"
     category: "艺术设计"

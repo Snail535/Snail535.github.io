@@ -90,7 +90,8 @@ def main() -> int:
     args = ap.parse_args()
 
     data: dict[str, dict] = json.loads(LINKS.read_text(encoding="utf-8"))
-    keys = list(data)[args.offset:]
+    keys = [k for k in list(data) if isinstance(data[k], dict)]  # 跳过 __probe 等非条目键
+    keys = keys[args.offset:]
     if args.match:
         keys = [k for k in keys if args.match in k]
     if args.limit:
