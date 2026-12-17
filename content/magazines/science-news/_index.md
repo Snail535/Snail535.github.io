@@ -7,7 +7,7 @@ color: "#e8663d"
 adult: false
 description: "科学新闻，美国老牌科学周刊，快速报道最新科研进展与发现。"
 cover:
-  thumb: "/thumbs/magazines/science-news/2026-12/thumb.webp"
+  thumb: "/thumbs/magazines/science-news/2027-01/thumb.webp"
   alt: "Science News"
 ---
 
