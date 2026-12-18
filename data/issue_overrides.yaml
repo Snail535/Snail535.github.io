@@ -2373,3 +2373,34 @@
   key: "2026-12-issue-146"
   label: "2026 年 12 月 · Issue 146"
   cloud: "外文期刊/月刊/EKP/2026/EKP146.jpg"
+
+# ==== 2026-12-18 freemagazinespdf 批次（10期）====
+"ECO/2026/12月/The_Economist_-_The_World_Ahead_2027.pdf":
+  date: "2026-12"
+  key: "2026-12-world-ahead"
+  label: "2027 世界展望特刊 · The World Ahead"
+  cloud: "外文期刊/周刊/ECO/2026/12月/ECOWA27.jpg"
+
+"NS/2026/12月/New_Scientist_International_-_19_26_Dec_2026_Jan_2_2027.pdf":
+  date: "2026-12-19"
+  key: "2026-12-19-international"
+  label: "2026 年 12 月 19 日 – 2027 年 1 月 2 日"
+  cloud: "外文期刊/周刊/NS/2026/12月/NS261219.jpg"
+
+"WJS/2026/The_Week_Junior_Science_Nature_UK_-_Issue_108_Christmas_2026.pdf":
+  date: "2026-12"
+  key: "2026-12-christmas"
+  label: "2026 年 12 月 · Christmas Special (Issue 108)"
+  cloud: "外文期刊/月刊/WJS/2026/WJS2612X.jpg"
+
+"FOR/2027/USA/Forbes_USA_-_December_2026_January_2027.pdf":
+  date: "2027-01"
+  key: "2027-01-usa"
+  label: "2026 年 12 月 – 2027 年 1 月"
+  cloud: "外文期刊/月刊/FOR/2027/USA/FORUS2701.jpg"
+
+"FOR/2027/Africa/Forbes_Africa_-_December_2026_January_2027.pdf":
+  date: "2027-01"
+  key: "2027-01-africa"
+  label: "2026 年 12 月 – 2027 年 1 月"
+  cloud: "外文期刊/月刊/FOR/2027/Africa/FORAF2701.jpg"
