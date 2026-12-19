@@ -194,6 +194,8 @@
     var btns = Array.prototype.slice.call(box.querySelectorAll('[data-act]'));
     var remaining = total;
     var known = false; // 接口模式下，服务端返回过余量没有
+    // 每个网盘各自一套每日配额：接口返回 quota 映射后按平台记录
+    var quotaRemain = { quark: total, xunlei: total, baidu: total };
     var adminMode = false;
 
     // 通行证：在通行证页用邀请码兑换后存 localStorage，所有详情页共用
@@ -214,6 +216,8 @@
 
     function markPassMode(exp) {
       passMode = true;
+      remaining = total;
+      quotaRemain = { quark: total, xunlei: total, baidu: total };
       if (passChip) return;
       var h3 = box.querySelector('h3');
       if (h3) {
@@ -307,13 +311,9 @@
     var PLATFORM_NAMES = { quark: '夸克网盘', xunlei: '迅雷云盘', baidu: '百度网盘' };
     var curPlatform = 'quark';
 
-    // 按接口返回的 platforms 列表显示/隐藏各平台按钮
+    // 按接口返回的 platforms 列表记录可用平台（三平台打开按钮始终显示，缺的平台点了会提示未开通）
     function applyPlatforms(list) {
       if (!list || !list.length) return;
-      btns.forEach(function (b) {
-        var p = b.dataset.platform || 'quark';
-        b.hidden = list.indexOf(p) === -1;
-      });
       if (list.indexOf(curPlatform) === -1) curPlatform = list[0];
     }
 
@@ -324,12 +324,13 @@
         var act = b.dataset.act;
         var cached = cachedLink(p);
         var canReopen = (act === 'open' || act === 'copy') && cached;
-        b.disabled = remaining <= 0 && !canReopen;
+        b.disabled = quotaRemain[p] <= 0 && !canReopen;
         // 三平台“打开”按钮常显（无接口时只留夸克）；“复制”按钮在该平台链接已缓存后才出现
         if (act === 'open') b.hidden = !api && p !== 'quark';
         else if (act === 'copy') b.hidden = api ? !cached : p !== 'quark';
       });
-      box.classList.toggle('is-locked', remaining <= 0);
+      var anyLeft = Object.keys(quotaRemain).some(function (p) { return quotaRemain[p] > 0; });
+      box.classList.toggle('is-locked', !anyLeft && !cachedLink(curPlatform));
       if (adminMode) {
         statusEl.textContent = '管理密钥已启用，不限次数';
       } else if (passMode) {
@@ -337,13 +338,15 @@
       } else if (remaining <= 0) {
         if (cachedLink(curPlatform)) {
           statusEl.textContent = '今日额度已用完，点上方“打开' + (PLATFORM_NAMES[curPlatform] || '网盘') + '”可随时重新查看本期二维码（' + resetLabel() + '后恢复次数）';
+        } else if (Object.keys(quotaRemain).some(function (p) { return quotaRemain[p] > 0; })) {
+          statusEl.textContent = '今日' + (PLATFORM_NAMES[curPlatform] || '该网盘') + '额度已用完，可点上方其他网盘按钮继续（' + resetLabel() + '后恢复）';
         } else {
-          statusEl.textContent = '今日 ' + total + ' 次下载入口已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
+          statusEl.textContent = '今日各网盘 ' + total + ' 次额度均已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
         }
       } else if (api && !known) {
-        statusEl.textContent = '每天最多 ' + total + ' 次，' + resetLabel() + '（北京时间）重置';
+        statusEl.textContent = '每个网盘每天各 ' + total + ' 次，' + resetLabel() + '（北京时间）重置';
       } else {
-        statusEl.textContent = '今日还可打开 ' + remaining + ' 次（每天 ' + total + ' 次，' + resetLabel() + '重置）';
+        statusEl.textContent = '今日还可打开 ' + remaining + ' 次（每个网盘每天各 ' + total + ' 次，' + resetLabel() + '重置）';
       }
     }
 
@@ -440,10 +443,16 @@
           if (!b.ok) {
             if (win) win.close();
             if (b.reason === 'limit') {
-              remaining = 0;
+              // 该平台今日额度用完：按服务端返回的各平台余量更新按钮状态
+              if (b.quota) Object.keys(b.quota).forEach(function (pk) { quotaRemain[pk] = b.quota[pk]; });
+              remaining = Math.max(0, quotaRemain[p] || 0);
+              known = true;
               paint();
-              if (passBox) passBox.hidden = false; // 原地展开邀请码输入框
-              passInput && passInput.focus();
+              // 只有三个平台全部用完才展开邀请码输入框
+              if (!Object.keys(quotaRemain).some(function (pk) { return quotaRemain[pk] > 0; })) {
+                if (passBox) passBox.hidden = false;
+                passInput && passInput.focus();
+              }
             } else if (b.reason === 'not_found') {
               statusEl.textContent = '本期' + (PLATFORM_NAMES[p] || '') + '下载入口暂未开通';
             } else {
@@ -452,20 +461,30 @@
             return;
           }
           if (b.platforms && b.platforms.length) applyPlatforms(b.platforms);
-          // 一次取链把三平台链接全部缓存：之后点其他平台走本地缓存，不占每日配额
-          if (b.links) {
-            Object.keys(b.links).forEach(function (pk) { saveLink(b.links[pk].url, pk); });
+          if (b.bypass) {
+            adminMode = true;
+            remaining = total;
+            quotaRemain = { quark: total, xunlei: total, baidu: total };
+            known = true;
+            paint();
+            // 站长/通行证响应带全平台链接，一次缓存方便随时重开（两类用户本就不限次）
+            if (b.links) Object.keys(b.links).forEach(function (pk) { saveLink(b.links[pk].url, pk); });
           }
-          if (b.bypass) { adminMode = true; remaining = total; known = true; paint(); }
           else if (b.pass) {
             // 通行证被服务端确认有效
             markPassMode(b.exp);
-            remaining = total;
+            if (b.links) Object.keys(b.links).forEach(function (pk) { saveLink(b.links[pk].url, pk); });
             known = true;
             paint();
           }
           else {
-            remaining = typeof b.remaining === 'number' ? b.remaining : remaining - 1;
+            // 每平台独立配额：接口返回 quota 映射则全量刷新，否则只更新当前平台
+            if (b.quota) {
+              Object.keys(b.quota).forEach(function (pk) { quotaRemain[pk] = b.quota[pk]; });
+            } else {
+              quotaRemain[p] = typeof b.remaining === 'number' ? b.remaining : quotaRemain[p] - 1;
+            }
+            remaining = quotaRemain[p];
             known = true;
             if (passMode) {
               // 本地记过通行证但服务端不认：过期或被撤销，清掉本地记录

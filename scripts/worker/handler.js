@@ -118,6 +118,20 @@ function linkPlatforms(rec) {
   return out;
 }
 
+// 各平台今日剩余次数。curPlatform 刚计过数（已用 curNext 次），直接算，不再读库。
+async function quotaSnapshot(env, counterKey, day, ip, rec, limit, curPlatform, curNext) {
+  const out = {};
+  for (const p of linkPlatforms(rec)) {
+    if (p === curPlatform) {
+      out[p] = curNext != null ? Math.max(0, limit - curNext) : limit;
+      continue;
+    }
+    const u = await quotaRead(env, counterKey + ":" + p, day, ip, "dl_" + p);
+    out[p] = u == null ? limit : Math.max(0, limit - u);
+  }
+  return out;
+}
+
 // 一次性返回所有可用平台的链接，前端首次取链后全部缓存，
 // 之后点其他平台不再调接口（三平台共用每日配额也不会被卡住）
 function linkMap(rec) {
@@ -580,22 +594,34 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     );
   }
 
-  const used = await quotaRead(env, counterKey, day, ip, "dl");
-  if (used != null && used >= limit) {
-    return json({ ok: false, reason: "limit", used, limit, resetAt: reset }, 429, cors);
-  }
-
   const rec = await env.LINKS.get(`i:${key}`, { type: "json" });
   const link = pickLink(rec, platform);
   if (!link) {
     return json({ ok: false, reason: "not_found", platforms: linkPlatforms(rec) }, 404, cors);
   }
 
-  const bumped = await quotaBump(env, counterKey, day, ip, "dl");
+  // 每个网盘各自一套每日配额：kind 与 KV 兜底键都带平台名，互不影响
+  const plat = link.platform;
+  const platCounterKey = counterKey + ":" + plat;
+  const used = await quotaRead(env, platCounterKey, day, ip, "dl_" + plat);
+  if (used != null && used >= limit) {
+    const quota = await quotaSnapshot(env, counterKey, day, ip, rec, limit, plat, used);
+    return json(
+      { ok: false, reason: "limit", used, limit, quota, platforms: linkPlatforms(rec), resetAt: reset },
+      429,
+      cors
+    );
+  }
+
+  const bumped = await quotaBump(env, platCounterKey, day, ip, "dl_" + plat);
   const next = bumped != null ? bumped : (used != null ? used + 1 : 1);
 
   // 热度 +1：写 D1，不占 KV 配额；失败也不影响本次发链接
   await recordHit(env, key, now);
+
+  // 正常路径只发本次请求平台的链接，各平台额度独立消耗；
+  // 其他平台的链接要靠访客自己点对应按钮、消耗对应额度来取
+  const quota = await quotaSnapshot(env, counterKey, day, ip, rec, limit, plat, next);
 
   return json(
     {
@@ -604,7 +630,7 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
       pwd: link.pwd,
       platform: link.platform,
       platforms: linkPlatforms(rec),
-      links: linkMap(rec),
+      quota,
       used: next,
       limit,
       remaining: Math.max(0, limit - next),
