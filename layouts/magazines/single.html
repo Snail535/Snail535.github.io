@@ -77,14 +77,20 @@
        {{- with $dlUrl }} data-dl="{{ . | base64Encode }}"{{ end }}>
     <h3>下载</h3>
     {{- if $dlHas }}
-    <p class="mg-dl-row">
-      <button type="button" class="mg-dl-btn" data-act="open" data-platform="quark">打开夸克网盘 {{ if $dlIsMagLevel }}（{{ .Params.magazine }} 整刊）{{ end }}</button>
-      <button type="button" class="mg-dl-btn" data-act="open" data-platform="xunlei">打开迅雷云盘</button>
-      <button type="button" class="mg-dl-btn" data-act="open" data-platform="baidu">打开百度网盘</button>
-      <button type="button" class="mg-copy" data-act="copy" data-platform="quark">复制链接</button>
-      <button type="button" class="mg-copy" data-act="copy" data-platform="xunlei" hidden>复制链接</button>
-      <button type="button" class="mg-copy" data-act="copy" data-platform="baidu" hidden>复制链接</button>
-    </p>
+    <div class="mg-dl-grid">
+      <span class="mg-dl-group">
+        <button type="button" class="mg-dl-btn" data-act="open" data-platform="quark">打开夸克网盘 {{ if $dlIsMagLevel }}（{{ .Params.magazine }} 整刊）{{ end }}</button>
+        <button type="button" class="mg-copy" data-act="copy" data-platform="quark" hidden>复制链接</button>
+      </span>
+      <span class="mg-dl-group">
+        <button type="button" class="mg-dl-btn" data-act="open" data-platform="xunlei">打开迅雷云盘</button>
+        <button type="button" class="mg-copy" data-act="copy" data-platform="xunlei" hidden>复制链接</button>
+      </span>
+      <span class="mg-dl-group">
+        <button type="button" class="mg-dl-btn" data-act="open" data-platform="baidu">打开百度网盘</button>
+        <button type="button" class="mg-copy" data-act="copy" data-platform="baidu" hidden>复制链接</button>
+      </span>
+    </div>
     <p class="mg-dl-status" data-role="status"></p>
     <div class="mg-pass-box" data-role="passbox">
       <p class="mg-pass-box-title">有邀请码？解锁不限次下载</p>
@@ -173,6 +179,7 @@
   .mg-qr-line { height: 1px; background: #eef1f4; margin: 20px 0 14px; }
   .mg-qr-bold { font-weight: 600; color: #1f2d3d; font-size: 14px; margin: 5px 0; line-height: 1.5; }
   .mg-qr-blue { color: #2f7bd8; font-weight: 700; }
+  .mg-qr-pwd { font-weight: 700; color: #b3261e; font-size: 15px; margin: 12px 0 0; letter-spacing: .4px; }
   @media (max-height: 640px) { .mg-qr-stage { max-height: 92vh; overflow: auto; } }
   </style>
   <script>
@@ -299,13 +306,25 @@
     }
 
     // 本期链接缓存：访客成功取过一次后存在自己设备 localStorage，可随时免接口重弹二维码
-    // 多平台时按 key+platform 分键保存
+    // 多平台时按 key+platform 分键保存；链接统一带 pwd 参数，扫码/粘贴时可自动（或手动）完成提取
     function cachedLink(platform) {
       try { return localStorage.getItem('mgLink:' + key + ':' + (platform || 'quark')) || localStorage.getItem('mgLink:' + key) || ''; } catch (e) { return ''; }
     }
     function saveLink(u, platform) {
       if (!u) return;
       try { localStorage.setItem('mgLink:' + key + ':' + (platform || 'quark'), u); } catch (e) {}
+    }
+    function cachedPwd(platform) {
+      try { return localStorage.getItem('mgPwd:' + key + ':' + (platform || 'quark')) || ''; } catch (e) { return ''; }
+    }
+    function savePwd(pwd, platform) {
+      if (!pwd) return;
+      try { localStorage.setItem('mgPwd:' + key + ':' + (platform || 'quark'), pwd); } catch (e) {}
+    }
+    // 网盘分享链接带 ?pwd= 参数时，手机 App 扫码打开会自动填提取码（部分 App 不认则手动输入）
+    function withPwd(u, pwd) {
+      if (!u || !pwd || u.indexOf('pwd=') >= 0) return u;
+      return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'pwd=' + encodeURIComponent(pwd);
     }
 
     var PLATFORM_NAMES = { quark: '夸克网盘', xunlei: '迅雷云盘', baidu: '百度网盘' };
@@ -382,7 +401,7 @@
 
     // 电脑端扫码转存弹窗：把当次 /link 返回的真实地址编成二维码，引导手机扫码转存
     // 文案按平台区分：各网盘 App 的扫码入口与打开方式不同
-    function showQrModal(url, platform) {
+    function showQrModal(url, platform, pwd) {
       var p = platform || 'quark';
       var ov = document.getElementById('mgQrOverlay');
       if (!ov) {
@@ -393,6 +412,7 @@
               '<p class="mg-qr-title">资源名称：' + QR_TITLE + '</p>' +
               '<p class="mg-qr-sub" data-role="qr-sub"></p>' +
               '<div class="mg-qr-img" data-role="qr"></div>' +
+              '<p class="mg-qr-pwd" data-role="qr-pwd" hidden></p>' +
               '<div class="mg-qr-line"></div>' +
               '<p class="mg-qr-bold" data-role="qr-note1">由于资源仅允许手机端访问</p>' +
               '<p class="mg-qr-bold">请使用 <span class="mg-qr-blue" data-role="qr-app"></span> 扫码打开</p>' +
@@ -408,6 +428,14 @@
       var hm = hints[p] || hints.quark;
       ov.querySelector('[data-role="qr-sub"]').textContent = hm.sub;
       ov.querySelector('[data-role="qr-app"]').textContent = hm.app;
+      // 提取码：二维码里的链接已带 pwd 参数（多数 App 扫码自动填）；弹窗同时显示提取码兜底
+      var pwdEl = ov.querySelector('[data-role="qr-pwd"]');
+      if (pwd) {
+        pwdEl.textContent = '提取码：' + pwd + '（若扫码后仍要求输入，请手动填写上面提取码）';
+        pwdEl.hidden = false;
+      } else {
+        pwdEl.hidden = true;
+      }
       var qrBox = ov.querySelector('[data-role="qr"]');
       if (qrBox.dataset.url !== url) {
         qrBox.dataset.url = url;
@@ -423,7 +451,7 @@
 
     function deliver(act, url, platform) {
       if (act === 'copy') copyText(url);
-      else if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url, platform);
+      else if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url, platform, cachedPwd(platform));
       else if (IN_APP) location.href = url;
       else window.open(url, '_blank', 'noopener');
     }
@@ -468,12 +496,18 @@
             known = true;
             paint();
             // 站长/通行证响应带全平台链接，一次缓存方便随时重开（两类用户本就不限次）
-            if (b.links) Object.keys(b.links).forEach(function (pk) { saveLink(b.links[pk].url, pk); });
+            if (b.links) Object.keys(b.links).forEach(function (pk) {
+              savePwd(b.links[pk].pwd, pk);
+              saveLink(withPwd(b.links[pk].url, b.links[pk].pwd), pk);
+            });
           }
           else if (b.pass) {
             // 通行证被服务端确认有效
             markPassMode(b.exp);
-            if (b.links) Object.keys(b.links).forEach(function (pk) { saveLink(b.links[pk].url, pk); });
+            if (b.links) Object.keys(b.links).forEach(function (pk) {
+              savePwd(b.links[pk].pwd, pk);
+              saveLink(withPwd(b.links[pk].url, b.links[pk].pwd), pk);
+            });
             known = true;
             paint();
           }
@@ -493,22 +527,24 @@
               try { localStorage.removeItem('mgPass'); } catch (e) {}
               if (passChip) { passChip.remove(); passChip = null; }
             }
-            if (act === 'open') saveLink(b.url, p); // 缓存必须先写入，paint 才能据此保持按钮可点
+            // 缓存带 pwd 的完整链接：重弹二维码/复制时提取码都在，缓存先写入 paint 才能据此保持按钮可点
+            savePwd(b.pwd, p);
+            if (act === 'open') saveLink(withPwd(b.url, b.pwd), p);
             paint();
           }
           if (act === 'open') {
-            if (popMode) showQrModal(b.url, p);
-            else if (win) win.location.href = b.url;
-            else if (IN_APP) location.href = b.url;
-            else window.open(b.url, '_blank', 'noopener');
+            if (popMode) showQrModal(withPwd(b.url, b.pwd), p, b.pwd);
+            else if (win) win.location.href = withPwd(b.url, b.pwd);
+            else if (IN_APP) location.href = withPwd(b.url, b.pwd);
+            else window.open(withPwd(b.url, b.pwd), '_blank', 'noopener');
           } else {
-            copyText(b.url);
+            copyText(withPwd(b.url, b.pwd));
           }
         })
         .catch(function () {
           if (win) win.close();
           // 网络异常时若有本地缓存，直接重弹二维码兜底
-          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(cachedLink(p), p); return; }
+          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(cachedLink(p), p, cachedPwd(p)); return; }
           statusEl.textContent = '网络异常，未能获取下载入口，请稍后重试';
         });
     }
@@ -536,7 +572,7 @@
         // 电脑端重弹二维码；手机浏览器/App 直接重开链接；复制按钮直接复制缓存地址
         var cached = cachedLink(p);
         if (cached) {
-          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) { showQrModal(cached, p); return; }
+          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) { showQrModal(cached, p, cachedPwd(p)); return; }
           if (act === 'open' && (IS_MOBILE || IN_APP)) { deliver('open', cached, p); return; }
           if (act === 'copy') { copyText(cached); return; }
         }
