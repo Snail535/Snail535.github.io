@@ -79,8 +79,8 @@
     {{- if $dlHas }}
     <p class="mg-dl-row">
       <button type="button" class="mg-dl-btn" data-act="open" data-platform="quark">打开夸克网盘 {{ if $dlIsMagLevel }}（{{ .Params.magazine }} 整刊）{{ end }}</button>
-      <button type="button" class="mg-dl-btn" data-act="open" data-platform="xunlei" hidden>打开迅雷云盘</button>
-      <button type="button" class="mg-dl-btn" data-act="open" data-platform="baidu" hidden>打开百度网盘</button>
+      <button type="button" class="mg-dl-btn" data-act="open" data-platform="xunlei">打开迅雷云盘</button>
+      <button type="button" class="mg-dl-btn" data-act="open" data-platform="baidu">打开百度网盘</button>
       <button type="button" class="mg-copy" data-act="copy" data-platform="quark">复制链接</button>
       <button type="button" class="mg-copy" data-act="copy" data-platform="xunlei" hidden>复制链接</button>
       <button type="button" class="mg-copy" data-act="copy" data-platform="baidu" hidden>复制链接</button>
@@ -321,8 +321,13 @@
       // 本期已取过链接时，“打开网盘”/“复制链接”不因额度用尽而禁用（点击走本地缓存重开/重弹）
       btns.forEach(function (b) {
         var p = b.dataset.platform || 'quark';
-        var canReopen = (b.dataset.act === 'open' || b.dataset.act === 'copy') && cachedLink(p);
+        var act = b.dataset.act;
+        var cached = cachedLink(p);
+        var canReopen = (act === 'open' || act === 'copy') && cached;
         b.disabled = remaining <= 0 && !canReopen;
+        // 三平台“打开”按钮常显（无接口时只留夸克）；“复制”按钮在该平台链接已缓存后才出现
+        if (act === 'open') b.hidden = !api && p !== 'quark';
+        else if (act === 'copy') b.hidden = api ? !cached : p !== 'quark';
       });
       box.classList.toggle('is-locked', remaining <= 0);
       if (adminMode) {
@@ -447,6 +452,10 @@
             return;
           }
           if (b.platforms && b.platforms.length) applyPlatforms(b.platforms);
+          // 一次取链把三平台链接全部缓存：之后点其他平台走本地缓存，不占每日配额
+          if (b.links) {
+            Object.keys(b.links).forEach(function (pk) { saveLink(b.links[pk].url, pk); });
+          }
           if (b.bypass) { adminMode = true; remaining = total; known = true; paint(); }
           else if (b.pass) {
             // 通行证被服务端确认有效

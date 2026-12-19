@@ -118,6 +118,17 @@ function linkPlatforms(rec) {
   return out;
 }
 
+// 一次性返回所有可用平台的链接，前端首次取链后全部缓存，
+// 之后点其他平台不再调接口（三平台共用每日配额也不会被卡住）
+function linkMap(rec) {
+  var out = {};
+  ["quark", "xunlei", "baidu"].forEach(function (p) {
+    var l = pickLink(rec, p);
+    if (l) out[p] = { url: l.url, pwd: l.pwd };
+  });
+  return out;
+}
+
 function clientIp(request) {
   const ip = request.headers.get("CF-Connecting-IP");
   if (ip) return ip.trim();
@@ -528,6 +539,7 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
         pwd: link.pwd,
         platform: link.platform,
         platforms: linkPlatforms(rec),
+        links: linkMap(rec),
         used: 0,
         limit,
         remaining: limit,
@@ -555,6 +567,7 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
         pwd: link.pwd,
         platform: link.platform,
         platforms: linkPlatforms(rec),
+        links: linkMap(rec),
         used: 0,
         limit,
         remaining: limit,
@@ -591,6 +604,7 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
       pwd: link.pwd,
       platform: link.platform,
       platforms: linkPlatforms(rec),
+      links: linkMap(rec),
       used: next,
       limit,
       remaining: Math.max(0, limit - next),

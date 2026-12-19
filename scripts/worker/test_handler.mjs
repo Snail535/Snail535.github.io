@@ -66,6 +66,7 @@ const MP = "/link?k=magazines/the-week-junior/2026-12-05-uk";
 const mpQ = await (await handle(req(MP, { ip: "30.0.0.1" }), env, T0)).json();
 check("默认取夸克", mpQ.ok === true && mpQ.url === "https://pan.quark.cn/s/qk1" && mpQ.pwd === "qpwd", JSON.stringify(mpQ));
 check("响应带平台清单", Array.isArray(mpQ.platforms) && mpQ.platforms.join(",") === "quark,xunlei,baidu", JSON.stringify(mpQ.platforms));
+check("响应带三平台完整链接表", mpQ.links && mpQ.links.quark.url === "https://pan.quark.cn/s/qk1" && mpQ.links.xunlei.pwd === "xlpwd" && mpQ.links.baidu.url === "https://pan.baidu.com/s/bd1", JSON.stringify(mpQ.links));
 const mpX = await (await handle(req(MP + "&platform=xunlei", { ip: "30.0.0.1" }), env, T0)).json();
 check("迅雷平台取链", mpX.ok === true && mpX.url === "https://pan.xunlei.com/s/xl1" && mpX.pwd === "xlpwd" && mpX.platform === "xunlei", JSON.stringify(mpX));
 const mpB = await (await handle(req(MP + "&platform=baidu", { ip: "30.0.0.1" }), env, T0)).json();
