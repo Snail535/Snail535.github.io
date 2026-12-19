@@ -78,8 +78,12 @@
     <h3>下载</h3>
     {{- if $dlHas }}
     <p class="mg-dl-row">
-      <button type="button" class="mg-dl-btn" data-act="open">打开夸克网盘 {{ if $dlIsMagLevel }}（{{ .Params.magazine }} 整刊）{{ end }}</button>
-      <button type="button" class="mg-copy" data-act="copy">复制链接</button>
+      <button type="button" class="mg-dl-btn" data-act="open" data-platform="quark">打开夸克网盘 {{ if $dlIsMagLevel }}（{{ .Params.magazine }} 整刊）{{ end }}</button>
+      <button type="button" class="mg-dl-btn" data-act="open" data-platform="xunlei" hidden>打开迅雷云盘</button>
+      <button type="button" class="mg-dl-btn" data-act="open" data-platform="baidu" hidden>打开百度网盘</button>
+      <button type="button" class="mg-copy" data-act="copy" data-platform="quark">复制链接</button>
+      <button type="button" class="mg-copy" data-act="copy" data-platform="xunlei" hidden>复制链接</button>
+      <button type="button" class="mg-copy" data-act="copy" data-platform="baidu" hidden>复制链接</button>
     </p>
     <p class="mg-dl-status" data-role="status"></p>
     <div class="mg-pass-box" data-role="passbox">
@@ -291,25 +295,43 @@
     }
 
     // 本期链接缓存：访客成功取过一次后存在自己设备 localStorage，可随时免接口重弹二维码
-    function cachedLink() {
-      try { return localStorage.getItem('mgLink:' + key) || ''; } catch (e) { return ''; }
+    // 多平台时按 key+platform 分键保存
+    function cachedLink(platform) {
+      try { return localStorage.getItem('mgLink:' + key + ':' + (platform || 'quark')) || localStorage.getItem('mgLink:' + key) || ''; } catch (e) { return ''; }
     }
-    function saveLink(u) {
+    function saveLink(u, platform) {
       if (!u) return;
-      try { localStorage.setItem('mgLink:' + key, u); } catch (e) {}
+      try { localStorage.setItem('mgLink:' + key + ':' + (platform || 'quark'), u); } catch (e) {}
+    }
+
+    var PLATFORM_NAMES = { quark: '夸克网盘', xunlei: '迅雷云盘', baidu: '百度网盘' };
+    var curPlatform = 'quark';
+
+    // 按接口返回的 platforms 列表显示/隐藏各平台按钮
+    function applyPlatforms(list) {
+      if (!list || !list.length) return;
+      btns.forEach(function (b) {
+        var p = b.dataset.platform || 'quark';
+        b.hidden = list.indexOf(p) === -1;
+      });
+      if (list.indexOf(curPlatform) === -1) curPlatform = list[0];
     }
 
     function paint() {
-      // 本期已取过链接时，“打开夸克网盘”/“复制链接”不因额度用尽而禁用（点击走本地缓存重开/重弹）
-      btns.forEach(function (b) { b.disabled = remaining <= 0 && !((b.dataset.act === 'open' || b.dataset.act === 'copy') && cachedLink()); });
+      // 本期已取过链接时，“打开网盘”/“复制链接”不因额度用尽而禁用（点击走本地缓存重开/重弹）
+      btns.forEach(function (b) {
+        var p = b.dataset.platform || 'quark';
+        var canReopen = (b.dataset.act === 'open' || b.dataset.act === 'copy') && cachedLink(p);
+        b.disabled = remaining <= 0 && !canReopen;
+      });
       box.classList.toggle('is-locked', remaining <= 0);
       if (adminMode) {
         statusEl.textContent = '管理密钥已启用，不限次数';
       } else if (passMode) {
         statusEl.textContent = '通行证有效，下载不限次';
       } else if (remaining <= 0) {
-        if (cachedLink()) {
-          statusEl.textContent = '今日额度已用完，点上方“打开夸克网盘”可随时重新查看本期二维码（' + resetLabel() + '后恢复次数）';
+        if (cachedLink(curPlatform)) {
+          statusEl.textContent = '今日额度已用完，点上方“打开' + (PLATFORM_NAMES[curPlatform] || '网盘') + '”可随时重新查看本期二维码（' + resetLabel() + '后恢复次数）';
         } else {
           statusEl.textContent = '今日 ' + total + ' 次下载入口已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
         }
@@ -351,7 +373,9 @@
     }
 
     // 电脑端扫码转存弹窗：把当次 /link 返回的真实地址编成二维码，引导手机扫码转存
-    function showQrModal(url) {
+    // 文案按平台区分：各网盘 App 的扫码入口与打开方式不同
+    function showQrModal(url, platform) {
+      var p = platform || 'quark';
       var ov = document.getElementById('mgQrOverlay');
       if (!ov) {
         ov = document.createElement('div');
@@ -359,15 +383,23 @@
         ov.innerHTML =
           '<div class="mg-qr-stage">' +
               '<p class="mg-qr-title">资源名称：' + QR_TITLE + '</p>' +
-              '<p class="mg-qr-sub">打开夸克网盘APP-点击“我的”右上角扫码</p>' +
+              '<p class="mg-qr-sub" data-role="qr-sub"></p>' +
               '<div class="mg-qr-img" data-role="qr"></div>' +
               '<div class="mg-qr-line"></div>' +
-              '<p class="mg-qr-bold">由于资源仅允许手机端访问</p>' +
-              '<p class="mg-qr-bold">请使用 <span class="mg-qr-blue">夸克网盘</span> 或 <span class="mg-qr-blue">夸克浏览器</span> 扫码打开</p>' +
+              '<p class="mg-qr-bold" data-role="qr-note1">由于资源仅允许手机端访问</p>' +
+              '<p class="mg-qr-bold">请使用 <span class="mg-qr-blue" data-role="qr-app"></span> 扫码打开</p>' +
           '</div>';
         ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('is-on'); });
         document.body.appendChild(ov);
       }
+      var hints = {
+        quark: { sub: '打开夸克网盘APP-点击“我的”右上角扫码', app: '夸克网盘' },
+        xunlei: { sub: '打开迅雷APP-右上角“扫一扫”扫码', app: '迅雷' },
+        baidu: { sub: '打开百度网盘APP-首页右上角扫码', app: '百度网盘' },
+      };
+      var hm = hints[p] || hints.quark;
+      ov.querySelector('[data-role="qr-sub"]').textContent = hm.sub;
+      ov.querySelector('[data-role="qr-app"]').textContent = hm.app;
       var qrBox = ov.querySelector('[data-role="qr"]');
       if (qrBox.dataset.url !== url) {
         qrBox.dataset.url = url;
@@ -381,17 +413,19 @@
       ov.classList.add('is-on');
     }
 
-    function deliver(act, url) {
+    function deliver(act, url, platform) {
       if (act === 'copy') copyText(url);
-      else if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url);
+      else if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url, platform);
       else if (IN_APP) location.href = url;
       else window.open(url, '_blank', 'noopener');
     }
 
-    function viaApi(act) {
+    function viaApi(act, platform) {
+      var p = platform || 'quark';
       var popMode = (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE);
       var win = (act === 'open' && !IN_APP && !popMode) ? window.open('', '_blank') : null;
       var qs = '?k=' + encodeURIComponent(key) +
+        '&platform=' + encodeURIComponent(p) +
         (adminKey ? '&t=' + encodeURIComponent(adminKey) : '') +
         (passMode && passPid ? '&p=' + encodeURIComponent(passPid) : '');
       fetch(api + '/link' + qs, { credentials: 'omit' })
@@ -406,12 +440,13 @@
               if (passBox) passBox.hidden = false; // 原地展开邀请码输入框
               passInput && passInput.focus();
             } else if (b.reason === 'not_found') {
-              statusEl.textContent = '本期下载入口暂未开通';
+              statusEl.textContent = '本期' + (PLATFORM_NAMES[p] || '') + '下载入口暂未开通';
             } else {
               statusEl.textContent = '下载入口暂时不可用，请稍后再试';
             }
             return;
           }
+          if (b.platforms && b.platforms.length) applyPlatforms(b.platforms);
           if (b.bypass) { adminMode = true; remaining = total; known = true; paint(); }
           else if (b.pass) {
             // 通行证被服务端确认有效
@@ -430,11 +465,11 @@
               try { localStorage.removeItem('mgPass'); } catch (e) {}
               if (passChip) { passChip.remove(); passChip = null; }
             }
-            if (act === 'open') saveLink(b.url); // 缓存必须先写入，paint 才能据此保持按钮可点
+            if (act === 'open') saveLink(b.url, p); // 缓存必须先写入，paint 才能据此保持按钮可点
             paint();
           }
           if (act === 'open') {
-            if (popMode) showQrModal(b.url);
+            if (popMode) showQrModal(b.url, p);
             else if (win) win.location.href = b.url;
             else if (IN_APP) location.href = b.url;
             else window.open(b.url, '_blank', 'noopener');
@@ -445,37 +480,40 @@
         .catch(function () {
           if (win) win.close();
           // 网络异常时若有本地缓存，直接重弹二维码兜底
-          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink()) { showQrModal(cachedLink()); return; }
+          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(cachedLink(p), p); return; }
           statusEl.textContent = '网络异常，未能获取下载入口，请稍后重试';
         });
     }
 
-    function viaLocal(act) {
+    function viaLocal(act, platform) {
+      var p = platform || 'quark';
       var used = localUsed();
       if (used >= total) { remaining = 0; paint(); return; }
       var url = '';
       try { url = atob(box.dataset.dl || ''); } catch (e) { url = ''; }
       if (!url) { statusEl.textContent = '下载入口缺失'; return; }
       bumpLocal(1);
-      saveLink(url);
+      saveLink(url, p);
       remaining = Math.max(0, total - used - 1);
       paint();
-      deliver(act, url);
+      deliver(act, url, p);
     }
 
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.dataset.act;
+        var p = b.dataset.platform || 'quark';
+        curPlatform = p;
         // 本期取过链接后，重复点击直接用本地缓存，不再调接口、不占次数：
         // 电脑端重弹二维码；手机浏览器/App 直接重开链接；复制按钮直接复制缓存地址
-        var cached = cachedLink();
+        var cached = cachedLink(p);
         if (cached) {
-          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) { showQrModal(cached); return; }
-          if (act === 'open' && (IS_MOBILE || IN_APP)) { deliver('open', cached); return; }
+          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) { showQrModal(cached, p); return; }
+          if (act === 'open' && (IS_MOBILE || IN_APP)) { deliver('open', cached, p); return; }
           if (act === 'copy') { copyText(cached); return; }
         }
-        if (api) viaApi(act);
-        else viaLocal(act);
+        if (api) viaApi(act, p);
+        else viaLocal(act, p);
       });
     });
 

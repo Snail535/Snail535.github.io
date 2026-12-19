@@ -1,6 +1,10 @@
 // 下载入口配额 + 热度统计：纯逻辑，不 import 任何 Cloudflare 专有 API，
 // 因此可以直接用 Node 跑单测（见 test_handler.mjs）。
 //
+// 多平台链接：KV 记录兼容旧结构 {url,pwd}，也支持 {quark:{url,pwd},xunlei:{url,pwd},baidu:{url,pwd}}。
+// /link 用 platform 参数选择平台；未指定时优先 quark，再退回旧 url。配额按「一次 /link」计，
+// 三个平台共用当天额度，不按平台分别扣次数。
+//
 // 设计要点
 // - 计数按「上海时间的自然日」重置，键为 c:<YYYYMMDD>:<ip>。
 // - 只有真的发出链接才 +1；键不存在、方法不对都不计数。
@@ -67,6 +71,51 @@ function json(body, status, extra = {}) {
       ...extra,
     },
   });
+}
+
+// 从 KV 记录中挑出目标平台的链接。兼容三种写法：
+//   1) 旧记录 {url, pwd}
+//   2) 新记录 {quark:{url,pwd}, xunlei:{url,pwd}, baidu:{url,pwd}}
+//   3) 新记录 {xl_url, xl_pwd, bd_url, bd_pwd}（便于脚本批量生成）
+function pickLink(rec, platform) {
+  if (!rec) return null;
+  var p = String(platform || "quark").toLowerCase();
+  var aliases = {
+    quark: ["quark", "quark_url", "q_url"],
+    xunlei: ["xunlei", "xl", "xunlei_url", "xl_url"],
+    baidu: ["baidu", "bd", "baidu_url", "bd_url"],
+  };
+  var names = aliases[p] || aliases.quark;
+
+  // 结构化平台对象优先
+  for (var i = 0; i < names.length; i += 1) {
+    var obj = rec[names[i]];
+    if (obj && typeof obj === "object" && obj.url) {
+      return { url: obj.url, pwd: obj.pwd || "", platform: p };
+    }
+  }
+  // 扁平字段：xxx_url / xxx_pwd
+  for (var j = 0; j < names.length; j += 1) {
+    var u = rec[names[j] + "_url"];
+    if (u) {
+      var pwKey = names[j] + "_pwd";
+      // 兼容 xl_url -> xl_pwd、xunlei_url -> xunlei_pwd
+      if (names[j].endsWith("_url")) pwKey = names[j].replace(/_url$/, "_pwd");
+      return { url: u, pwd: rec[pwKey] || "", platform: p };
+    }
+  }
+  // 旧结构兜底：只在请求夸克或未指定平台时使用
+  if (p === "quark" && rec.url) return { url: rec.url, pwd: rec.pwd || "", platform: "quark" };
+  return null;
+}
+
+function linkPlatforms(rec) {
+  if (!rec) return [];
+  var out = [];
+  ["quark", "xunlei", "baidu"].forEach(function (p) {
+    if (pickLink(rec, p)) out.push(p);
+  });
+  return out;
 }
 
 function clientIp(request) {
@@ -457,6 +506,7 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
 
   const key = url.searchParams.get("k");
   if (!key) return json({ ok: false, reason: "missing_key" }, 400, cors);
+  const platform = (url.searchParams.get("platform") || "quark").toLowerCase();
 
   const limit = Number(env.DAILY_LIMIT) || 1;
   const ip = clientIp(request);
@@ -467,11 +517,23 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
   // 站长自己：不计数、直接发链接，方便随时验证网盘是否有效
   if (isExempt(request, env, url)) {
     const rec = await env.LINKS.get(`i:${key}`, { type: "json" });
-    if (!rec || !rec.url) {
-      return json({ ok: false, reason: "not_found" }, 404, cors);
+    const link = pickLink(rec, platform);
+    if (!link) {
+      return json({ ok: false, reason: "not_found", platforms: linkPlatforms(rec) }, 404, cors);
     }
     return json(
-      { ok: true, url: rec.url, pwd: rec.pwd || "", used: 0, limit, remaining: limit, bypass: true, resetAt: reset },
+      {
+        ok: true,
+        url: link.url,
+        pwd: link.pwd,
+        platform: link.platform,
+        platforms: linkPlatforms(rec),
+        used: 0,
+        limit,
+        remaining: limit,
+        bypass: true,
+        resetAt: reset,
+      },
       200,
       cors
     );
@@ -481,15 +543,18 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
   const passInfo = await checkPass(env, url.searchParams.get("p"), now);
   if (passInfo) {
     const rec = await env.LINKS.get(`i:${key}`, { type: "json" });
-    if (!rec || !rec.url) {
-      return json({ ok: false, reason: "not_found" }, 404, cors);
+    const link = pickLink(rec, platform);
+    if (!link) {
+      return json({ ok: false, reason: "not_found", platforms: linkPlatforms(rec) }, 404, cors);
     }
     await recordHit(env, key, now);
     return json(
       {
         ok: true,
-        url: rec.url,
-        pwd: rec.pwd || "",
+        url: link.url,
+        pwd: link.pwd,
+        platform: link.platform,
+        platforms: linkPlatforms(rec),
         used: 0,
         limit,
         remaining: limit,
@@ -508,8 +573,9 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
   }
 
   const rec = await env.LINKS.get(`i:${key}`, { type: "json" });
-  if (!rec || !rec.url) {
-    return json({ ok: false, reason: "not_found" }, 404, cors);
+  const link = pickLink(rec, platform);
+  if (!link) {
+    return json({ ok: false, reason: "not_found", platforms: linkPlatforms(rec) }, 404, cors);
   }
 
   const bumped = await quotaBump(env, counterKey, day, ip, "dl");
@@ -521,8 +587,10 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
   return json(
     {
       ok: true,
-      url: rec.url,
-      pwd: rec.pwd || "",
+      url: link.url,
+      pwd: link.pwd,
+      platform: link.platform,
+      platforms: linkPlatforms(rec),
       used: next,
       limit,
       remaining: Math.max(0, limit - next),

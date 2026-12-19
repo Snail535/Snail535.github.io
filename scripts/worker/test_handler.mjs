@@ -45,13 +45,45 @@ function check(name, cond, detail = "") {
 // 准备两条链接
 await env.LINKS.put("i:magazines/economist/2025-01-04-usa", JSON.stringify({ url: "https://pan.quark.cn/s/aaa", pwd: "" }));
 await env.LINKS.put("i:magazines/fhm/2025-02-canada", JSON.stringify({ url: "https://pan.quark.cn/s/bbb", pwd: "k3x9" }));
+// 多平台链接：同一期三个平台各一条
+await env.LINKS.put(
+  "i:magazines/the-week-junior/2026-12-05-uk",
+  JSON.stringify({
+    url: "https://pan.quark.cn/s/qk1",
+    pwd: "qpwd",
+    xunlei: { url: "https://pan.xunlei.com/s/xl1", pwd: "xlpwd" },
+    baidu_url: "https://pan.baidu.com/s/bd1",
+    baidu_pwd: "bdpwd",
+  })
+);
 
 console.log("日期工具");
 check("上海日期", shanghaiDay(T0) === "20261110", shanghaiDay(T0));
 check("重置时间 = 次日 0 点", new Date(resetAt(T0)).toISOString() === "2026-11-10T16:00:00.000Z", new Date(resetAt(T0)).toISOString());
 
+console.log("\n多平台链接");
+const MP = "/link?k=magazines/the-week-junior/2026-12-05-uk";
+const mpQ = await (await handle(req(MP, { ip: "30.0.0.1" }), env, T0)).json();
+check("默认取夸克", mpQ.ok === true && mpQ.url === "https://pan.quark.cn/s/qk1" && mpQ.pwd === "qpwd", JSON.stringify(mpQ));
+check("响应带平台清单", Array.isArray(mpQ.platforms) && mpQ.platforms.join(",") === "quark,xunlei,baidu", JSON.stringify(mpQ.platforms));
+const mpX = await (await handle(req(MP + "&platform=xunlei", { ip: "30.0.0.1" }), env, T0)).json();
+check("迅雷平台取链", mpX.ok === true && mpX.url === "https://pan.xunlei.com/s/xl1" && mpX.pwd === "xlpwd" && mpX.platform === "xunlei", JSON.stringify(mpX));
+const mpB = await (await handle(req(MP + "&platform=baidu", { ip: "30.0.0.1" }), env, T0)).json();
+check("百度平台取链（扁平字段）", mpB.ok === true && mpB.url === "https://pan.baidu.com/s/bd1" && mpB.pwd === "bdpwd" && mpB.platform === "baidu", JSON.stringify(mpB));
+const mpOther = await (await handle(req(MP, { ip: "30.0.0.1" }), env, T0)).json();
+check("三平台共用每日配额", mpOther.remaining === 1, `remaining=${mpOther.remaining}`);
+const mpLast = await handle(req(MP + "&platform=xunlei", { ip: "30.0.0.1" }), env, T0);
+check("换平台共用配额：第 5 次放行", mpLast.status === 200 && (await mpLast.json()).remaining === 0, `status=${mpLast.status}`);
+const mpOver = await handle(req(MP + "&platform=baidu", { ip: "30.0.0.1" }), env, T0);
+check("换平台后第 6 次仍被 429", mpOver.status === 429, `status=${mpOver.status}`);
+const oldRec = await (await handle(req("/link?k=magazines/fhm/2025-02-canada", { ip: "30.0.0.2" }), env, T0)).json();
+check("旧记录仍走夸克兜底", oldRec.ok === true && oldRec.url === "https://pan.quark.cn/s/bbb", JSON.stringify(oldRec));
+const oldXL = await handle(req("/link?k=magazines/fhm/2025-02-canada&platform=xunlei", { ip: "30.0.0.2" }), env, T0);
+check("旧记录缺平台时 404 并列出可用平台", oldXL.status === 404, `status=${oldXL.status}`);
+
 console.log("\n配额（5 次/天）");
 const K = "/link?k=magazines/economist/2025-01-04-usa";
+const writesBeforeQuota = env.LINKS.writes;
 for (let i = 1; i <= 5; i += 1) {
   const r = await handle(req(K), env, T0);
   const b = await r.json();
@@ -61,7 +93,7 @@ for (let i = 1; i <= 5; i += 1) {
 const sixth = await handle(req(K), env, T0);
 const sixthBody = await sixth.json();
 check("第 6 次被拒 429", sixth.status === 429 && sixthBody.reason === "limit", `status=${sixth.status}`);
-check("被拒后不再写 KV", env.LINKS.writes === 5 + 2, `writes=${env.LINKS.writes}`);
+check("被拒后不再写 KV", env.LINKS.writes === writesBeforeQuota + 5, `writes=${env.LINKS.writes} before=${writesBeforeQuota}`);
 
 console.log("\n换 IP 不受影响");
 const other = await handle(req(K, { ip: "5.6.7.8" }), env, T0);
