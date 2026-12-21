@@ -29,6 +29,54 @@
   {{- with .Params.intro }}
   <section class="about-prose post-content about-intro">{{ . | markdownify }}</section>
   {{- end }}
+
+  {{- /* 全站分类分布：从刊物层 _index.md 的 category 字段实时聚合，随内容更新自动同步 */ -}}
+  {{- /* 分类配色：分散色相，避免蓝色扎堆；未列出的分类回退到刊物自带 color */ -}}
+  {{- $catColors := dict
+      "英语学习" "#00acc1" "儿童教育" "#f9a825" "科学期刊" "#7b1fa2"
+      "艺术设计" "#f4511e" "文化生活" "#5c6bc0" "时事新闻" "#1e88e5"
+      "男士生活" "#00796b" "时尚写真" "#d81b60" "内衣泳装" "#8d6e63"
+      "商业财经" "#43a047" }}
+  {{- $cats := newScratch }}
+  {{- range $sec := $sections }}
+    {{- $cat := $sec.Params.category | default "未分类" }}
+    {{- $cnt := len ($sec.Pages | default slice) }}
+    {{- $key := printf "cat.%s.mags" $cat }}
+    {{- $cats.Add $key 1 }}
+    {{- $cats.Add (printf "cat.%s.issues" $cat) $cnt }}
+    {{- if not ($cats.Get (printf "cat.%s.color" $cat)) }}
+      {{- $cats.Set (printf "cat.%s.color" $cat) (index $catColors $cat | default ($sec.Params.color | default "")) }}
+    {{- end }}
+    {{- $cats.Set "names" (($cats.Get "names" | default slice) | append $cat | uniq) }}
+  {{- end }}
+  {{- /* 顺序与 /categories/ 索引页一致；新增分类补在末尾 */ -}}
+  {{- $order := slice "英语学习" "儿童教育" "科学期刊" "艺术设计" "文化生活" "时事新闻" "男士生活" "时尚写真" "内衣泳装" "商业财经" }}
+  {{- $byCat := dict }}
+  {{- $maxIssues := 0 }}
+  {{- range $cat := ($cats.Get "names" | default slice) }}
+    {{- $iss := $cats.Get (printf "cat.%s.issues" $cat) }}
+    {{- if gt $iss $maxIssues }}{{ $maxIssues = $iss }}{{ end }}
+    {{- $byCat = merge $byCat (dict $cat (dict "cat" $cat "mags" ($cats.Get (printf "cat.%s.mags" $cat)) "issues" $iss "color" ($cats.Get (printf "cat.%s.color" $cat) | default ""))) }}
+  {{- end }}
+  {{- $sorted := slice }}
+  {{- range $cat := $order }}{{ with index $byCat $cat }}{{ $sorted = $sorted | append . }}{{ end }}{{ end }}
+  {{- range $cat := ($cats.Get "names" | default slice) }}{{ if not (in $order $cat) }}{{ with index $byCat $cat }}{{ $sorted = $sorted | append . }}{{ end }}{{ end }}{{ end }}
+  <section class="about-dist">
+    <h2>全站分类分布</h2>
+    <p class="about-dist-hint">按刊物所属分类实时统计 · 共 {{ len $issues }} 期</p>
+    <div class="about-dist-rows">
+      {{- range $row := $sorted }}
+      <div class="about-dist-row">
+        <span class="about-dist-cat">{{ $row.cat }}</span>
+        <span class="about-dist-mag">{{ $row.mags }} 刊</span>
+        <span class="about-dist-track"><span class="about-dist-bar" style="width:{{ div (mul $row.issues 100.0) $maxIssues | printf "%.1f" }}%;{{ with $row.color }}background:{{ . }};{{ end }}"></span></span>
+        <span class="about-dist-num">{{ $row.issues }} 期</span>
+      </div>
+      {{- end }}
+    </div>
+    <p class="about-dist-tip">刊物分类取自各刊介绍，数量随站点内容自动更新。</p>
+  </section>
+
   <section class="about-guide">
     <h2>怎么下载、怎么解压</h2>
     <ol class="about-guide-list">
@@ -41,8 +89,9 @@
         <p>网盘里存的是一张图片，它其实是「图种」——压缩包被接在图片后面。先转存到自己网盘，然后下载到本地设备。</p>
       </li>
       <li>
-        <h3>把后缀改成 <code>.7z</code> 再解压</h3>
-        <p>下载后重命名，把文件名末尾的 <code>.jpg</code> 换成 <code>.7z</code>，用 7-Zip、Bandizip 这类解压软件打开，就能得到 PDF 原刊。</p>
+        <h3>把后缀改成 <code>.7z</code>，用解压软件打开</h3>
+        <p>下载后重命名，把文件名末尾的 <code>.jpg</code> 换成 <code>.7z</code>，<b>用 7-Zip、WinRAR、Bandizip 这类解压软件打开</b>，就能得到 PDF 原刊。</p>
+        <p class="mg-arc-note">⚠️ <b>注意：Windows、Mac、手机系统自带的解压工具都打不开这个文件</b>，会提示「密码错误」或「格式不支持」——这不是密码错了，是系统自带工具不支持 7z 格式。必须装一个上面说的解压软件。</p>
       </li>
     </ol>
     {{- with $arcPwd }}
@@ -52,6 +101,13 @@
       <button type="button" class="mg-copy" data-copy="{{ . }}">复制密码</button>
     </div>
     {{- end }}
+    <div class="mg-arc-note">
+      <b>苹果手机 / 电脑用户看这里</b><br>
+      <b>iPhone / iPad</b>：装 MT 管理器、Documents by Readdle 或「解压专家」。文件下载后<b>在 App 内</b>长按重命名成 <code>xxx.7z</code>（不要在系统「文件」App 里改，容易变成 <code>xxx.jpg.7z</code>），再用该 App 打开。<br>
+      <b>安卓</b>：装 MT 管理器或 ZArchiver，把文件重命名为 <code>.7z</code> 后打开。<br>
+      <b>Mac</b>：装 Keka 或 The Unarchiver。macOS 自带的「归档实用工具」不支持 7z。<br>
+      <b>Windows</b>：装 7-Zip 或 WinRAR，改后缀后右键 → 解压。系统自带的「压缩文件夹」不支持 7z。
+    </div>
     <p class="about-guide-tip">图种图片本身也印了这段说明，忘了可以打开那张图看一眼。</p>
   </section>
 

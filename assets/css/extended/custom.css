@@ -749,6 +749,72 @@
 .about-intro img {
   margin: 1.1rem auto .2rem;
 }
+/* ---------- 关于页：全站分类分布（动态、随内容更新） ---------- */
+.about-dist {
+  margin: 0 0 2.4rem;
+  padding: 1.4rem 1.6rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--entry);
+}
+.about-dist > h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+.about-dist-hint {
+  margin: .35rem 0 1.15rem;
+  font-size: .8rem;
+  color: var(--secondary);
+}
+.about-dist-rows {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+.about-dist-row {
+  display: grid;
+  grid-template-columns: 5.5rem 3.2rem 1fr 3.6rem;
+  align-items: center;
+  gap: .65rem;
+  font-size: .86rem;
+}
+.about-dist-cat {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.about-dist-mag,
+.about-dist-num {
+  font-size: .8rem;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.about-dist-num { text-align: right; }
+.about-dist-track {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+.about-dist-bar {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--primary);
+}
+.about-dist-tip {
+  margin: 1rem 0 0;
+  font-size: .78rem;
+  color: var(--secondary);
+}
+@media (max-width: 640px) {
+  .about-dist { padding: 1.15rem 1.1rem 1rem; }
+  .about-dist-row { grid-template-columns: 4.8rem 2.6rem 1fr 3rem; gap: .45rem; font-size: .8rem; }
+}
 .about-prose h2 {
   margin: 2.2rem 0 .7rem;
   padding-left: .7rem;

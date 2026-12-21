@@ -109,9 +109,10 @@
     {{- else }}
     {{- with $arcPwd }}
     <p class="mg-arc-note">
-      网盘里是<b>图种文件</b>（<code>.jpg</code>）：下载后把后缀改成 <code>.7z</code> 再解压。解压密码
+      网盘里是<b>图种文件</b>（<code>.jpg</code>）：下载后把后缀改成 <code>.7z</code>，<b>用 7-Zip / WinRAR 等解压软件打开</b>（系统自带解压工具不支持，会误报密码错误）。解压密码
       <code class="mg-pwd">{{ . }}</code>
-      <button class="mg-copy" type="button" data-copy="{{ . }}">复制密码</button>
+      <button class="mg-copy" type="button" data-copy="{{ . }}">复制密码</button><br>
+      苹果 / 手机用户：建议装 MT 管理器（安卓 / iOS）、Documents by Readdle（iOS）、ZArchiver（安卓）或 Keka（Mac），在 App 内把后缀改成 <code>.7z</code> 再打开。
     </p>
     {{- end }}
     {{- end }}
