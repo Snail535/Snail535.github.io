@@ -552,9 +552,13 @@ def main():
     if not ROOT_SRC.exists():
         sys.exit(f"找不到杂志库目录：{ROOT_SRC}")
 
-    # 自动登记未在 yaml 中出现的目录
+    # 自动登记未在 yaml 中出现的目录（2026-12-23 起跳过 周刊/月刊 分类层与空目录）
     for d in sorted(ROOT_SRC.iterdir()):
+        if d.name in ("周刊", "月刊"):
+            continue
         if d.is_dir() and match_mag(by_folder, d.name) is None:
+            if not any(d.rglob("*.pdf")):
+                continue  # 空目录不算新刊
             auto = dict(reg.get("defaults") or {})
             auto.update({"slug": slugify(d.name), "name": d.name, "folders": [d.name],
                          "weight": 900 + len(mags), "color": "#666666",
@@ -579,6 +583,10 @@ def main():
 
     for pdf in sorted(ROOT_SRC.rglob("*.pdf")):
         rel = pdf.relative_to(ROOT_SRC)
+        if rel.parts[0] in ("周刊", "月刊"):
+            # 2026-12-23 起原文档按 周刊/月刊 分类存放；
+            # 剥掉分类层，刊物目录与 overrides 键保持原样（不带分类前缀）
+            rel = Path(*rel.parts[1:])
         folder = rel.parts[0]
         mag = match_mag(by_folder, folder)
         if not mag:

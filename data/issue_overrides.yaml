@@ -2404,3 +2404,61 @@
   key: "2027-01-africa"
   label: "2026 年 12 月 – 2027 年 1 月"
   cloud: "外文期刊/月刊/FOR/2027/Africa/FORAF2701.jpg"
+
+# PSY/PSN 新增刊 overrides（生成于 2026-12-22）
+
+"PSY/2024/Psychologies_Summer_2024_freemagazines_top.pdf":
+  date: "2024-06"
+  key: "2024-06-summer"
+  label: "2024 年 Summer 特刊"
+
+"PSY/2025/Psychologies_UK_-_Summer_2025.pdf":
+  date: "2025-06"
+  key: "2025-06-summer"
+  label: "2025 年 Summer 特刊"
+
+"PSN/2024/Psychology_Now_-_Volume_1_5th_Revised_Edition_2024.pdf":
+  date: "2024-01"
+  key: "2024-01-volume-01"
+  label: "2024 年 1 月 · Volume 1 · 5th Revised Edition"
+
+"PSN/2024/Psychology_Now_Vol2_4th_Revised_Ed_2024_freemagazines_top.pdf":
+  date: "2024-02"
+  key: "2024-02-volume-02"
+  label: "2024 年 2 月 · Volume 2 · 4th Revised Edition"
+
+"PSN/2024/Psychology_Now_Vol3_3rd_Revised_Ed_2024.pdf":
+  date: "2024-03"
+  key: "2024-03-volume-03"
+  label: "2024 年 3 月 · Volume 3 · 3rd Revised Edition"
+
+"PSN/2024/Psychology_Now_-_Volume_4_3rd_Revised_Edition_2024_freemagazines_top.pdf":
+  date: "2024-04"
+  key: "2024-04-volume-04"
+  label: "2024 年 4 月 · Volume 4 · 3rd Revised Edition"
+
+"PSN/2024/Psychology_Now_-_Volume_5_2nd_Revised_Edition_2024_freemagazines_top.pdf":
+  date: "2024-05"
+  key: "2024-05-volume-05"
+  label: "2024 年 5 月 · Volume 5 · 2nd Revised Edition"
+
+"PSN/2024/Psychology_Now_Vol6_Revised_Ed_2024_freemagazines_top.pdf":
+  date: "2024-06"
+  key: "2024-06-volume-06"
+  label: "2024 年 6 月 · Volume 6 · Revised Edition"
+
+"PSN/2024/Psychology_Now_Vol8_2024_freemagazines_top.pdf":
+  date: "2024-08"
+  key: "2024-08-volume-08"
+  label: "2024 年 8 月 · Volume 8"
+
+"PSN/2026/Psychology_Now_-_Volume_3_2026.pdf":
+  date: "2026-03"
+  key: "2026-03-volume-03"
+  label: "2026 年 3 月 · Volume 3"
+
+"PSN/2026/Psychology_Now_-_Volume_8_Give_Your_Mind_a_Full_Service_-_2026_US_Edition.pdf":
+  date: "2026-08"
+  key: "2026-08-volume-08"
+  label: "2026 年 8 月 · Volume 8 · US Edition"
+

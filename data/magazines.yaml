@@ -707,6 +707,25 @@ magazines:
     weight: 508
     adult: false
     desc: "I Love Unicorns，英国儿童手工活动册，包含迷宫、涂色、贴纸与趣味游戏。"
+  - slug: psychologies
+    name: "Psychologies"
+    category: "文化生活"
+    folders: ["PSY"]
+    cadence: "monthly"
+    color: "#7b1fa2"
+    weight: 509
+    adult: false
+    desc: "Psychologies，英国心理生活月刊，聚焦心理健康、自我成长、关系与幸福感的实用指南。"
+  - slug: psychology-now
+    name: "Psychology Now"
+    category: "文化生活"
+    folders: ["PSN"]
+    cadence: "bimonthly"
+    color: "#00897b"
+    weight: 510
+    adult: false
+    no_edition: true
+    desc: "Psychology Now，心理学学习期刊，按 Volume 汇编心理学核心概念、研究成果与复习资料。"
 
   # ---------- 预留位 ----------
   # 若要新增刊种，照抄一段改字段即可；PDF 目录不存在时脚本会跳过，不会报错。
