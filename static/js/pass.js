@@ -43,14 +43,14 @@
   }
 
   function showGuest(msg) {
-    statusEl.textContent = msg || ("当前身份：游客 · 每天最多 " + total + " 次下载入口");
+    statusEl.textContent = msg || ("当前身份：游客 · 三个网盘每天各 " + total + " 次转存机会");
     statusEl.classList.remove("is-ok");
     formEl.hidden = false;
     okEl.hidden = true;
   }
 
   function showOk(exp) {
-    statusEl.textContent = "通行证有效";
+    statusEl.textContent = "通行证有效 · 三个网盘不限次";
     statusEl.classList.add("is-ok");
     formEl.hidden = true;
     okEl.hidden = false;

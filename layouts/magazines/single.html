@@ -80,15 +80,12 @@
     <div class="mg-dl-grid">
       <span class="mg-dl-group">
         <button type="button" class="mg-dl-btn" data-act="open" data-platform="quark">打开夸克网盘 {{ if $dlIsMagLevel }}（{{ .Params.magazine }} 整刊）{{ end }}</button>
-        <button type="button" class="mg-copy" data-act="copy" data-platform="quark" hidden>复制链接</button>
       </span>
       <span class="mg-dl-group">
         <button type="button" class="mg-dl-btn" data-act="open" data-platform="xunlei">打开迅雷云盘</button>
-        <button type="button" class="mg-copy" data-act="copy" data-platform="xunlei" hidden>复制链接</button>
       </span>
       <span class="mg-dl-group">
         <button type="button" class="mg-dl-btn" data-act="open" data-platform="baidu">打开百度网盘</button>
-        <button type="button" class="mg-copy" data-act="copy" data-platform="baidu" hidden>复制链接</button>
       </span>
     </div>
     <p class="mg-dl-status" data-role="status"></p>
@@ -98,7 +95,7 @@
         <input type="text" placeholder="输入邀请码" maxlength="16" autocomplete="off" spellcheck="false" data-role="passinput">
         <button type="button" data-role="passredeem">解锁</button>
       </p>
-      <p class="mg-pass-box-hint">持通行证期间获取下载链接不限次，有效期以邀请码为准；通行证绑定兑换时的设备，不能跨设备使用。没有通行证也不影响每日 1 次额度。</p>
+      <p class="mg-pass-box-hint">持通行证期间打开网盘不限次，有效期以邀请码为准；通行证绑定兑换时的设备，不能跨设备使用。没有通行证也不影响三个网盘每天各 1 次转存额度。</p>
       <p class="mg-pass-apply">还没有邀请码？<a href="/pass/">去通行证页看怎么申请 →</a></p>
     </div>
     {{- if hasSuffix (.Params.netdisk_file | default "") ".sssEFs" }}
@@ -338,16 +335,13 @@
     }
 
     function paint() {
-      // 本期已取过链接时，“打开网盘”/“复制链接”不因额度用尽而禁用（点击走本地缓存重开/重弹）
+      // 本期已取过链接时，“打开网盘”不因额度用尽而禁用（点击走本地缓存重弹二维码）
+      // 不提供明文复制链接：电脑端只能通过二维码在手机 App 内打开转存
       btns.forEach(function (b) {
         var p = b.dataset.platform || 'quark';
-        var act = b.dataset.act;
-        var cached = cachedLink(p);
-        var canReopen = (act === 'open' || act === 'copy') && cached;
+        var canReopen = !!cachedLink(p);
         b.disabled = quotaRemain[p] <= 0 && !canReopen;
-        // 三平台“打开”按钮常显（无接口时只留夸克）；“复制”按钮在该平台链接已缓存后才出现
-        if (act === 'open') b.hidden = !api && p !== 'quark';
-        else if (act === 'copy') b.hidden = api ? !cached : p !== 'quark';
+        b.hidden = !api && p !== 'quark';
       });
       var anyLeft = Object.keys(quotaRemain).some(function (p) { return quotaRemain[p] > 0; });
       box.classList.toggle('is-locked', !anyLeft && !cachedLink(curPlatform));
@@ -361,42 +355,12 @@
         } else if (Object.keys(quotaRemain).some(function (p) { return quotaRemain[p] > 0; })) {
           statusEl.textContent = '今日' + (PLATFORM_NAMES[curPlatform] || '该网盘') + '额度已用完，可点上方其他网盘按钮继续（' + resetLabel() + '后恢复）';
         } else {
-          statusEl.textContent = '今日各网盘 ' + total + ' 次额度均已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
+          statusEl.textContent = '今日三个网盘各 ' + total + ' 次额度均已用完，' + resetLabel() + '（北京时间）恢复；有邀请码可在下方输入解锁';
         }
       } else if (api && !known) {
-        statusEl.textContent = '每个网盘每天各 ' + total + ' 次，' + resetLabel() + '（北京时间）重置';
+        statusEl.textContent = '三个网盘每天各 ' + total + ' 次转存机会，' + resetLabel() + '（北京时间）重置';
       } else {
-        statusEl.textContent = '今日还可打开 ' + remaining + ' 次（每个网盘每天各 ' + total + ' 次，' + resetLabel() + '重置）';
-      }
-    }
-
-    function flash(msg) {
-      var prev = statusEl.textContent;
-      statusEl.textContent = msg;
-      setTimeout(function () { if (statusEl.textContent === msg) paint(); }, 1800);
-    }
-
-    function copyText(t) {
-      function legacy() {
-        // App WebView 会拒绝 async clipboard write，降级到 execCommand（需用户手势内）
-        var ta = document.createElement('textarea');
-        ta.value = t;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        flash(ok ? '链接已复制' : '复制失败，请手动打开');
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(t).then(function () { flash('链接已复制'); }, legacy);
-      } else {
-        legacy();
+        statusEl.textContent = '今日还可打开 ' + remaining + ' 次（三个网盘每天各 ' + total + ' 次，' + resetLabel() + '重置）';
       }
     }
 
@@ -438,8 +402,10 @@
         pwdEl.hidden = true;
       }
       var qrBox = ov.querySelector('[data-role="qr"]');
-      if (qrBox.dataset.url !== url) {
-        qrBox.dataset.url = url;
+      // 只留哈希指纹用于判重，不在 DOM 里放明文链接
+      var sig = hashStr(url);
+      if (qrBox.dataset.sig !== sig) {
+        qrBox.dataset.sig = sig;
         try {
           var q = qrcode(0, 'M');
           q.addData(url);
@@ -450,17 +416,22 @@
       ov.classList.add('is-on');
     }
 
-    function deliver(act, url, platform) {
-      if (act === 'copy') copyText(url);
-      else if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url, platform, cachedPwd(platform));
+    function hashStr(s) {
+      var h = 2166136261;
+      for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(36);
+    }
+
+    function deliver(url, platform) {
+      if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url, platform, cachedPwd(platform));
       else if (IN_APP) location.href = url;
       else window.open(url, '_blank', 'noopener');
     }
 
-    function viaApi(act, platform) {
+    function viaApi(platform) {
       var p = platform || 'quark';
-      var popMode = (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE);
-      var win = (act === 'open' && !IN_APP && !popMode) ? window.open('', '_blank') : null;
+      var popMode = (QR_POPUP && !IN_APP && !IS_MOBILE);
+      var win = (!IN_APP && !popMode) ? window.open('', '_blank') : null;
       var qs = '?k=' + encodeURIComponent(key) +
         '&platform=' + encodeURIComponent(p) +
         (adminKey ? '&t=' + encodeURIComponent(adminKey) : '') +
@@ -528,29 +499,25 @@
               try { localStorage.removeItem('mgPass'); } catch (e) {}
               if (passChip) { passChip.remove(); passChip = null; }
             }
-            // 缓存带 pwd 的完整链接：重弹二维码/复制时提取码都在，缓存先写入 paint 才能据此保持按钮可点
+            // 缓存带 pwd 的完整链接：仅用于重弹二维码，缓存先写入 paint 才能据此保持按钮可点
             savePwd(b.pwd, p);
-            if (act === 'open') saveLink(withPwd(b.url, b.pwd), p);
+            saveLink(withPwd(b.url, b.pwd), p);
             paint();
           }
-          if (act === 'open') {
-            if (popMode) showQrModal(withPwd(b.url, b.pwd), p, b.pwd);
-            else if (win) win.location.href = withPwd(b.url, b.pwd);
-            else if (IN_APP) location.href = withPwd(b.url, b.pwd);
-            else window.open(withPwd(b.url, b.pwd), '_blank', 'noopener');
-          } else {
-            copyText(withPwd(b.url, b.pwd));
-          }
+          if (popMode) showQrModal(withPwd(b.url, b.pwd), p, b.pwd);
+          else if (win) win.location.href = withPwd(b.url, b.pwd);
+          else if (IN_APP) location.href = withPwd(b.url, b.pwd);
+          else window.open(withPwd(b.url, b.pwd), '_blank', 'noopener');
         })
         .catch(function () {
           if (win) win.close();
           // 网络异常时若有本地缓存，直接重弹二维码兜底
-          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(cachedLink(p), p, cachedPwd(p)); return; }
+          if (QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(cachedLink(p), p, cachedPwd(p)); return; }
           statusEl.textContent = '网络异常，未能获取下载入口，请稍后重试';
         });
     }
 
-    function viaLocal(act, platform) {
+    function viaLocal(platform) {
       var p = platform || 'quark';
       var used = localUsed();
       if (used >= total) { remaining = 0; paint(); return; }
@@ -561,24 +528,19 @@
       saveLink(url, p);
       remaining = Math.max(0, total - used - 1);
       paint();
-      deliver(act, url, p);
+      deliver(url, p);
     }
 
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
-        var act = b.dataset.act;
         var p = b.dataset.platform || 'quark';
         curPlatform = p;
         // 本期取过链接后，重复点击直接用本地缓存，不再调接口、不占次数：
-        // 电脑端重弹二维码；手机浏览器/App 直接重开链接；复制按钮直接复制缓存地址
+        // 电脑端重弹二维码；手机浏览器/App 直接重开链接（页面不提供复制链接）
         var cached = cachedLink(p);
-        if (cached) {
-          if (act === 'open' && QR_POPUP && !IN_APP && !IS_MOBILE) { showQrModal(cached, p, cachedPwd(p)); return; }
-          if (act === 'open' && (IS_MOBILE || IN_APP)) { deliver('open', cached, p); return; }
-          if (act === 'copy') { copyText(cached); return; }
-        }
-        if (api) viaApi(act, p);
-        else viaLocal(act, p);
+        if (cached) { deliver(cached, p); return; }
+        if (api) viaApi(p);
+        else viaLocal(p);
       });
     });
 
