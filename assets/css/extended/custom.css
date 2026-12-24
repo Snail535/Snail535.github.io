@@ -411,11 +411,13 @@
 /* ---------- 下载区块 ---------- */
 .mg-download { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; }
 .mg-dl-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .5rem 0; }
-/* 三网盘竖排分组：打开按钮在上、对应的复制链接在下，避免点错 */
+/* 三网盘并排按钮：电脑端只出扫码弹窗，不提供复制链接 */
 .mg-dl-grid { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin: .5rem 0; }
 .mg-dl-group { display: flex; flex-direction: column; gap: .45rem; }
 .mg-dl-group .mg-dl-btn, .mg-dl-group .mg-copy { align-self: stretch; margin: 0; }
 .mg-dl-label { flex: 0 0 3.2rem; color: var(--secondary); font-size: .85rem; }
+.mg-dl-pwd-row .mg-dl-label { flex: 0 0 auto; white-space: nowrap; }
+.mg-dl-pwd-tip { color: var(--secondary); font-size: .78rem; }
 .mg-dl-link { font-weight: 600; }
 .mg-pwd {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

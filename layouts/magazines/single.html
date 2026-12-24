@@ -89,6 +89,12 @@
       </span>
     </div>
     <p class="mg-dl-status" data-role="status"></p>
+    <p class="mg-dl-row mg-dl-pwd-row" data-role="pwdrow" hidden>
+      <span class="mg-dl-label" data-role="pwd-label">提取码</span>
+      <code class="mg-pwd" data-role="pwd-val"></code>
+      <button type="button" class="mg-copy" data-role="pwd-copy">复制提取码</button>
+      <span class="mg-dl-pwd-tip" data-role="pwd-tip"></span>
+    </p>
     <div class="mg-pass-box" data-role="passbox">
       <p class="mg-pass-box-title">有邀请码？解锁不限次下载</p>
       <p class="mg-pass-box-row">
@@ -196,7 +202,13 @@
     var QR_TITLE = {{ $qrTitle }};
     var total = parseInt(box.dataset.limit, 10) || 1;
     var statusEl = box.querySelector('[data-role="status"]');
+    var pwdRow = box.querySelector('[data-role="pwdrow"]');
+    var pwdLabelEl = box.querySelector('[data-role="pwd-label"]');
+    var pwdValEl = box.querySelector('[data-role="pwd-val"]');
+    var pwdCopyBtn = box.querySelector('[data-role="pwd-copy"]');
+    var pwdTipEl = box.querySelector('[data-role="pwd-tip"]');
     var btns = Array.prototype.slice.call(box.querySelectorAll('[data-act]'));
+    var PLATFORM_NAMES = { quark: '夸克网盘', xunlei: '迅雷云盘', baidu: '百度网盘' };
     var remaining = total;
     var known = false; // 接口模式下，服务端返回过余量没有
     // 每个网盘各自一套每日配额：接口返回 quota 映射后按平台记录
@@ -319,13 +331,54 @@
       if (!pwd) return;
       try { localStorage.setItem('mgPwd:' + key + ':' + (platform || 'quark'), pwd); } catch (e) {}
     }
-    // 网盘分享链接带 ?pwd= 参数时，手机 App 扫码打开会自动填提取码（部分 App 不认则手动输入）
+    // 网盘分享链接带 ?pwd= 参数时，手机 App 扫码打开会自动填提取码（部分 App/手机网页不认，需手动输入）
     function withPwd(u, pwd) {
       if (!u || !pwd || u.indexOf('pwd=') >= 0) return u;
       return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'pwd=' + encodeURIComponent(pwd);
     }
+    // 老版本缓存的链接可能没带提取码：用同平台缓存的提取码补齐并回写
+    function linkWithPwd(u, p) {
+      var w = cachedPwd(p);
+      var full = withPwd(u, w);
+      if (full !== u) saveLink(full, p);
+      return full;
+    }
+    // 显式展示当前平台提取码：迅雷/百度手机网页常不自动填 ?pwd=，必须让用户看得见、能复制
+    function showPwd(p, pwd) {
+      if (!pwdRow) return;
+      if (!pwd) { pwdRow.hidden = true; return; }
+      pwdLabelEl.textContent = (PLATFORM_NAMES[p] || '网盘') + '提取码';
+      pwdValEl.textContent = pwd;
+      if (pwdTipEl) pwdTipEl.textContent = '打开网盘后若仍要求输入，请填写此码';
+      pwdRow.hidden = false;
+    }
+    if (pwdCopyBtn) pwdCopyBtn.addEventListener('click', function () {
+      var t = pwdValEl.textContent || '';
+      if (!t) return;
+      var done = function () {
+        var old = pwdCopyBtn.textContent;
+        pwdCopyBtn.textContent = '已复制';
+        setTimeout(function () { pwdCopyBtn.textContent = old; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '-9999px';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
 
-    var PLATFORM_NAMES = { quark: '夸克网盘', xunlei: '迅雷云盘', baidu: '百度网盘' };
     var curPlatform = 'quark';
 
     // 按接口返回的 platforms 列表记录可用平台（三平台打开按钮始终显示，缺的平台点了会提示未开通）
@@ -504,6 +557,7 @@
             saveLink(withPwd(b.url, b.pwd), p);
             paint();
           }
+          showPwd(p, b.pwd);
           if (popMode) showQrModal(withPwd(b.url, b.pwd), p, b.pwd);
           else if (win) win.location.href = withPwd(b.url, b.pwd);
           else if (IN_APP) location.href = withPwd(b.url, b.pwd);
@@ -512,7 +566,7 @@
         .catch(function () {
           if (win) win.close();
           // 网络异常时若有本地缓存，直接重弹二维码兜底
-          if (QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(cachedLink(p), p, cachedPwd(p)); return; }
+          if (QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(linkWithPwd(cachedLink(p), p), p, cachedPwd(p)); return; }
           statusEl.textContent = '网络异常，未能获取下载入口，请稍后重试';
         });
     }
@@ -537,12 +591,27 @@
         curPlatform = p;
         // 本期取过链接后，重复点击直接用本地缓存，不再调接口、不占次数：
         // 电脑端重弹二维码；手机浏览器/App 直接重开链接（页面不提供复制链接）
+        if (cachedPwd(p)) showPwd(p, cachedPwd(p));
         var cached = cachedLink(p);
-        if (cached) { deliver(cached, p); return; }
+        if (cached) { deliver(linkWithPwd(cached, p), p); return; }
         if (api) viaApi(p);
         else viaLocal(p);
       });
     });
+
+    // 老版本遗留的“无提取码”缓存会导致迅雷/百度打开后卡在输提取码页：清掉让下次重新取带码链接
+    ['xunlei', 'baidu'].forEach(function (p) {
+      var u = cachedLink(p);
+      if (u && u.indexOf('pwd=') < 0 && !cachedPwd(p)) {
+        try { localStorage.removeItem('mgLink:' + key + ':' + p); } catch (e) {}
+      }
+    });
+    try {
+      var legacy = localStorage.getItem('mgLink:' + key) || '';
+      if (/pan\.(xunlei\.com|baidu\.com)\//.test(legacy) && legacy.indexOf('pwd=') < 0) {
+        localStorage.removeItem('mgLink:' + key);
+      }
+    } catch (e) {}
 
     if (api) remaining = total;
     else remaining = Math.max(0, total - localUsed());
