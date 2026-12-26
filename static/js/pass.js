@@ -50,7 +50,7 @@
   }
 
   function showOk(exp) {
-    statusEl.textContent = "通行证有效 · 三个网盘不限次";
+    statusEl.textContent = "通行证有效 · 三个网盘全部解锁";
     statusEl.classList.add("is-ok");
     formEl.hidden = true;
     okEl.hidden = false;

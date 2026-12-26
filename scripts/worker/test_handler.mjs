@@ -293,6 +293,7 @@ class PassDB {
   constructor() {
     this.codes = new Map(); // code -> {uses_max, uses_done, days, created_at, note}
     this.passes = new Map(); // pid -> {code, exp, created}
+    this.quotas = new Map(); // "day|ip|kind" -> n
     this.writes = 0; // hits 行（复用 recordHit 验证）
     this.hits = new Map(); // "day|k" -> n
   }
@@ -311,6 +312,10 @@ class PassDB {
     return out;
   }
   async _first(sql, args) {
+    if (sql.includes("FROM quotas")) {
+      const n = this.quotas.get(`${args[0]}|${args[1]}|${args[2]}`);
+      return n == null ? null : { n };
+    }
     if (sql.includes("FROM passes")) {
       const rec = this.passes.get(args[0]);
       return rec ? { exp: rec.exp } : null;
@@ -322,6 +327,29 @@ class PassDB {
     throw new Error("unsupported first " + sql);
   }
   async _run(sql, args) {
+    if (sql.includes("INSERT INTO quotas")) {
+      if (sql.includes("excluded.n")) {
+        // 通行证 last_dl 时间戳：VALUES ('ts', ?, 'last_dl', ?)，覆盖写
+        this.quotas.set(`ts|${args[0]}|last_dl`, args[1]);
+      } else {
+        // quotaBump 累加：args = (day, ip, kind)
+        const k = `${args[0]}|${args[1]}|${args[2]}`;
+        this.quotas.set(k, (this.quotas.get(k) || 0) + 1);
+      }
+      return { success: true, meta: { changes: 1 } };
+    }
+    if (sql.includes("DELETE FROM passes")) {
+      const isPid = sql.includes("WHERE pid = ?");
+      let removed = 0;
+      if (isPid) {
+        removed = this.passes.delete(args[0]) ? 1 : 0;
+      } else {
+        [...this.passes.entries()].forEach(([pid, r]) => {
+          if (r.code === args[0]) { this.passes.delete(pid); removed += 1; }
+        });
+      }
+      return { success: true, meta: { changes: removed } };
+    }
     if (sql.includes("INSERT INTO hits")) {
       const id = `${args[0]}|${args[1]}`;
       this.hits.set(id, (this.hits.get(id) || 0) + 1);
@@ -423,6 +451,16 @@ check("通行证下载成功且标记 pass", linkPass.ok === true && linkPass.pa
 check("通行证下载不占配额（used=0）", linkPass.used === 0);
 check("通行证下载热度照记", pdb.writes === hitsBefore + 1, `writes=${pdb.writes}`);
 
+// 通行证防滥用：最小间隔 + 每日上限 + 吊销
+const rateResp = await handle(req("/link?k=magazines/economist/2025-01-04-usa&p=" + redeem1.pid, { ip: "20.0.0.9" }), penv, T0);
+check("通行证连点第二下 429 rate", rateResp.status === 429 && (await rateResp.json()).reason === "rate");
+
+const lenv = { ...penv, PASS_MIN_INTERVAL_MS: "0", PASS_DAILY_LIMIT: "2" };
+const d1 = await (await handle(req("/link?k=magazines/economist/2025-01-04-usa&p=" + redeem1.pid, { ip: "20.0.0.10" }), lenv, T0 + 6000)).json();
+check("放宽间隔后通行证正常 + 返回当日用量", d1.ok === true && d1.passUsed === 2 && d1.passLimit === 2, JSON.stringify(d1));
+const d2 = await handle(req("/link?k=magazines/economist/2025-01-04-usa&p=" + redeem1.pid, { ip: "20.0.0.10" }), lenv, T0 + 12000);
+check("通行证每日上限 429 pass_limit", d2.status === 429 && (await d2.json()).reason === "pass_limit");
+
 let normalLimit = false;
 const tmpEnv = { ...env, DB: pdb, ADMIN_KEY: KEY };
 for (let i = 1; i <= 6; i += 1) {
@@ -434,6 +472,17 @@ check("无效通行证仍按游客配额", normalLimit === true);
 
 const codesList = await (await handle(req(`/codes?t=${KEY}`), penv, T0)).json();
 check("码况列表含使用进度", codesList.ok === true && codesList.codes[0].uses.includes("/") && codesList.passes >= 3, JSON.stringify(codesList.codes && codesList.codes[0]));
+
+const revNoKey = await handle(req("/revoke?pid=" + redeem1.pid), penv, T0);
+check("吊销接口无密钥 403", revNoKey.status === 403);
+const rev = await (await handle(req(`/revoke?t=${KEY}&pid=` + redeem1.pid), penv, T0)).json();
+check("吊销通行证成功", rev.ok === true && rev.removed === 1, JSON.stringify(rev));
+const passAfter = await (await handle(req("/pass?p=" + redeem1.pid), penv, T0)).json();
+check("吊销后通行证失效", passAfter.valid === false);
+const revCode = await (await handle(req(`/revoke?t=${KEY}&code=` + sharedCode), penv, T0)).json();
+check("按邀请码批量吊销", revCode.ok === true && revCode.removed >= 1, JSON.stringify(revCode));
+const r2after = await (await handle(req("/pass?p=" + r1.pid), penv, T0)).json();
+check("批量吊销后该码通行证失效", r2after.valid === false);
 
 const redeemNoDb = await handle(req("/redeem?code=" + gen.codes[1]), env, T0);
 check("无 D1 时兑换 503", redeemNoDb.status === 503);

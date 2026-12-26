@@ -19,6 +19,8 @@ const HOT_CACHE_TTL = 600; // 边缘缓存 10 分钟，避免每次访问都打 
 const HOT_SNAPSHOT = 100; // 缓存里固定存的条数（各页面从同一份快照上切）
 const PASS_DAYS = 90; // 通行证默认有效天数
 const REDEEM_TRIES = 5; // 每个 IP 每天最多尝试兑换次数（防爆破）
+const PASS_DAILY_LIMIT = 100; // 通行证每日下载上限（防爬兜底，正常用户碰不到）
+const PASS_MIN_INTERVAL = 5000; // 通行证两次下载最小间隔（毫秒，挡脚本批量抓取）
 // 邀请码字符集：去掉 0/O/1/I，避免看错、抄错
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -237,6 +239,49 @@ async function quotaBump(env, kkey, day, ip, kind) {
   } catch (e) {
     return null;
   }
+}
+
+/* ---------------- 通行证防滥用（按 pid 计数，复用 quotas 表） ----------------
+ * ip 字段复用为 'p:<pid>'；kind 'pdl' = 通行证当日已用次数（day=上海日期），
+ * kind 'last_dl' = 上次下载时间戳（day 固定 'ts'，n 存毫秒）。
+ * 计数读不到时一律降级放行：统计坏掉不能把正常用户挡在门外。 */
+
+function passCounterKey(pid) {
+  return "p:" + String(pid || "").trim().toLowerCase();
+}
+
+// 通行证限额参数：可用环境变量覆盖（测试与临时调整用），默认 100 次/天、5 秒间隔
+function passLimits(env) {
+  const d = Number(env.PASS_DAILY_LIMIT);
+  const i = Number(env.PASS_MIN_INTERVAL_MS);
+  return {
+    daily: Number.isFinite(d) && d > 0 ? Math.floor(d) : PASS_DAILY_LIMIT,
+    interval: Number.isFinite(i) && i >= 0 ? i : PASS_MIN_INTERVAL,
+  };
+}
+
+// 上次下载时间戳；0 = 没有记录（KV 兜底键也返回 0，等于跳过间隔检查）
+async function passLastTs(env, pk) {
+  const n = await quotaRead(env, `pts:${pk}`, "ts", pk, "last_dl");
+  return n > 0 ? n : 0;
+}
+
+// 记录本次下载时间戳（upsert 覆盖，不是累加）
+async function passMarkTs(env, pk, now) {
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO quotas (day, ip, kind, n) VALUES ('ts', ?, 'last_dl', ?) " +
+          "ON CONFLICT(day, ip, kind) DO UPDATE SET n = excluded.n"
+      )
+        .bind(pk, now)
+        .run();
+      return true;
+    } catch (e) {
+      /* 落库失败就只当没记，不影响发链接 */
+    }
+  }
+  return false;
 }
 
 async function queryHot(env, days, limit, now = Date.now()) {
@@ -471,6 +516,30 @@ async function codesResponse(env, url) {
 
 
 
+// 站长吊销通行证：GET /revoke?t=<ADMIN_KEY>&pid=<32hex>（或 &code=<邀请码> 撤掉该码发出的全部通行证）
+// 删行即时生效：checkPass 查不到记录，通行证立刻失效。
+async function revokeResponse(env, url) {
+  const admin = (env.ADMIN_KEY || "").trim();
+  if (!admin || url.searchParams.get("t") !== admin) {
+    return json({ ok: false, reason: "forbidden" }, 403, PUBLIC_CORS);
+  }
+  if (!env.DB) return json({ ok: false, reason: "db_missing" }, 503, PUBLIC_CORS);
+  const pid = (url.searchParams.get("pid") || "").trim().toLowerCase();
+  const code = (url.searchParams.get("code") || "").trim().toUpperCase();
+  if (!pid && !code) {
+    return json({ ok: false, reason: "bad_target", message: "需要 pid 或 code 参数" }, 400, PUBLIC_CORS);
+  }
+  try {
+    const res =
+      pid && /^[a-f0-9]{32}$/i.test(pid)
+        ? await env.DB.prepare("DELETE FROM passes WHERE pid = ?").bind(pid).run()
+        : await env.DB.prepare("DELETE FROM passes WHERE code = ?").bind(code).run();
+    return json({ ok: true, removed: (res && res.meta && res.meta.changes) || 0 }, 200, PUBLIC_CORS);
+  } catch (e) {
+    return json({ ok: false, reason: "db_error", message: String(e && e.message) }, 500, PUBLIC_CORS);
+  }
+}
+
 /* ---------------- 入口 ---------------- */
 
 export async function handle(request, env, now = Date.now(), ctx = null) {
@@ -512,6 +581,10 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
   if (url.pathname === "/gen" || url.pathname === "/codes") {
     if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405, PUBLIC_CORS);
     return url.pathname === "/gen" ? genResponse(env, url, now) : codesResponse(env, url);
+  }
+  if (url.pathname === "/revoke") {
+    if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405, PUBLIC_CORS);
+    return revokeResponse(env, url);
   }
   if (url.pathname === "/stats") {
     if (request.method !== "GET") return json({ ok: false, reason: "method" }, 405);
@@ -565,7 +638,9 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     );
   }
 
-  // 持通行证：不限次、不占每日配额，但下载热度照记（会员也是真实兴趣）
+  // 持通行证：正常使用依旧顺手，但对脚本批量抓取设两道闸——
+  // 1) 最小间隔（默认 5 秒，人手点不受影响）；2) 每日上限（默认 100 期，正常用户碰不到）。
+  // 计数按 pid 走 D1 quotas 表；读不到计数时降级放行，不能误伤正常用户。
   const passInfo = await checkPass(env, url.searchParams.get("p"), now);
   if (passInfo) {
     const rec = await env.LINKS.get(`i:${key}`, { type: "json" });
@@ -573,6 +648,42 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     if (!link) {
       return json({ ok: false, reason: "not_found", platforms: linkPlatforms(rec) }, 404, cors);
     }
+    const lim = passLimits(env);
+    const pk = passCounterKey(url.searchParams.get("p"));
+    const lastTs = await passLastTs(env, pk);
+    if (lim.interval > 0 && lastTs > 0 && now - lastTs < lim.interval) {
+      return json(
+        {
+          ok: false,
+          reason: "rate",
+          pass: true,
+          retryAfter: lim.interval - (now - lastTs),
+          message: "下载太频繁了，休息几秒再试",
+          resetAt: reset,
+        },
+        429,
+        cors
+      );
+    }
+    const pday = shanghaiDay(now);
+    const pUsed = await quotaRead(env, `pc:${pday}:${pk}`, pday, pk, "pdl");
+    if (pUsed != null && pUsed >= lim.daily) {
+      return json(
+        {
+          ok: false,
+          reason: "pass_limit",
+          pass: true,
+          used: pUsed,
+          limit: lim.daily,
+          message: "通行证今天的下载额度用完了，第二天 0 点恢复",
+          resetAt: reset,
+        },
+        429,
+        cors
+      );
+    }
+    await quotaBump(env, `pc:${pday}:${pk}`, pday, pk, "pdl");
+    await passMarkTs(env, pk, now);
     await recordHit(env, key, now);
     return json(
       {
@@ -586,6 +697,8 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
         limit,
         remaining: limit,
         pass: true,
+        passUsed: (pUsed != null ? pUsed : 0) + 1,
+        passLimit: lim.daily,
         exp: passInfo.exp,
         resetAt: reset,
       },

@@ -96,12 +96,12 @@
       <span class="mg-dl-pwd-tip" data-role="pwd-tip"></span>
     </p>
     <div class="mg-pass-box" data-role="passbox">
-      <p class="mg-pass-box-title">有邀请码？解锁不限次下载</p>
+      <p class="mg-pass-box-title">有邀请码？解锁通行证下载</p>
       <p class="mg-pass-box-row">
         <input type="text" placeholder="输入邀请码" maxlength="16" autocomplete="off" spellcheck="false" data-role="passinput">
         <button type="button" data-role="passredeem">解锁</button>
       </p>
-      <p class="mg-pass-box-hint">持通行证期间打开网盘不限次，有效期以邀请码为准；通行证绑定兑换时的设备，不能跨设备使用。没有通行证也不影响三个网盘每天各 1 次转存额度。</p>
+      <p class="mg-pass-box-hint">持通行证期间打开网盘不限次（公平使用：两次下载至少间隔 5 秒，每天最多 100 期，脚本批量抓取会被限流）；通行证绑定兑换时的设备，不能跨设备使用。没有通行证也不影响三个网盘每天各 1 次转存额度。</p>
       <p class="mg-pass-apply">还没有邀请码？<a href="/pass/">去通行证页看怎么申请 →</a></p>
     </div>
     {{- if hasSuffix (.Params.netdisk_file | default "") ".sssEFs" }}
@@ -240,7 +240,7 @@
       if (h3) {
         passChip = document.createElement('span');
         passChip.className = 'mg-pass-chip';
-        passChip.textContent = '通行证 · 不限次';
+        passChip.textContent = '通行证 · 生效中';
         h3.appendChild(passChip);
       }
       if (passBox) passBox.hidden = true;
@@ -265,7 +265,7 @@
             try { localStorage.setItem('mgPass', JSON.stringify({ pid: b.pid, exp: b.exp })); } catch (e) {}
             passPid = b.pid;
             markPassMode(b.exp);
-            statusEl.textContent = '通行证已生效，下载不限次';
+            statusEl.textContent = '通行证已生效';
             if (then) then();
           } else {
             statusEl.textContent = b.message || '邀请码无效，请检查后重试';
@@ -401,7 +401,7 @@
       if (adminMode) {
         statusEl.textContent = '管理密钥已启用，不限次数';
       } else if (passMode) {
-        statusEl.textContent = '通行证有效，下载不限次';
+        statusEl.textContent = '通行证有效';
       } else if (remaining <= 0) {
         if (cachedLink(curPlatform)) {
           statusEl.textContent = '今日额度已用完，点上方“打开' + (PLATFORM_NAMES[curPlatform] || '网盘') + '”可随时重新查看本期二维码（' + resetLabel() + '后恢复次数）';
@@ -506,6 +506,10 @@
                 if (passBox) passBox.hidden = false;
                 passInput && passInput.focus();
               }
+            } else if (b.reason === 'rate') {
+              statusEl.textContent = b.message || '下载太频繁了，休息几秒再试';
+            } else if (b.reason === 'pass_limit') {
+              statusEl.textContent = b.message || '通行证今天的额度用完了，明天 0 点恢复';
             } else if (b.reason === 'not_found') {
               statusEl.textContent = '本期' + (PLATFORM_NAMES[p] || '') + '下载入口暂未开通';
             } else {
