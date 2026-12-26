@@ -727,6 +727,47 @@ magazines:
     no_edition: true
     desc: "Psychology Now，心理学学习期刊，按 Volume 汇编心理学核心概念、研究成果与复习资料。"
 
+  - slug: biology-today
+    name: "Biology Today"
+    category: "科学期刊"
+    folders: ["BIO"]
+    cadence: "monthly"
+    color: "#2e7d32"
+    weight: 511
+    adult: false
+    no_edition: true
+    desc: "Biology Today，英国中学生物学习月刊，覆盖课程考点讲解、真题演练与实验拓展。"
+  - slug: chemistry-today
+    name: "Chemistry Today"
+    category: "科学期刊"
+    folders: ["CHE"]
+    cadence: "monthly"
+    color: "#1565c0"
+    weight: 512
+    adult: false
+    no_edition: true
+    desc: "Chemistry Today，英国中学化学学习月刊，围绕课程知识点的讲解、图解与练习题。"
+  - slug: physics-for-you
+    name: "Physics For You"
+    category: "科学期刊"
+    folders: ["PHY"]
+    cadence: "monthly"
+    color: "#e65100"
+    weight: 513
+    adult: false
+    no_edition: true
+    desc: "Physics For You，英国中学物理学习月刊，覆盖考点讲解、实验演示与应试练习。"
+  - slug: happiful
+    name: "Happiful"
+    category: "文化生活"
+    folders: ["HAP"]
+    cadence: "monthly"
+    color: "#c2185b"
+    weight: 514
+    adult: false
+    no_edition: true
+    desc: "Happiful，英国心理健康生活方式月刊，关注心理健康、情绪管理与自我关怀的实用内容。"
+
   # ---------- 预留位 ----------
   # 若要新增刊种，照抄一段改字段即可；PDF 目录不存在时脚本会跳过，不会报错。
 

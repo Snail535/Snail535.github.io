@@ -13,7 +13,7 @@ import repair_shares as rs  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / ".cloud_tree.json"
-ROOT = "外文期刊"
+ROOT = "新叶素材"
 
 
 def main() -> None:
