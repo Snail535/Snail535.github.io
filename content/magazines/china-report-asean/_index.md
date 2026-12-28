@@ -7,7 +7,7 @@ color: "#0f766e"
 adult: false
 description: "China Report ASEAN（中国东盟报道），聚焦中国与东盟经贸与关系的英文月刊。"
 cover:
-  thumb: "/thumbs/magazines/china-report-asean/2026-10/thumb.webp"
+  thumb: "/thumbs/magazines/china-report-asean/2026-11-23/thumb.webp"
   alt: "China Report ASEAN"
 ---
 
