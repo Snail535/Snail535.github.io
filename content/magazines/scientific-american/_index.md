@@ -1,6 +1,6 @@
 ---
 title: "Scientific American"
-weight: 70
+weight: 80
 category: "科学期刊"
 cadence: "monthly"
 color: "#c8102e"

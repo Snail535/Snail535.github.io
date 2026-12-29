@@ -1,6 +1,6 @@
 ---
 title: "China Africa"
-weight: 290
+weight: 300
 category: "时事新闻"
 cadence: "monthly"
 color: "#0b6e4f"

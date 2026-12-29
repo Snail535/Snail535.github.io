@@ -1,6 +1,6 @@
 ---
 title: "Lingerie Plus"
-weight: 240
+weight: 250
 category: "内衣泳装"
 cadence: "monthly"
 color: "#7d2b4b"

@@ -1,6 +1,6 @@
 ---
 title: "China Report"
-weight: 320
+weight: 330
 category: "时事新闻"
 cadence: "quarterly"
 color: "#1f4e79"

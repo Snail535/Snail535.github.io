@@ -1,6 +1,6 @@
 ---
 title: "Maxim"
-weight: 150
+weight: 160
 category: "男士生活"
 cadence: "monthly"
 color: "#b0202a"

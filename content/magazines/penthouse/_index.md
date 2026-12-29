@@ -1,6 +1,6 @@
 ---
 title: "Penthouse"
-weight: 140
+weight: 150
 category: "男士生活"
 cadence: "monthly"
 color: "#7b1e3b"

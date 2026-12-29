@@ -1,6 +1,6 @@
 ---
 title: "Tempting Photo Magazine"
-weight: 190
+weight: 200
 category: "时尚写真"
 cadence: "monthly"
 color: "#e06c00"

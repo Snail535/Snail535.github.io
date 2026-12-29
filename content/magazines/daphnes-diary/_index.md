@@ -1,6 +1,6 @@
 ---
 title: "Daphne's Diary"
-weight: 370
+weight: 380
 category: "文化生活"
 cadence: "monthly"
 color: "#a16207"

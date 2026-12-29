@@ -1,6 +1,6 @@
 ---
 title: "Science"
-weight: 90
+weight: 100
 category: "科学期刊"
 cadence: "weekly"
 color: "#0b6e4f"

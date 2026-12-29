@@ -1,6 +1,6 @@
 ---
 title: "Inciter"
-weight: 220
+weight: 230
 category: "时尚写真"
 cadence: "monthly"
 color: "#c2185b"

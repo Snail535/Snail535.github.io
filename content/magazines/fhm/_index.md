@@ -1,6 +1,6 @@
 ---
 title: "FHM"
-weight: 160
+weight: 170
 category: "男士生活"
 cadence: "monthly"
 color: "#0057b8"

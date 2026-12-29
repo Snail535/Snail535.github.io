@@ -130,6 +130,14 @@ magazines:
     color: "#0e7fa8"
     desc: "财富杂志，公司、投资与商业领袖的深度报道。"
 
+  - slug: harvard-business-review
+    name: "Harvard Business Review"
+    category: "商业财经"
+    folders: ["HBR"]
+    cadence: "bimonthly"
+    color: "#a41e22"
+    desc: "哈佛商业评论，管理实践、领导力与商业战略研究。"
+
   - slug: new-scientist
     name: "New Scientist"
     category: "科学期刊"

@@ -1,6 +1,6 @@
 ---
 title: "New Scientist"
-weight: 60
+weight: 70
 category: "科学期刊"
 cadence: "weekly"
 color: "#b3123d"

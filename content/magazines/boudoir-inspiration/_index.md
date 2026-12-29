@@ -1,6 +1,6 @@
 ---
 title: "Boudoir Inspiration"
-weight: 180
+weight: 190
 category: "内衣泳装"
 cadence: "monthly"
 color: "#8e5a6b"

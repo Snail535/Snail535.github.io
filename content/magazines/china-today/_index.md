@@ -1,6 +1,6 @@
 ---
 title: "China Today"
-weight: 340
+weight: 350
 category: "时事新闻"
 cadence: "monthly"
 color: "#d0342c"

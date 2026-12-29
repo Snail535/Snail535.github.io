@@ -1,6 +1,6 @@
 ---
 title: "TIME"
-weight: 80
+weight: 90
 category: "时事新闻"
 cadence: "biweekly"
 color: "#e2231a"

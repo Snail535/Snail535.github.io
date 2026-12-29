@@ -1,6 +1,6 @@
 ---
 title: "Playboy"
-weight: 130
+weight: 140
 category: "男士生活"
 cadence: "monthly"
 color: "#111111"

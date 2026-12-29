@@ -1,6 +1,6 @@
 ---
 title: "Learn Hot English"
-weight: 330
+weight: 340
 category: "英语学习"
 cadence: "monthly"
 color: "#1d4ed8"

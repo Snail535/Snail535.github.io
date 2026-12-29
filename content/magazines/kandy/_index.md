@@ -1,6 +1,6 @@
 ---
 title: "Kandy"
-weight: 170
+weight: 180
 category: "时尚写真"
 cadence: "monthly"
 color: "#d81b60"

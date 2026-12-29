@@ -1,6 +1,6 @@
 ---
 title: "Bossing"
-weight: 200
+weight: 210
 category: "时尚写真"
 cadence: "monthly"
 color: "#8b1e3f"

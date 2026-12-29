@@ -1,6 +1,6 @@
 ---
 title: "I Love English Junior"
-weight: 360
+weight: 370
 category: "英语学习"
 cadence: "monthly"
 color: "#e11d48"

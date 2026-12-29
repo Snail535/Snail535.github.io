@@ -1,6 +1,6 @@
 ---
 title: "The Guardian Weekly"
-weight: 120
+weight: 130
 category: "时事新闻"
 cadence: "weekly"
 color: "#052962"

@@ -1,6 +1,6 @@
 ---
 title: "China Pictorial"
-weight: 310
+weight: 320
 category: "文化生活"
 cadence: "monthly"
 color: "#c8102e"

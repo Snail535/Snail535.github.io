@@ -1,6 +1,6 @@
 ---
 title: "Reader's Digest"
-weight: 110
+weight: 120
 category: "文化生活"
 cadence: "monthly"
 color: "#d62b1f"

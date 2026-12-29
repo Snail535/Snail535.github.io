@@ -1,6 +1,6 @@
 ---
 title: "Champak"
-weight: 300
+weight: 310
 category: "英语学习"
 cadence: "monthly"
 color: "#e07b1a"

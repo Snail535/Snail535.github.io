@@ -1,6 +1,6 @@
 ---
 title: "Riche Magazine"
-weight: 280
+weight: 290
 category: "时尚写真"
 cadence: "monthly"
 color: "#b8860b"

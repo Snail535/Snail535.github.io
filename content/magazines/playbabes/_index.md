@@ -1,6 +1,6 @@
 ---
 title: "Playbabes Special Edition"
-weight: 260
+weight: 270
 category: "内衣泳装"
 cadence: "quarterly"
 color: "#9c27b0"

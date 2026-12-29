@@ -1,6 +1,6 @@
 ---
 title: "The Atlantic"
-weight: 100
+weight: 110
 category: "文化生活"
 cadence: "monthly"
 color: "#b31b1b"

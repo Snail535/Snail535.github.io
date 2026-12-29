@@ -1,6 +1,6 @@
 ---
 title: "RHK Magazine"
-weight: 270
+weight: 280
 category: "时尚写真"
 cadence: "monthly"
 color: "#5a3d7a"

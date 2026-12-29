@@ -1,6 +1,6 @@
 ---
 title: "China Report ASEAN"
-weight: 350
+weight: 360
 category: "时事新闻"
 cadence: "monthly"
 color: "#0f766e"

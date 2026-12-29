@@ -1,6 +1,6 @@
 ---
 title: "Exotic"
-weight: 210
+weight: 220
 category: "时尚写真"
 cadence: "monthly"
 color: "#6b2fa0"
