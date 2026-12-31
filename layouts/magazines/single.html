@@ -476,14 +476,15 @@
     }
 
     function deliver(url, platform) {
-      if (QR_POPUP && !IN_APP && !IS_MOBILE) showQrModal(url, platform, cachedPwd(platform));
+      // 持通行证的用户在电脑端直接打开链接；无通行证仍走扫码弹窗
+      if (QR_POPUP && !IN_APP && !IS_MOBILE && !passMode) showQrModal(url, platform, cachedPwd(platform));
       else if (IN_APP) location.href = url;
       else window.open(url, '_blank', 'noopener');
     }
 
     function viaApi(platform) {
       var p = platform || 'quark';
-      var popMode = (QR_POPUP && !IN_APP && !IS_MOBILE);
+      var popMode = (QR_POPUP && !IN_APP && !IS_MOBILE && !passMode);
       var win = (!IN_APP && !popMode) ? window.open('', '_blank') : null;
       var qs = '?k=' + encodeURIComponent(key) +
         '&platform=' + encodeURIComponent(p) +
@@ -569,8 +570,8 @@
         })
         .catch(function () {
           if (win) win.close();
-          // 网络异常时若有本地缓存，直接重弹二维码兜底
-          if (QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { showQrModal(linkWithPwd(cachedLink(p), p), p, cachedPwd(p)); return; }
+          // 网络异常时若有本地缓存，无通行证重弹二维码，持通行证直接打开
+          if (QR_POPUP && !IN_APP && !IS_MOBILE && cachedLink(p)) { deliver(linkWithPwd(cachedLink(p), p), p); return; }
           statusEl.textContent = '网络异常，未能获取下载入口，请稍后重试';
         });
     }
