@@ -79,11 +79,35 @@
 </div>
 {{- end }}
 
+{{- if .Params.series_split }}
+{{- /* 双系列刊物：按 file_name 是否含 Plus 分成 Special Edition 与 Plus 两组 */ -}}
+{{- $se := slice }}{{ $plus := slice }}
+{{- range $pages }}
+  {{- if in (lower (.Params.file_name | default "")) "plus" }}
+    {{- $plus = $plus | append . }}
+  {{- else }}
+    {{- $se = $se | append . }}
+  {{- end }}
+{{- end }}
+{{- with $se }}
+<h2 class="cat-title">Special Edition</h2>
+<div class="mg-grid">
+  {{- range . }}{{ partial "mag_issue_card.html" . }}{{ end }}
+</div>
+{{- end }}
+{{- with $plus }}
+<h2 class="cat-title">Plus</h2>
+<div class="mg-grid">
+  {{- range . }}{{ partial "mag_issue_card.html" . }}{{ end }}
+</div>
+{{- end }}
+{{- else }}
 <div class="mg-grid">
   {{- range $pages }}
   {{ partial "mag_issue_card.html" . }}
   {{- end }}
 </div>
+{{- end }}
 
 {{- if or (gt (len $years) 1) (gt (len $eds) 1) }}
 <script>

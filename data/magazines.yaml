@@ -317,13 +317,13 @@ magazines:
     desc: "Mancave Playbabes，双月刊写真合集。"
 
   - slug: playbabes
-    name: "Playbabes Special Edition"
+    name: "Playbabes"
     category: "内衣泳装"
-    folders: ["PBS"]
+    folders: ["PBS", "PBP"]
     cadence: "quarterly"
     color: "#9c27b0"
     adult: false
-    desc: "Playbabes 特刊，按春夏秋冬与泳装季出刊。"
+    desc: "Playbabes，MANCAVE MEDIA LLC 出品的写真刊物，含 Special Edition 与 Plus 两个系列。"
 
   - slug: rhk
     name: "RHK Magazine"
