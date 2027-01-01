@@ -95,12 +95,10 @@
   {{- range . }}{{ partial "mag_issue_card.html" . }}{{ end }}
 </div>
 {{- end }}
-{{- with $plus }}
 <h2 class="cat-title">Plus</h2>
 <div class="mg-grid">
-  {{- range . }}{{ partial "mag_issue_card.html" . }}{{ end }}
+  {{- range $plus }}{{ partial "mag_issue_card.html" . }}{{ end }}
 </div>
-{{- end }}
 {{- else }}
 <div class="mg-grid">
   {{- range $pages }}
