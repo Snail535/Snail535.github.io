@@ -7,7 +7,7 @@ color: "#1a1a1a"
 adult: false
 description: "彭博商业周刊，全球商业、金融与政策新闻周报。"
 cover:
-  thumb: "/thumbs/magazines/bloomberg-businessweek/2026-12/thumb.webp"
+  thumb: "/thumbs/magazines/bloomberg-businessweek/2027-01/thumb.webp"
   alt: "Bloomberg Businessweek"
 ---
 

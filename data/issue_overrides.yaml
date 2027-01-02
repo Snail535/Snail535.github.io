@@ -1369,6 +1369,18 @@
   key: "2026-11-issue-222"
   label: "2026 年 11 月 · Issue 222"
   cloud: "外文期刊/月刊/HIW/2026/HIW222.jpg"
+# 2027-01-02：Issue 223（freemagazines.top 发布日期 2026-12-04，按上市月归 2026-12）
+"HIW/How_It_Works_-_Issue_223.pdf":
+  date: "2026-12"
+  key: "2026-12-issue-223"
+  label: "2026 年 12 月 · Issue 223"
+  cloud: "外文期刊/月刊/HIW/HIW223.jpg"
+# 2027-01-02：Issue 224（freemagazines.top 发布日期 2027-01-01，按上市月归 2027-01）
+"HIW/How_It_Works_-_Issue_224.pdf":
+  date: "2027-01"
+  key: "2027-01-issue-224"
+  label: "2027 年 1 月 · Issue 224"
+  cloud: "外文期刊/月刊/HIW/HIW224.jpg"
 
 # ---------- 2026-12-02 The Week Junior Science+Nature 5th Edition 特刊 ----------
 "WJS/2026/the_week_junior_science_nature_presents_fascinating_facts_amazing_answers_5th_edition_2026.pdf":
